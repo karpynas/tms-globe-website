@@ -155,7 +155,7 @@ test("pradžios ekrane tekstas kairėje, sistemos ekranas dešinėje", async ({ 
   expect(Math.abs(screen.y - title.y)).toBeLessThan(60);
 });
 
-test("meniu nuorodos vienoje eilėje ir telpa į langą", async ({ page }) => {
+test("meniu eilučių skaičius ir plotis telpa į langą", async ({ page }) => {
   for (const width of [1260, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/lt/");
@@ -166,7 +166,7 @@ test("meniu nuorodos vienoje eilėje ir telpa į langą", async ({ page }) => {
       const boxes = await item.getByRole("link").evaluateAll((all) =>
         all.map((link) => ({ y: link.getBoundingClientRect().y, right: link.getBoundingClientRect().right })),
       );
-      expect(new Set(boxes.map((box) => Math.round(box.y))).size, `${name} ${width}`).toBe(name === "Sistema" ? 2 : 1);
+      expect(new Set(boxes.map((box) => Math.round(box.y))).size, `${name} ${width}`).toBe(name === "Sistema" ? 3 : 1);
       const header = await page.getByRole("banner").evaluate((bar) => bar.firstElementChild!.scrollWidth - innerWidth);
       expect(header, `antraštė ${width}`).toBeLessThanOrEqual(0);
       expect(Math.max(...boxes.map((box) => box.right)), `${name} ${width}`).toBeLessThanOrEqual(width - 40);
@@ -210,4 +210,24 @@ test("pirmo ekrano vaizdas: žingsniai, sustabdymas ir ramus režimas", async ({
   await moving.waitForTimeout(3000);
   expect(await task()).toBe("Nauja užduotis");
   await context.close();
+});
+
+test("išskleisti meniu lygiuojasi į tuos pačius stulpelius ir telpa", async ({ page }) => {
+  await page.goto("/lt/");
+  const menu = page.getByRole("navigation", { name: "Pagrindinis meniu" });
+  for (const width of [1260, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const columns = new Set<number>();
+    for (const name of ["Sistema", "Sprendimai", "AI", "Paslaugos", "Apie mus"]) {
+      const button = menu.getByRole("button", { name, exact: true });
+      await button.click();
+      const links = await button.locator("+ div a").evaluateAll((items) =>
+        items.map((item) => ({ left: Math.round(item.getBoundingClientRect().left), fits: item.scrollWidth <= item.clientWidth })),
+      );
+      expect(links.every((link) => link.fits), `${name} ${width}`).toBe(true);
+      links.forEach((link) => columns.add(link.left));
+    }
+    expect(columns.size, `stulpeliai ${width}`).toBe(4);
+    await page.keyboard.press("Escape");
+  }
 });
