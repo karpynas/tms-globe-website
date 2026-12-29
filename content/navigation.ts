@@ -31,7 +31,7 @@ const solutions = [
   { label: "Ekspeditoriams", href: "/lt/sprendimai/ekspeditoriams/", text: "Partnerių transportas" },
 ];
 const ai = [
-  { label: "AI ir automatizavimas", href: "/lt/ai/", text: "Kas veikia, kas įjungiama, kas planuojama" },
+  { label: "AI ir automatizavimas", href: "/lt/ai/", text: "AI galimybės transporto įmonėms" },
   { label: "AI užsakymų nuskaitymas", href: "/lt/ai/uzsakymu-nuskaitymas/", text: "Įjungiama pagal poreikį" },
   { label: "AI analitika (MCP)", href: "/lt/ai/mcp/", text: "Įjungiama pagal poreikį" },
 ];
