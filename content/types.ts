@@ -210,7 +210,7 @@ export type HomeContent = {
     moreTitle: string;
     more: LinkRef[];
   };
-  integrations: Heading & { link: LinkRef; items: { title: string; status: string; systems: string; text: string }[] };
+  integrations: Heading & { lead: string; link: LinkRef; listLabel: string; items: Integration[] };
   ai: Heading & {
     link: LinkRef;
     order: AiCard & { window: OrderWindowText };
@@ -240,4 +240,12 @@ export type ChatWindowText = {
   rows: string[][];
   source: string;
   placeholder: string;
+};
+
+/** Sistema pagrindinio puslapio logotipų juostoje; be logotipo rodomas pavadinimas. */
+export type Integration = {
+  name: string;
+  status: string;
+  logo?: { src: string; width: number; height: number };
+  showName?: boolean;
 };

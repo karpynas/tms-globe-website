@@ -179,23 +179,6 @@
   color: var(--muted);
 }
 
-.integrations {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
-}
-.integrations li {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-}
-.systems {
-  line-height: 24px;
-  font-weight: 500;
-}
-
 .ai {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -384,9 +367,6 @@
   .hero h1 {
     font-size: 48px;
   }
-  .integrations {
-    grid-template-columns: 1fr 1fr;
-  }
   .services {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -537,22 +517,6 @@
   }
   .more p {
     width: 100%;
-  }
-  .integrations {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .integrations li {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 6px 12px;
-    padding: 16px 0;
-  }
-  .integrations p {
-    grid-column: 1 / -1;
-  }
-  .integrations li:nth-child(n + 3) .small {
-    display: none;
   }
   .more svg {
     display: none;

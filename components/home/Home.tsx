@@ -10,6 +10,7 @@ import { Chip } from "@/components/ui/Text";
 import { TextLink } from "@/components/ui/TextLink";
 import { SystemScene } from "@/components/scene/SystemScene";
 import { ChatWindow, OrderWindow } from "./AiWindows";
+import { Integrations } from "./Integrations";
 import { ProcessTabs } from "./ProcessTabs";
 import styles from "./home.module.css";
 
@@ -87,7 +88,7 @@ function Clients() {
 }
 
 export function Home() {
-  const { audience, process, integrations, ai, services, testimonials, news, start } = home;
+  const { audience, process, ai, services, testimonials, news, start } = home;
   return (
     <>
       <HomeHero />
@@ -113,18 +114,7 @@ export function Home() {
         </div>
       </HomeSection>
 
-      <HomeSection tone="dark" title={integrations.title} link={integrations.link}>
-        <ul className={styles.integrations}>
-          {integrations.items.map((item) => (
-            <li key={item.title}>
-              <h3>{item.title}</h3>
-              <Chip>{item.status}</Chip>
-              <p className={styles.systems}>{item.systems}</p>
-              <p className={styles.small}>{item.text}</p>
-            </li>
-          ))}
-        </ul>
-      </HomeSection>
+      <Integrations />
 
       <HomeSection tone="white" title={ai.title} link={ai.link}>
         <div className={styles.ai}>

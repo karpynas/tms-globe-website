@@ -273,3 +273,28 @@ test("sistemos puslapių pradžios vaizdai neišeina už turinio krašto", async
     }
   }
 });
+
+test("integracijų juosta slenka, sustoja nuo pelės ir klaviatūros ir gerbia „mažiau judesio“", async ({ browser, page }) => {
+  await page.goto("/lt/");
+  const context = await browser.newContext({ reducedMotion: "no-preference" });
+  const moving = await context.newPage();
+  await moving.goto(page.url());
+  const strip = moving.getByRole("group", { name: "Sistemos ir jų prijungimo būdas" });
+  const state = () => strip.evaluate((element) => getComputedStyle(element.firstElementChild!).animationPlayState);
+  await strip.scrollIntoViewIfNeeded();
+  await moving.mouse.move(0, 0);
+  await expect.poll(state).toBe("running");
+  await strip.hover();
+  await expect.poll(state).toBe("paused");
+  await moving.mouse.move(0, 0);
+  await expect.poll(state).toBe("running");
+  await strip.focus();
+  await expect.poll(state).toBe("paused");
+  await expect(strip.getByRole("listitem")).toHaveCount(13);
+  expect(await strip.locator("img").evaluateAll((images) => images.every((image) => (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
+  await context.close();
+
+  const still = page.getByRole("group", { name: "Sistemos ir jų prijungimo būdas" });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await still.evaluate((element) => getComputedStyle(element.firstElementChild!).animationName)).toBe("none");
+});
