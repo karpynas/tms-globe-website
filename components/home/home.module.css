@@ -226,75 +226,6 @@
 .aiTitle span {
   align-self: center;
 }
-.example {
-  display: grid;
-  gap: 12px;
-  padding: 20px;
-  border-radius: var(--radius);
-  background: var(--white);
-  font-size: 14px;
-  line-height: 20px;
-}
-.example dl {
-  display: grid;
-  gap: 12px;
-}
-.example dl div {
-  display: grid;
-  grid-template-columns: 100px 1fr 16px;
-  gap: 12px;
-  align-items: center;
-  padding: 10px 16px;
-  border-radius: var(--radius-xs);
-  background: var(--blue-tint);
-}
-.example dt {
-  color: var(--muted);
-}
-.example dd {
-  font-weight: 500;
-}
-.example svg {
-  color: var(--blue);
-}
-.confirm {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-top: 4px;
-  color: var(--blue);
-  font-weight: 500;
-}
-.answer {
-  gap: 10px;
-}
-.question {
-  padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--blue);
-  color: var(--white);
-  font-weight: 500;
-}
-.answer dl {
-  gap: 0;
-}
-.answer dl div {
-  display: flex;
-  justify-content: space-between;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  background: none;
-}
-.answer dt {
-  color: var(--fg);
-  font-weight: 500;
-}
-.answer dd {
-  color: var(--muted);
-  font-weight: 400;
-}
-
 .services {
   grid-template-columns: 440fr 792fr;
   gap: 80px;
@@ -620,9 +551,7 @@
   .integrations p {
     grid-column: 1 / -1;
   }
-  .integrations li:nth-child(n + 3) .small,
-  .ai .answer,
-  .ai .confirm {
+  .integrations li:nth-child(n + 3) .small {
     display: none;
   }
   .more svg {
@@ -637,23 +566,6 @@
   }
   .ai article > a {
     padding-top: 4px;
-  }
-  .example {
-    padding: 14px;
-  }
-  .example dl {
-    gap: 8px;
-  }
-  .example dl div {
-    grid-template-columns: 1fr 16px;
-    gap: 2px 12px;
-  }
-  .example dt,
-  .example dd {
-    grid-column: 1;
-  }
-  .example svg {
-    grid-area: 1 / 2 / 3 / 3;
   }
   .services {
     gap: 20px;

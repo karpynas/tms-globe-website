@@ -9,6 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Chip } from "@/components/ui/Text";
 import { TextLink } from "@/components/ui/TextLink";
 import { SystemScene } from "@/components/scene/SystemScene";
+import { ChatWindow, OrderWindow } from "./AiWindows";
 import { ProcessTabs } from "./ProcessTabs";
 import styles from "./home.module.css";
 
@@ -133,21 +134,7 @@ export function Home() {
               <Chip>{ai.order.status}</Chip>
             </div>
             <p>{ai.order.text}</p>
-            <div className={styles.example}>
-              <dl>
-                {ai.order.fields.map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                    <Icon name="check" size={16} />
-                  </div>
-                ))}
-              </dl>
-              <p className={styles.confirm}>
-                <Icon name="user" />
-                {ai.order.confirm}
-              </p>
-            </div>
+            <OrderWindow text={ai.order.window} />
             <TextLink link={ai.order.link} />
           </article>
           <article data-lift="whole">
@@ -156,17 +143,7 @@ export function Home() {
               <Chip>{ai.analytics.status}</Chip>
             </div>
             <p>{ai.analytics.text}</p>
-            <div className={`${styles.example} ${styles.answer}`}>
-              <p className={styles.question}>{ai.analytics.question}</p>
-              <dl>
-                {ai.analytics.rows.map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <ChatWindow text={ai.analytics.window} />
             <TextLink link={ai.analytics.link} />
           </article>
         </div>

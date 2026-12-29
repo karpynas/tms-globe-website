@@ -214,8 +214,8 @@ export type HomeContent = {
   ai: Heading & {
     link: LinkRef;
     note: string;
-    order: AiCard & { fields: string[][]; confirm: string };
-    analytics: AiCard & { question: string; rows: string[][] };
+    order: AiCard & { window: OrderWindowText };
+    analytics: AiCard & { window: ChatWindowText };
   };
   services: Heading & { actions: ButtonAction[]; allLink: LinkRef; items: { title: string; text: string; href: string }[] };
   testimonials: Heading & { items: { quote: string; name: string; company: string }[] };
@@ -223,3 +223,22 @@ export type HomeContent = {
   start: Heading & { items: Card[]; pricingLink: LinkRef };
 };
 type AiCard = { title: string; status: string; text: string; link: LinkRef };
+
+/** Pagrindinio puslapio AI kortelių langai. */
+export type OrderWindowText = {
+  label: string;
+  title: string;
+  tabs: string[];
+  document: { title: string; lines: string[][] };
+  form: { title: string; fields: string[][]; confirm: string };
+};
+export type ChatWindowText = {
+  label: string;
+  title: string;
+  question: string;
+  answer: string;
+  columns: string[];
+  rows: string[][];
+  source: string;
+  placeholder: string;
+};

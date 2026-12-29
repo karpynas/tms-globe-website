@@ -230,20 +230,52 @@ export const home: HomeContent = {
       status: "Įjungiama pagal poreikį",
       text: "Iš gauto dokumento perkelia adresus, datas ir krovinį. Užsakymą patvirtina vadybininkas.",
       link: { label: "Plačiau", href: "/lt/ai/uzsakymu-nuskaitymas/" },
-      fields: [
-        ["Pakrovimas", "Vilnius, sausio 11 d., 08:00–10:00"],
-        ["Iškrovimas", "Hamburgas, sausio 13 d., 07:00–12:00"],
-        ["Krovinys", "13 t, 13,6 krovimo metro"],
-      ],
-      confirm: "Patikrina ir patvirtina vadybininkas",
+      window: {
+        label:
+          "TMS Globe langas „DI užsakymai“: kairėje kliento dokumentas, dešinėje iš jo užpildyti užsakymo laukai ir patvirtinimo mygtukas. Demonstraciniai duomenys.",
+        title: "Užsakymai",
+        tabs: ["Kliento užsakymai", "Pervežimai", "DI užsakymai"],
+        document: {
+          title: "Transporto užsakymas",
+          lines: [
+            ["Numeris", "KL-7315"],
+            ["Pakrovimas", "Vilnius, 01.11, 8–10 val."],
+            ["Iškrovimas", "Hamburgas, 01.13, 7–12 val."],
+            ["Krovinys", "13 t, 13,6 krovimo metro"],
+          ],
+        },
+        form: {
+          title: "Užsakymas",
+          fields: [
+            ["Numeris", "KL-7315"],
+            ["Klientas", "Demo Handel GmbH"],
+            ["Pakrovimas", "Vilnius, Lietuva"],
+            ["Data ir laikas", "2027-01-11, 08:00–10:00"],
+            ["Iškrovimas", "Hamburg, Vokietija"],
+            ["Data ir laikas", "2027-01-13, 07:00–12:00"],
+            ["Krovinio svoris, t", "13.0"],
+            ["Krauti metrai (LDM)", "13.6"],
+          ],
+          confirm: "Patvirtinti kaip kliento užsakymą",
+        },
+      },
     },
     analytics: {
       title: "AI analitika",
       status: "Įjungiama pagal poreikį",
       text: "Klausiate savo AI asistento, o jis atsako iš jūsų TMS duomenų. Duomenys tik skaitomi.",
       link: { label: "Plačiau", href: "/lt/ai/mcp/" },
-      question: "Kurių vilkikų techninė apžiūra baigiasi greičiausiai?",
-      rows: [["ABC 123", "2027-01-18"], ["FHG 445", "2027-02-02"], ["AAA 111", "2027-02-20"]],
+      window: {
+        label:
+          "AI asistento pokalbis: į klausimą, kurių vilkikų techninė apžiūra baigiasi greičiausiai, atsakoma sąrašu iš TMS Globe. Demonstraciniai duomenys.",
+        title: "AI asistentas",
+        question: "Kurių vilkikų techninė apžiūra baigiasi greičiausiai?",
+        source: "Duomenys iš TMS Globe",
+        answer: "Greičiausiai baigiasi šių trijų vilkikų techninė apžiūra:",
+        columns: ["Vilkikas", "Galioja iki"],
+        rows: [["ABC 123", "2027-01-18"], ["FHG 445", "2027-02-02"], ["AAA 111", "2027-02-20"]],
+        placeholder: "Užduokite klausimą",
+      },
     },
   },
   services: {

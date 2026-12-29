@@ -1,0 +1,280 @@
+.frame {
+  container-type: inline-size;
+}
+.window {
+  display: grid;
+  aspect-ratio: 58 / 39.5;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #d9dbe7;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgb(13 22 102 / 8%);
+  color: #0d1666;
+  font-size: calc(100cqi / 58);
+  line-height: 1.35;
+}
+.window svg {
+  flex: none;
+  width: 1.7em;
+  height: 1.7em;
+}
+.window strong {
+  font-weight: 600;
+}
+
+/* TMS Globe langas */
+.system {
+  grid-template-columns: 19.4em minmax(0, 1fr);
+  grid-template-rows: 5em minmax(0, 1fr);
+  gap: 1.2em;
+  padding: 0 1.2em 1.2em;
+  background: #f3f3f7;
+}
+.bar {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 2.2em;
+  margin: 0 -1.2em;
+  padding: 0 2em;
+  color: #b9bfe6;
+  background: #0d1666;
+}
+.bar strong {
+  margin-right: auto;
+  color: #fff;
+  font-size: 1.7em;
+  font-weight: 500;
+}
+.bar span {
+  font-size: 1.25em;
+  line-height: 4em;
+}
+.bar span:last-child {
+  color: #fff;
+  box-shadow: inset 0 -0.2em #fff;
+}
+.document,
+.form {
+  background: #fff;
+  border-radius: 0.8em;
+}
+.document {
+  padding: 1.5em 1.2em;
+}
+.document p {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-bottom: 1em;
+  font-size: 1.28em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.document mark {
+  padding: 0.2em 0.45em;
+  color: #fff;
+  background: #c93a27;
+  border-radius: 0.35em;
+  font-size: 0.68em;
+}
+.document div,
+.form div {
+  color: #666b93;
+}
+.document div {
+  margin-bottom: 1em;
+}
+.document span {
+  display: block;
+  width: max-content;
+  margin: 0.15em 0 0 -0.4em;
+  padding: 0.2em 0.4em;
+  color: #0d1666;
+  background: #dfe7ff;
+  border-radius: 0.35em;
+  font-size: 1.28em;
+  font-weight: 500;
+}
+.document i {
+  display: block;
+  width: 88%;
+  height: 0.6em;
+  margin-top: 1.4em;
+  background: #ececf2;
+  border-radius: 1em;
+}
+.document i + i {
+  width: 55%;
+  margin-top: 0.8em;
+}
+.form {
+  display: grid;
+  grid-template-columns: 14.3em minmax(0, 1fr);
+  gap: 0.8em 1em;
+  align-content: space-between;
+  padding: 1.3em;
+}
+.form strong {
+  grid-column: 1 / -1;
+  font-size: 1.5em;
+}
+.form span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2.65em;
+  margin-top: 0.25em;
+  padding: 0 0.6em 0 0.75em;
+  color: #0d1666;
+  background: #f3fcf8;
+  border: 1px solid #29c581;
+  border-radius: 0.5em;
+  font-size: 1.2em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.form svg {
+  width: 1.2em;
+  height: 1.2em;
+  color: #0f7a4c;
+}
+.form b {
+  grid-column: 1 / -1;
+  justify-self: end;
+  padding: 0 1.4em;
+  color: #fff;
+  background: #285aff;
+  border-radius: 0.5em;
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 2.8em;
+}
+
+/* Pokalbio langas */
+.chat {
+  grid-template-columns: 4.6em 1fr;
+  color: #1c1c1f;
+}
+.rail {
+  display: grid;
+  gap: 1.8em;
+  place-content: start center;
+  padding-top: 1.7em;
+  color: #55555e;
+  background: #f7f7f8;
+  border-right: 1px solid #ececef;
+}
+.talk {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.4em 3em 1.6em;
+}
+.talk strong {
+  margin-left: -1.2em;
+  font-size: 1.4em;
+}
+.question {
+  align-self: flex-end;
+  margin-top: 1em;
+  padding: 0.65em 1.1em;
+  background: #f0f0f3;
+  border-radius: 1.3em;
+  font-size: 1.4em;
+}
+.answer {
+  display: grid;
+  gap: 0.9em;
+  margin: auto 0;
+}
+.source {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: #63636d;
+  font-size: 1.2em;
+}
+.source svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+.answer p {
+  font-size: 1.4em;
+}
+.rows div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.7em 0;
+  border-bottom: 1px solid #e6e6ea;
+}
+.rows span {
+  font-size: 1.35em;
+}
+.rows div:first-child span {
+  font-size: 1.2em;
+  font-weight: 600;
+}
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0.7em 0.8em 0.7em 1.4em;
+  color: #63636d;
+  border: 1px solid #dcdce1;
+  border-radius: 3em;
+  box-shadow: 0 0.3em 1.2em rgb(0 0 0 / 5%);
+}
+.composer {
+  font-size: 1.2em;
+}
+.composer i {
+  display: grid;
+  place-items: center;
+  width: 2.6em;
+  height: 2.6em;
+  margin-left: auto;
+  color: #fff;
+  background: #1c1c1f;
+  border-radius: 50%;
+}
+.composer svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+/* Siauroje kortelėje lieka tik svarbiausia, bet įskaitomai. */
+@container (max-width: 460px) {
+  .window {
+    aspect-ratio: auto;
+    font-size: calc(100cqi / 36);
+  }
+  .system {
+    font-size: calc(100cqi / 38);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 5em auto;
+  }
+  .document,
+  .bar span:not(:last-child),
+  .rail {
+    display: none;
+  }
+  .form {
+    grid-template-columns: 14.3em minmax(0, 1fr);
+    gap: 1.1em 1em;
+    padding: 1.4em 1.3em;
+  }
+  .chat {
+    grid-template-columns: 1fr;
+  }
+  .talk {
+    gap: 1.6em;
+    padding: 1.5em 1.6em 1.6em;
+  }
+  .talk strong {
+    margin-left: 0;
+  }
+  .question {
+    margin-top: 0;
+  }
+}
