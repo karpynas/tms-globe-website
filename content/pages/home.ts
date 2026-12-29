@@ -267,13 +267,17 @@ export const home: HomeContent = {
       link: { label: "Plačiau", href: "/lt/ai/mcp/" },
       window: {
         label:
-          "AI asistento pokalbis: į klausimą, kurių vilkikų techninė apžiūra baigiasi greičiausiai, atsakoma sąrašu iš TMS Globe. Demonstraciniai duomenys.",
+          "AI asistento pokalbis: į klausimą, kurie vilkikai praėjusį mėnesį buvo pelningiausi, atsakoma vilkikų pajamų, išlaidų ir skirtumo lentele iš TMS Globe. Demonstraciniai duomenys.",
         title: "AI asistentas",
-        question: "Kurių vilkikų techninė apžiūra baigiasi greičiausiai?",
+        question: "Kurie vilkikai praėjusį mėnesį buvo pelningiausi?",
         source: "Duomenys iš TMS Globe",
-        answer: "Greičiausiai baigiasi šių trijų vilkikų techninė apžiūra:",
-        columns: ["Vilkikas", "Galioja iki"],
-        rows: [["ABC 123", "2027-01-18"], ["FHG 445", "2027-02-02"], ["AAA 111", "2027-02-20"]],
+        answer: "Iš užsakymų pajamų atėmus suvestas išlaidas:",
+        columns: ["Vilkikas", "Pajamos", "Išlaidos", "Skirtumas"],
+        rows: [
+          ["ABC 123", "16 400 €", "13 150 €", "3 250 €"],
+          ["FHG 445", "15 900 €", "13 080 €", "2 820 €"],
+          ["AAA 111", "14 700 €", "12 340 €", "2 360 €"],
+        ],
         placeholder: "Užduokite klausimą",
       },
     },

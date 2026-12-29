@@ -65,8 +65,8 @@ export function ChatWindow({ text }: { text: ChatWindowText }) {
           <span className={styles.source}><Line name="data" />{text.source}</span>
           <p>{text.answer}</p>
           <div className={styles.rows}>
-            {[text.columns, ...text.rows].map(([name, value]) => (
-              <div key={name}><span>{name}</span><span>{value}</span></div>
+            {[text.columns, ...text.rows].map((row) => (
+              <div key={row[0]}>{row.map((cell) => <span key={cell}>{cell}</span>)}</div>
             ))}
           </div>
         </div>

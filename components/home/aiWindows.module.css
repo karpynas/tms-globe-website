@@ -204,12 +204,19 @@
 }
 .rows div {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.1fr 1fr 1fr 1fr;
   padding: 0.7em 0;
   border-bottom: 1px solid #e6e6ea;
 }
 .rows span {
   font-size: 1.35em;
+  white-space: nowrap;
+}
+.rows span + span {
+  text-align: right;
+}
+.rows span:last-child {
+  font-weight: 600;
 }
 .rows div:first-child span {
   font-size: 1.2em;
