@@ -212,13 +212,14 @@ test("pirmo ekrano vaizdas: žingsniai, sustabdymas ir ramus režimas", async ({
   await context.close();
 });
 
-test("remonto ir užsakymo vaizdai parodo visą eigą ir telpa į turinio plotį", async ({ browser, page }) => {
+test("remonto, užsakymo ir nuskaitymo vaizdai parodo visą eigą ir telpa į turinio plotį", async ({ browser, page }) => {
   await page.goto("/lt/");
   const context = await browser.newContext({ reducedMotion: "no-preference" });
   const moving = await context.newPage();
   const views = [
     { path: "/lt/tms-sistema/remontu-valdymas/", scene: 0, step: 4, text: "Sukurti naują pirkimą" },
     { path: "/lt/", scene: 1, step: 3, text: "108.69 EUR" },
+    { path: "/lt/ai/uzsakymu-nuskaitymas/", scene: 0, step: 3, text: "Patvirtinti kaip kliento užsakymą" },
   ];
   for (const view of views) {
     for (const width of [1440, 390]) {

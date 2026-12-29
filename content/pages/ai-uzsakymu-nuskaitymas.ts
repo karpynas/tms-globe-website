@@ -17,7 +17,19 @@ export const page: Page = {
       size: 48,
       lead: "Iš gauto užsakymo dokumento atpažįstami adresai, datos ir krovinys. Vadybininkas patikrina ir patvirtina.",
       actions: [{ label: "Aptarti nuskaitymą", dialog: "needs", variant: "primary" }],
-      media: { kind: "scan" },
+      media: {
+        kind: "scanScene",
+        scene: {
+          label:
+            "AI užsakymo nuskaitymas TMS Globe sistemoje: iš gauto dokumento užpildomi užsakymo laukai, vadybininkas patikrina, parenka klientą ir patvirtina. Demonstraciniai duomenys.",
+          steps: [
+            { name: "Gautas užsakymas", text: "Gaunate kliento užsakymą." },
+            { name: "Nuskaitymas", text: "AI perkelia duomenis į užsakymo laukus." },
+            { name: "Patikra", text: "Vadybininkas patikrina ir papildo, ko trūksta." },
+            { name: "Patvirtinimas", text: "Patvirtinate, ir užsakymas sukurtas." },
+          ],
+        },
+      },
     },
     {
       type: "steps",
