@@ -28,43 +28,6 @@
   font-size: 14px;
   line-height: 20px;
 }
-.scan {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-.mark {
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  background: var(--blue-tint);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-}
-.fields div {
-  position: relative;
-  padding: 8px 24px 8px 0;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 20px;
-}
-.fields dt {
-  color: var(--muted);
-}
-.fields dd {
-  margin-top: 2px;
-  font-weight: 500;
-}
-.fields svg {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  color: var(--blue);
-  transform: translateY(-50%);
-}
-.fields [data-manual] dd {
-  color: var(--blue);
-}
 .chat {
   gap: 16px;
   padding: 28px;
@@ -183,9 +146,6 @@
 }
 
 @media (max-width: 767px) {
-  .scan {
-    grid-template-columns: 1fr;
-  }
   .card,
   .chat {
     padding: 20px;

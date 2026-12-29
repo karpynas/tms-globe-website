@@ -30,25 +30,6 @@ export const integrationMap = {
 
 const demoCaption = "Demonstracinis pavyzdys, ne sistemos ekranas";
 
-/** AI užsakymų nuskaitymo pavyzdys. */
-export const scanExample = {
-  source: {
-    title: "Gautas užsakymas",
-    intro: "Laba diena, prašome pervežti krovinį:",
-    marked: ["Vilnius, 01.11, 8–10 val.", "Hamburgas, 01.13, 7–12 val.", "13 t, 13,6 krovimo metro"],
-  },
-  fields: {
-    title: "Užsakymo laukai",
-    rows: [
-      { label: "Pakrovimas", value: "Vilnius, sausio 11 d., 08:00–10:00" },
-      { label: "Iškrovimas", value: "Hamburgas, sausio 13 d., 07:00–12:00" },
-      { label: "Krovinys", value: "13 t, 13,6 krovimo metro" },
-    ],
-    manual: { label: "Klientas", value: "Pasirenka vadybininkas" },
-  },
-  caption: demoCaption,
-};
-
 /** AI analitikos pokalbio pavyzdys. */
 export const chatExample = {
   title: "Jūsų AI asistentas",

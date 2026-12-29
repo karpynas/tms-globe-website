@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { chatExample, integrationMap, scanExample } from "@/content/special";
+import { chatExample, integrationMap } from "@/content/special";
 import type { ImageRef } from "@/content/types";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./examples.module.css";
@@ -59,48 +59,6 @@ export function IntegrationMap() {
         </div>
       </div>
     </div>
-  );
-}
-
-export function ScanExample() {
-  const { source, fields, caption } = scanExample;
-  return (
-    <figure className={styles.figure}>
-      <div className={styles.scan}>
-        <div className={styles.card} data-tone="white">
-          <p className={styles.cardTitle}>
-            <Icon name="mail" />
-            {source.title}
-          </p>
-          <p className={styles.small}>{source.intro}</p>
-          {source.marked.map((line) => (
-            <p key={line} className={styles.mark}>
-              {line}
-            </p>
-          ))}
-        </div>
-        <div className={styles.card} data-tone="white">
-          <p className={styles.cardTitle}>
-            <Icon name="orders" />
-            {fields.title}
-          </p>
-          <dl className={styles.fields}>
-            {fields.rows.map((row) => (
-              <div key={row.label}>
-                <dt>{row.label}</dt>
-                <dd>{row.value}</dd>
-                <Icon name="check" size={16} />
-              </div>
-            ))}
-            <div data-manual>
-              <dt>{fields.manual.label}</dt>
-              <dd>{fields.manual.value}</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-      <figcaption>{caption}</figcaption>
-    </figure>
   );
 }
 

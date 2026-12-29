@@ -28,7 +28,6 @@ export type Media =
   | { kind: "links"; items: (LinkRef & { text: string })[] }
   | { kind: "calculator" }
   | { kind: "integrationMap" }
-  | { kind: "scan" }
   | { kind: "repairScene"; scene: SceneText }
   | { kind: "scanScene"; scene: SceneText }
   | { kind: "chat" };

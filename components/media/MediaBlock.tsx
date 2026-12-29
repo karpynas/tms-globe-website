@@ -5,7 +5,7 @@ import { SmartLink } from "@/components/ui/SmartLink";
 import { RepairScene } from "@/components/scene/RepairScene";
 import { ScanScene } from "@/components/scene/ScanScene";
 import { Calculator } from "./Calculator";
-import { ChatExample, IntegrationMap, ScanExample } from "./examples";
+import { ChatExample, IntegrationMap } from "./examples";
 import { FactsCard } from "./FactsCard";
 import { Video } from "./Video";
 import styles from "./media.module.css";
@@ -19,8 +19,6 @@ export function MediaBlock({ media, eager }: Props) {
       return <Calculator />;
     case "integrationMap":
       return <IntegrationMap />;
-    case "scan":
-      return <ScanExample />;
     case "chat":
       return <ChatExample />;
     case "repairScene":
