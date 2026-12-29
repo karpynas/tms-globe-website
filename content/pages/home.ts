@@ -56,15 +56,19 @@ export const home: HomeContent = {
       {
         icon: "orders",
         title: "Užsakymas",
-        text: "Įvedate adresus ir krovinį, o sistema parodo maršrutą ir atstumą.",
+        text: "Įvedate adresus ir krovinį, o sistema parodo maršrutą, atstumą ir preliminarius kelių mokesčius.",
         link: { label: "Užsakymų valdymas", href: "/lt/tms-sistema/uzsakymu-valdymas/" },
         media: {
-          kind: "inset",
-          image: {
-            src: "/images/uzsakymo-krovinys-ir-marsrutas.webp",
-            alt: "Užsakymo krovinys, atstumas ir maršrutas žemėlapyje",
-            width: 720,
-            height: 442,
+          kind: "orderScene",
+          scene: {
+            label:
+              "Užsakymo įvedimas TMS Globe sistemoje: parenkamas klientas, krovinys ir adresai, žemėlapyje nubrėžiamas maršrutas, o pervežimo užsakyme parodomi preliminarūs kelių mokesčiai. Demonstraciniai duomenys.",
+            steps: [
+              { name: "Klientas ir krovinys", text: "Įvedate klientą ir krovinį." },
+              { name: "Adresai", text: "Parenkate pasikrovimo ir išsikrovimo adresus." },
+              { name: "Maršrutas", text: "Sistema parodo maršrutą, atstumą ir laiką." },
+              { name: "Kelių mokesčiai", text: "Pervežimo užsakyme matote ir preliminarius kelių mokesčius." },
+            ],
           },
         },
       },

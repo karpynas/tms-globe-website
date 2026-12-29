@@ -1,30 +1,4 @@
 /* Spalvos ir matmenys – iš tikro sistemos planavimo kalendoriaus. */
-.frame {
-  overflow: hidden;
-  background: #0d1666;
-  border: 1px solid var(--navy-outline);
-  border-radius: var(--radius);
-}
-.view {
-  position: relative;
-  aspect-ratio: 680 / 440;
-  overflow: hidden;
-  color: #0d1666;
-  background: #f3f3f7;
-  font-size: 12px;
-  line-height: 1.35;
-  user-select: none;
-}
-.stage {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 680px;
-  height: 440px;
-  opacity: 0;
-  transform-origin: 0 0;
-  transition: opacity 0.4s;
-}
 .world {
   position: absolute;
   top: 0;
@@ -34,14 +8,6 @@
   transform: scale(0.6);
   transform-origin: 0 0;
 }
-.stage[data-on],
-.stage [data-on] {
-  opacity: 1;
-}
-.stage svg {
-  flex: none;
-}
-
 .menu {
   position: absolute;
   inset: 0 0 auto;
@@ -401,14 +367,6 @@
   border-radius: 50%;
   opacity: 0;
 }
-.cursor {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
 .tablet {
   position: absolute;
   top: 58px;
@@ -532,80 +490,9 @@
   border-radius: 0;
 }
 
-.bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  padding: 6px 8px 6px 16px;
-}
-.bar p {
-  flex: 1;
-  color: #fff;
-  font-size: 15px;
-  line-height: 20px;
-}
-.steps {
-  display: flex;
-}
-.steps button,
-.toggle {
-  display: grid;
-  place-items: center;
-  height: 36px;
-  color: #fff;
-  border-radius: 6px;
-  cursor: pointer;
-}
-.steps button {
-  width: 28px;
-}
-.steps button::before {
-  width: 20px;
-  height: 4px;
-  background: var(--navy-outline);
-  border-radius: 2px;
-  content: "";
-  transition: background-color 0.3s;
-}
-.steps button:hover::before {
-  background: var(--blue-light);
-}
-.steps button[aria-current]::before {
-  background: #fff;
-}
-.toggle {
-  width: 36px;
-}
-.toggle:hover {
-  background: #27318c;
-}
-
-@media (max-width: 1199px) {
-  .bar p {
-    font-size: 14px;
-  }
-}
 @media (max-width: 767px) {
-  .view {
-    aspect-ratio: 1;
-  }
-  .stage {
-    width: 320px;
-    height: 320px;
-  }
   .world {
     transform: scale(0.8) translateY(-30px);
-  }
-  .bar {
-    min-height: 56px;
-  }
-  .steps {
-    display: none;
-  }
-  .toggle {
-    width: 44px;
-    height: 44px;
   }
   .statuses {
     top: 12px;

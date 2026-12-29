@@ -2,6 +2,7 @@ import type { Media } from "@/content/types";
 import { Icon } from "@/components/ui/Icon";
 import { Picture } from "@/components/ui/Picture";
 import { SmartLink } from "@/components/ui/SmartLink";
+import { RepairScene } from "@/components/scene/RepairScene";
 import { Calculator } from "./Calculator";
 import { ChatExample, IntegrationMap, ScanExample } from "./examples";
 import { FactsCard } from "./FactsCard";
@@ -21,6 +22,8 @@ export function MediaBlock({ media, eager }: Props) {
       return <ScanExample />;
     case "chat":
       return <ChatExample />;
+    case "repairScene":
+      return <RepairScene scene={media.scene} />;
     case "links":
       return (
         <ul className={styles.links}>

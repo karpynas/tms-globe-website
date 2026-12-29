@@ -8,8 +8,8 @@ import { Actions, Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Chip } from "@/components/ui/Text";
 import { TextLink } from "@/components/ui/TextLink";
+import { SystemScene } from "@/components/scene/SystemScene";
 import { ProcessTabs } from "./ProcessTabs";
-import { SystemScene } from "./SystemScene";
 import styles from "./home.module.css";
 
 type SectionProps = {

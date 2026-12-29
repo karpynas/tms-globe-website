@@ -1,0 +1,335 @@
+/* Spalvos ir matmenys – iš tikros sistemos užsakymo formos. */
+.world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1060px;
+  height: 660px;
+  background: #f3f3f7;
+  font-size: 13px;
+  font-weight: 500;
+  transform: scale(0.812);
+  transform-origin: 0 0;
+}
+.menu {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  gap: 30px;
+  height: 128px;
+  padding: 12px 24px;
+  color: #b9bfe6;
+  background: #0d1666;
+}
+.menu span {
+  height: 26px;
+}
+.menu span:nth-child(2) {
+  color: #fff;
+  border-bottom: 2px solid #285aff;
+}
+.menu strong {
+  position: absolute;
+  top: 47px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 500;
+}
+.card {
+  position: absolute;
+  left: 12px;
+  width: 1036px;
+  background: #fff;
+  border-radius: 14px;
+}
+.title,
+.stop > strong {
+  position: absolute;
+  left: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.title em {
+  margin-left: 16px;
+  color: #285aff;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  text-decoration: underline;
+}
+.label {
+  position: absolute;
+  color: #9ea2c2;
+  font-weight: 400;
+  line-height: 34px;
+  white-space: nowrap;
+}
+.field {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 10px 0 13px;
+  overflow: hidden;
+  background: #f3f3f7;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: border-color 0.2s;
+}
+.field[data-on] {
+  border-color: #285aff;
+}
+.field > svg {
+  margin-left: auto;
+}
+.field > b {
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  background: #8f8f8f;
+  border-radius: 3px;
+}
+.field[data-select]::after {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: -4px 2px 0 auto;
+  border: solid #0d1666;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  content: "";
+}
+.field [data-placeholder] {
+  color: #9ea2c2;
+}
+.field [data-value] {
+  color: inherit;
+}
+.stop {
+  position: absolute;
+  left: 0;
+}
+.stop > strong {
+  left: 60px;
+}
+.stop > i {
+  width: 26px;
+  position: absolute;
+  top: 52px;
+  left: 24px;
+}
+.stop > span {
+  position: absolute;
+  top: 26px;
+  color: #9ea2c2;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+}
+.search {
+  width: 330px;
+}
+.search > div:first-child {
+  height: 32px;
+  margin-bottom: 6px;
+  padding: 0 12px;
+  background: #f3f3f7;
+  border: 1.5px solid #285aff;
+  border-radius: 6px;
+  line-height: 29px;
+}
+.search > div:last-child:not([data-on]) {
+  opacity: 0;
+}
+.search span {
+  white-space: nowrap;
+}
+
+/* Žemėlapio plotis ir poslinkis parinkti taip, kad matytųsi visas maršrutas. */
+.map {
+  --map: 420px;
+  --x: -46px;
+  --y: 0px;
+  position: absolute;
+  top: 358px;
+  left: 700px;
+  width: 330px;
+  height: 129px;
+  overflow: hidden;
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.route {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--map);
+  aspect-ratio: 1226 / 377;
+}
+.route img,
+.route svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.route path {
+  fill: none;
+  stroke: #ef4438;
+  stroke-width: 7;
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.distance {
+  position: absolute;
+  top: 500px;
+  left: 700px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 8px;
+  width: 330px;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.distance span {
+  padding-bottom: 7px;
+  color: #9ea2c2;
+  border-bottom: 1px dashed #9ea2c2;
+  font-weight: 400;
+}
+.distance strong:last-child {
+  text-align: right;
+}
+.distance strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.trip {
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  width: 780px;
+  height: 380px;
+  padding: 14px 22px;
+  background: #fff;
+  border: 1px solid #d9dbe7;
+  border-radius: 14px;
+  box-shadow: 0 16px 44px rgb(13 22 102 / 18%);
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.35s,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.trip[data-on] {
+  transform: none;
+}
+.trip > p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.trip > p span {
+  padding: 3px 12px;
+  border: 1px solid #0d1666;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.trip .map {
+  --map: 736px;
+  --x: 0px;
+  --y: -8px;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 192px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1.1fr 2fr 110px;
+  align-items: center;
+  height: 27px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: 0.35s;
+}
+.row[data-on],
+.map + .row {
+  opacity: 1;
+  transform: none;
+}
+.map + .row {
+  height: 32px;
+  margin-top: 4px;
+  color: #9ea2c2;
+  border-bottom: 1px solid #c9cbda;
+}
+.map + .row + .row {
+  height: 36px;
+  border-bottom: 1px dashed #9ea2c2;
+}
+.row strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.row > :last-child {
+  justify-self: end;
+}
+.row > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.row mark {
+  display: inline-block;
+  margin-left: -10px;
+  padding: 3px 10px;
+  color: inherit;
+  background: transparent;
+  border-radius: 6px;
+  transform-origin: 0 50%;
+  transition: 0.4s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+.row mark[data-on] {
+  color: #fff;
+  background: #285aff;
+  transform: scale(1.12);
+}
+
+@media (max-width: 767px) {
+  .trip {
+    top: 8px;
+    left: 8px;
+    width: 304px;
+    height: 304px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .trip > p {
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+  .trip > p span {
+    display: none;
+  }
+  .trip .map {
+    --map: 340px;
+    --x: -34px;
+    --y: 0px;
+    height: 104px;
+  }
+  .row {
+    grid-template-columns: 1fr 1.25fr 92px;
+  }
+}

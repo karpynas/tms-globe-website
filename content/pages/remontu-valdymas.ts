@@ -20,12 +20,18 @@ export const page: Page = {
         { label: "Žiūrėti vaizdo įrašą", href: "#video", variant: "secondary" },
       ],
       media: {
-        kind: "image",
-        src: "/images/remontu-planas-fragmentas.webp",
-        alt: "TMS Globe remontų sąrašas",
-        width: 820,
-        height: 470,
-        bleed: true,
+        kind: "repairScene",
+        scene: {
+          label:
+            "Remontų eiga TMS Globe sistemoje: užfiksuojamas gedimas, parenkamas servisas ir data, remontas matomas kalendoriuje, darbas pažymimas baigtu ir susiejamas su serviso sąskaita.",
+          steps: [
+            { name: "Gedimas", text: "Užfiksuojate gedimą ir nurodote svarbą." },
+            { name: "Planas", text: "Parenkate servisą, datą ir laiką." },
+            { name: "Kalendorius", text: "Remontas matomas kalendoriuje prie vilkiko." },
+            { name: "Baigtas remontas", text: "Pažymite, kad remontas baigtas, ir įrašote kainą." },
+            { name: "Sąskaita", text: "Remontą susiejate su serviso sąskaita." },
+          ],
+        },
       },
     },
     {

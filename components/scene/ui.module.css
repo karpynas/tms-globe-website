@@ -1,0 +1,54 @@
+/* Bendros sistemos lango dalys: išskleisti sąrašai ir uždangos. */
+.list {
+  position: absolute;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #d9dbe7;
+  border-radius: 7px;
+  box-shadow: 0 8px 22px rgb(13 22 102 / 16%);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: 0.18s;
+}
+.list[data-on] {
+  transform: none;
+}
+.list span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 5px;
+}
+.list span[data-on] {
+  background: #e9eeff;
+}
+.list [data-accent] {
+  color: #285aff;
+}
+.list [data-level]::before {
+  width: 15px;
+  height: 15px;
+  background: #ccc;
+  border-radius: 4px;
+  content: "";
+}
+.list [data-level="1"]::before {
+  background: #e59c46;
+}
+.list [data-level="2"]::before {
+  background: #f15642;
+}
+
+.wash,
+.shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(243 243 247 / 80%);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.shade {
+  background: rgb(13 22 102 / 34%);
+}

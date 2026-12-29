@@ -199,7 +199,7 @@ test("pirmo ekrano vaizdas: žingsniai, sustabdymas ir ramus režimas", async ({
   const context = await browser.newContext({ reducedMotion: "no-preference", viewport: { width: 1440, height: 900 } });
   const moving = await context.newPage();
   await moving.goto(new URL("/lt/", page.url()).href);
-  const scene = moving.locator("[data-scene]");
+  const scene = moving.locator("[data-scene]").first();
   await scene.getByRole("button", { name: "Siuntimas vairuotojui" }).click();
   await expect(scene.getByText("reisas nusiunčiamas vairuotojui į planšetę", { exact: false }).last()).toBeVisible();
   await expect(scene.locator("[data-part=tablet]")).toHaveAttribute("data-on", "", { timeout: 6000 });
@@ -209,6 +209,32 @@ test("pirmo ekrano vaizdas: žingsniai, sustabdymas ir ramus režimas", async ({
   expect(await task()).toBe("Nauja užduotis");
   await moving.waitForTimeout(3000);
   expect(await task()).toBe("Nauja užduotis");
+  await context.close();
+});
+
+test("remonto ir užsakymo vaizdai parodo visą eigą ir telpa į turinio plotį", async ({ browser, page }) => {
+  await page.goto("/lt/");
+  const context = await browser.newContext({ reducedMotion: "no-preference" });
+  const moving = await context.newPage();
+  const views = [
+    { path: "/lt/tms-sistema/remontu-valdymas/", scene: 0, step: 4, text: "Sukurti naują pirkimą" },
+    { path: "/lt/", scene: 1, step: 3, text: "108.69 EUR" },
+  ];
+  for (const view of views) {
+    for (const width of [1440, 390]) {
+      await moving.setViewportSize({ width, height: 900 });
+      await moving.goto(new URL(view.path, page.url()).href);
+      const scene = moving.locator("[data-scene]").nth(view.scene);
+      await scene.scrollIntoViewIfNeeded();
+      const box = (await scene.boundingBox())!;
+      expect(box.width).toBeGreaterThan(width === 390 ? 280 : 550);
+      expect(box.x + box.width).toBeLessThan(width);
+      if (width === 390) continue;
+      await scene.getByRole("button").nth(view.step).click();
+      await expect(scene.getByText(view.text).first()).toBeVisible();
+      if (view.scene) await expect(scene.locator("[data-part=tolls]")).toHaveAttribute("data-on", "", { timeout: 8000 });
+    }
+  }
   await context.close();
 });
 

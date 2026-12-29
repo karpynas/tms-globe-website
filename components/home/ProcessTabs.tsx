@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import type { HomeContent, ProcessMedia } from "@/content/types";
 import { ReportCard } from "@/components/media/ReportCard";
+import { OrderScene } from "@/components/scene/OrderScene";
 import { Icon } from "@/components/ui/Icon";
 import { Picture } from "@/components/ui/Picture";
 import { TextLink } from "@/components/ui/TextLink";
@@ -10,6 +11,8 @@ import styles from "./process.module.css";
 
 function StepMedia({ media }: { media: ProcessMedia }) {
   switch (media.kind) {
+    case "orderScene":
+      return <OrderScene scene={media.scene} />;
     case "report":
       return <ReportCard report={media.report} />;
     case "documents":

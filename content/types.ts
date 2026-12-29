@@ -16,6 +16,9 @@ export type VideoRef = { id: string; title: string; caption?: string };
 export type FactRow = { label: string; value: string; accent?: "blue" | "red" };
 export type Facts = { icon: IconName; title: string; rows: FactRow[]; compact?: boolean };
 
+/** Judančio sistemos vaizdo aprašas ir žingsnių paaiškinimai. */
+export type SceneText = { label: string; steps: { name: string; text: string }[] };
+
 export type Media =
   | ({ kind: "image"; caption?: string; bleed?: boolean } & ImageRef)
   | ({ kind: "video" } & VideoRef)
@@ -26,6 +29,7 @@ export type Media =
   | { kind: "calculator" }
   | { kind: "integrationMap" }
   | { kind: "scan" }
+  | { kind: "repairScene"; scene: SceneText }
   | { kind: "chat" };
 
 export type Card = {
@@ -193,10 +197,11 @@ export type Page = PageMeta & { sections: Section[] };
 export type ProcessMedia =
   | { kind: "screen" | "inset" | "sheet"; image: ImageRef }
   | { kind: "documents"; image: ImageRef; title: string; items: { title: string; text: string }[] }
-  | { kind: "report"; report: Report };
+  | { kind: "report"; report: Report }
+  | { kind: "orderScene"; scene: SceneText };
 
 export type HomeContent = {
-  hero: { eyebrow: string; title: string; lead: string; actions: ButtonAction[]; scene: { label: string; steps: { name: string; text: string }[] } };
+  hero: { eyebrow: string; title: string; lead: string; actions: ButtonAction[]; scene: SceneText };
   clients: { title: string; association: { title: string; since: string } };
   audience: Heading & { items: Card[] };
   process: Heading & {

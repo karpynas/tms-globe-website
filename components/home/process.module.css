@@ -86,6 +86,14 @@
   object-fit: cover;
   object-position: left top;
 }
+.media[data-kind="orderScene"] {
+  display: block;
+  place-items: normal;
+  aspect-ratio: auto;
+  overflow: visible;
+  border: 0;
+  background: none;
+}
 .media[data-kind="inset"] {
   padding: 14px 8% 14px;
 }
@@ -204,6 +212,9 @@
     aspect-ratio: 350 / 240;
     border-width: 1px 0 0;
     border-radius: 0;
+  }
+  .media[data-kind="orderScene"] {
+    padding: 0 12px 12px;
   }
   .media[data-kind="inset"] {
     padding: 20px 12px;
