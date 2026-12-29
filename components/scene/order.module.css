@@ -60,7 +60,7 @@
 }
 .label {
   position: absolute;
-  color: #9ea2c2;
+  color: #666b93;
   font-weight: 400;
   line-height: 34px;
   white-space: nowrap;
@@ -102,7 +102,7 @@
   content: "";
 }
 .field [data-placeholder] {
-  color: #9ea2c2;
+  color: #666b93;
 }
 .field [data-value] {
   color: inherit;
@@ -123,7 +123,7 @@
 .stop > span {
   position: absolute;
   top: 26px;
-  color: #9ea2c2;
+  color: #666b93;
   font-size: 12px;
   font-weight: 400;
   line-height: 20px;
@@ -197,7 +197,7 @@
 }
 .distance span {
   padding-bottom: 7px;
-  color: #9ea2c2;
+  color: #666b93;
   border-bottom: 1px dashed #9ea2c2;
   font-weight: 400;
 }
@@ -272,7 +272,7 @@
 .map + .row {
   height: 32px;
   margin-top: 4px;
-  color: #9ea2c2;
+  color: #666b93;
   border-bottom: 1px solid #c9cbda;
 }
 .map + .row + .row {

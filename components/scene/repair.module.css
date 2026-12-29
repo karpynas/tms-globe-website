@@ -54,7 +54,7 @@
   width: 354px;
 }
 .info span {
-  color: #9ea2c2;
+  color: #666b93;
   font-weight: 400;
   text-align: right;
 }
@@ -96,7 +96,7 @@
 }
 .heads {
   height: 24px;
-  color: #9ea2c2;
+  color: #666b93;
   font-weight: 400;
   white-space: nowrap;
 }
@@ -131,7 +131,7 @@
   content: "";
 }
 .row [data-placeholder] {
-  color: #9ea2c2;
+  color: #666b93;
 }
 .row [data-placeholder][data-value] {
   color: inherit;
@@ -277,7 +277,7 @@
 }
 .truck span {
   display: block;
-  color: #9ea2c2;
+  color: #666b93;
 }
 .repairDay > span {
   display: block;
@@ -328,7 +328,7 @@
   font-weight: 600;
 }
 .panel > span {
-  color: #9ea2c2;
+  color: #666b93;
   font-weight: 400;
 }
 .panel > div {

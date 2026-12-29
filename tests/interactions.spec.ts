@@ -194,7 +194,7 @@ test("slenkant sekcijos pasirodo, paspausti galima visą kortelę", async ({ bro
 test("pirmo ekrano vaizdas: žingsniai, sustabdymas ir ramus režimas", async ({ page, browser }) => {
   await page.goto("/lt/");
   // Išjungus animacijas įrenginyje vaizdas pats nejuda.
-  await expect(page.getByRole("button", { name: "Leisti vaizdą" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Leisti vaizdą" }).first()).toBeVisible();
 
   const context = await browser.newContext({ reducedMotion: "no-preference", viewport: { width: 1440, height: 900 } });
   const moving = await context.newPage();
