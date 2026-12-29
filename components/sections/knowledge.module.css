@@ -128,10 +128,17 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  transition: border-color 0.15s;
 }
 .articles a:hover {
   border-color: var(--blue);
+}
+.articles img {
+  transition: scale 0.35s ease-out;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .articles a:hover img {
+    scale: 1.03;
+  }
 }
 .articles img {
   width: 100%;

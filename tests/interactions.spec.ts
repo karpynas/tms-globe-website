@@ -154,3 +154,39 @@ test("pradžios ekrane tekstas kairėje, sistemos ekranas dešinėje", async ({ 
   expect(screen.x).toBeGreaterThan(title.x + title.width);
   expect(Math.abs(screen.y - title.y)).toBeLessThan(60);
 });
+
+test("meniu nuorodos vienoje eilėje ir telpa į langą", async ({ page }) => {
+  for (const width of [1260, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/lt/");
+    const menu = page.getByRole("navigation", { name: "Pagrindinis meniu" });
+    for (const name of ["Sprendimai", "AI", "Paslaugos", "Apie mus", "Sistema"]) {
+      const item = menu.getByRole("listitem").filter({ has: page.getByRole("button", { name, exact: true }) });
+      await item.getByRole("button", { name, exact: true }).click();
+      const boxes = await item.getByRole("link").evaluateAll((all) =>
+        all.map((link) => ({ y: link.getBoundingClientRect().y, right: link.getBoundingClientRect().right })),
+      );
+      expect(new Set(boxes.map((box) => Math.round(box.y))).size, `${name} ${width}`).toBe(name === "Sistema" ? 2 : 1);
+      const header = await page.getByRole("banner").evaluate((bar) => bar.firstElementChild!.scrollWidth - innerWidth);
+      expect(header, `antraštė ${width}`).toBeLessThanOrEqual(0);
+      expect(Math.max(...boxes.map((box) => box.right)), `${name} ${width}`).toBeLessThanOrEqual(width - 40);
+    }
+  }
+});
+
+test("slenkant sekcijos pasirodo, paspausti galima visą kortelę", async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: "no-preference", viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  await page.goto("http://localhost:3310/lt/");
+  const waiting = page.locator("[data-reveal=wait]");
+  await expect(waiting.first()).toBeAttached();
+  for (let i = 0; i < 14; i++) {
+    await page.mouse.wheel(0, 700);
+    await page.waitForTimeout(120);
+  }
+  await expect(waiting).toHaveCount(0);
+  const card = page.locator("main li[data-lift]").nth(1);
+  await card.click({ position: { x: 40, y: 60 } });
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await context.close();
+});

@@ -101,7 +101,7 @@ export function Article({ section }: { section: ArticleSection }) {
               ))}
             </ul>
           </nav>
-          <SmartLink href={section.product.href} className={styles.product}>
+          <SmartLink href={section.product.href} className={styles.product} data-lift>
             <span className={styles.tag}>{section.product.tag}</span>
             <strong>{section.product.title}</strong>
             <span>{section.product.text}</span>

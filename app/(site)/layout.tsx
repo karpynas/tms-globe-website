@@ -1,6 +1,7 @@
 import { DialogProvider } from "@/components/dialogs/DialogProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { Motion } from "@/components/layout/Motion";
 import { isProduction } from "@/lib/site";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -14,6 +15,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         {children}
       </main>
       <Footer />
+      <Motion />
     </DialogProvider>
   );
 }

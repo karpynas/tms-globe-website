@@ -134,7 +134,7 @@ export function Home() {
 
       <HomeSection tone="white" title={ai.title} link={ai.link}>
         <div className={styles.ai}>
-          <article>
+          <article data-lift="whole">
             <div className={styles.aiTitle}>
               <h3>{ai.order.title}</h3>
               <Chip>{ai.order.status}</Chip>
@@ -157,7 +157,7 @@ export function Home() {
             </div>
             <TextLink link={ai.order.link} />
           </article>
-          <article>
+          <article data-lift="whole">
             <div className={styles.aiTitle}>
               <h3>{ai.analytics.title}</h3>
               <Chip>{ai.analytics.status}</Chip>
@@ -235,7 +235,7 @@ export function Home() {
       <HomeSection tone="white" title={start.title} gap={32}>
         <ul className={styles.start}>
           {start.items.map((item) => (
-            <li key={item.title}>
+            <li key={item.title} data-lift="whole">
               <h3>{item.title}</h3>
               <p>{item.text}</p>
               {item.button && <Button action={item.button} />}

@@ -26,7 +26,7 @@ export function MediaBlock({ media, eager }: Props) {
         <ul className={styles.links}>
           {media.items.map((item) => (
             <li key={item.href}>
-              <SmartLink href={item.href} data-tone="white">
+              <SmartLink href={item.href} data-tone="white" data-lift>
                 <span>
                   {item.label}
                   <strong>{item.text}</strong>

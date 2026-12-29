@@ -258,7 +258,7 @@ export function Related({ section }: { section: RelatedSection }) {
       <ul className={styles.related}>
         {section.items.map((item) => (
           <li key={item.title}>
-            <SmartLink href={item.href} data-stacked={!item.text}>
+            <SmartLink href={item.href} data-lift data-stacked={!item.text}>
               <h3>{item.title}</h3>
               <Icon name="arrow" size={item.text ? 22 : 24} />
               {item.text && <p>{item.text}</p>}

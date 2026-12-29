@@ -12,7 +12,11 @@ import cardStyles from "./cards.module.css";
 
 function CardItem({ item, onGradient }: { item: Card; onGradient: boolean }) {
   return (
-    <li className={cardStyles.card} {...(onGradient && { "data-tone": "white" })}>
+    <li
+      className={cardStyles.card}
+      data-lift={item.link || item.button ? "whole" : undefined}
+      {...(onGradient && { "data-tone": "white" })}
+    >
       {item.icon && <Icon name={item.icon} size={26} className={cardStyles.icon} />}
       {item.tag && <p className={cardStyles.tag}>{item.tag}</p>}
       <h3>{item.title}</h3>

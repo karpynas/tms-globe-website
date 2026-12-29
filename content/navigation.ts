@@ -11,7 +11,7 @@ export const externalLinks = {
   privacy: "https://tmsglobe.com/lt/privacy-policy/",
 };
 
-type MenuColumn = { title: string; links: LinkRef[][] };
+type MenuColumn = { title: string; links: LinkRef[] };
 export type MenuItem = { label: string; href?: string; columns?: MenuColumn[] };
 
 const system = {
@@ -51,21 +51,18 @@ export const mainMenu: MenuItem[] = [
   {
     label: "Sistema",
     columns: [
-      { title: "Sistema", links: [[system.overview]] },
+      { title: "Sistema", links: [system.overview] },
       {
         title: "Transporto operacijos",
-        links: [
-          [system.orders, system.planning, system.fleet],
-          [system.drivers, system.repairs],
-        ],
+        links: [system.orders, system.planning, system.fleet, system.drivers, system.repairs],
       },
-      { title: "Verslo valdymas", links: [[system.finance, system.clients, system.integrations]] },
+      { title: "Verslo valdymas", links: [system.finance, system.clients, system.integrations] },
     ],
   },
-  { label: "Sprendimai", columns: [{ title: "Sprendimai", links: [solutions] }] },
-  { label: "AI", columns: [{ title: "AI", links: [ai] }] },
-  { label: "Paslaugos", columns: [{ title: "Paslaugos", links: [services] }] },
-  { label: "Apie mus", columns: [{ title: "Apie mus", links: [company] }] },
+  { label: "Sprendimai", columns: [{ title: "Sprendimai", links: solutions }] },
+  { label: "AI", columns: [{ title: "AI", links: ai }] },
+  { label: "Paslaugos", columns: [{ title: "Paslaugos", links: services }] },
+  { label: "Apie mus", columns: [{ title: "Apie mus", links: company }] },
   pricing,
 ];
 

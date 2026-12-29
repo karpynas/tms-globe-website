@@ -51,6 +51,9 @@
   border: 0;
   object-fit: cover;
 }
+.video img {
+  transition: scale 0.35s ease-out;
+}
 .play {
   position: absolute;
   display: grid;
@@ -67,7 +70,12 @@
 }
 .video:hover .play {
   background: var(--blue-hover);
-  transform: translate(-50%, -50%) scale(1.06);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .video:hover img {
+    scale: 1.03;
+  }
 }
 
 .facts {

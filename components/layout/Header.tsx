@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { externalLinks, mainMenu } from "@/content/navigation";
 import type { ButtonAction } from "@/content/types";
 import { Button } from "@/components/ui/Button";
-import { Chevron } from "@/components/ui/Icon";
+import { Chevron, Icon } from "@/components/ui/Icon";
 import { LanguageMenu } from "./LanguageMenu";
 import { Logo } from "./Logo";
 import styles from "./layout.module.css";
@@ -81,23 +81,20 @@ function HeaderBar({ pathname }: { pathname: string }) {
                     {item.columns.map((column) => (
                       <div key={column.title} className={styles.panelColumn}>
                         <p>{column.title}</p>
-                        <div className={styles.panelLinks}>
-                          {column.links.map((links) => (
-                            <ul key={links[0].href}>
-                              {links.map((link) => (
-                                <li key={link.href}>
-                                  <Link
-                                    href={link.href}
-                                    onClick={close}
-                                    aria-current={pathname === link.href ? "page" : undefined}
-                                  >
-                                    {link.label}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
+                        <ul style={{ "--n": column.links.length } as React.CSSProperties}>
+                          {column.links.map((link) => (
+                            <li key={link.href}>
+                              <Link
+                                href={link.href}
+                                onClick={close}
+                                aria-current={pathname === link.href ? "page" : undefined}
+                              >
+                                {link.label}
+                                <Icon name="arrow" size={18} />
+                              </Link>
+                            </li>
                           ))}
-                        </div>
+                        </ul>
                       </div>
                     ))}
                   </div>

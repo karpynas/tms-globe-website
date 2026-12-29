@@ -8,6 +8,8 @@
   border: 0;
   border-radius: var(--radius);
   box-shadow: 0 0 80px rgb(13 20 89 / 0.6);
+  animation: appear 0.2s ease-out;
+  --from: 12px;
 }
 .dialog::backdrop {
   background: rgb(13 20 89 / 0.6);

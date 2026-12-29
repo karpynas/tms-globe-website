@@ -73,7 +73,7 @@ export function Knowledge({ section, articles, videos }: Props) {
           <ul className={styles.articles}>
             {[...found.articles, ...found.videos].map((item) => (
               <li key={`${item.href}-${item.title}`}>
-                <Link href={item.href}>
+                <Link href={item.href} data-lift>
                   {(item.image ?? foundImages.get(item.href)) && (
                     <Picture image={(item.image ?? foundImages.get(item.href))!} sizes="(max-width: 767px) 100vw, 420px" />
                   )}
@@ -94,7 +94,7 @@ export function Knowledge({ section, articles, videos }: Props) {
             <ul className={styles.news}>
               {news.items.map((item) => (
                 <li key={item.title}>
-                  <Link href={item.href}>
+                  <Link href={item.href} data-lift>
                     <Icon name={item.icon} size={28} />
                     <h3>{item.title}</h3>
                     <p>{item.text}</p>
@@ -112,7 +112,7 @@ export function Knowledge({ section, articles, videos }: Props) {
             <ul className={styles.articles}>
               {section.articles.items.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href}>
+                  <Link href={item.href} data-lift>
                     <Picture image={item.image} sizes="(max-width: 767px) 100vw, 420px" />
                     <div className={styles.articleText}>
                       <p className={styles.meta}>{item.meta}</p>
