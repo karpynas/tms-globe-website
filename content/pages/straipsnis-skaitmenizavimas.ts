@@ -99,7 +99,7 @@ export const page: Page = {
                 width: 800,
                 height: 430,
               },
-              caption: "Užsakymų sąrašas TMS Globe sistemoje, demonstraciniai duomenys",
+              caption: "Užsakymų sąrašas TMS Globe sistemoje",
             },
           ],
         },

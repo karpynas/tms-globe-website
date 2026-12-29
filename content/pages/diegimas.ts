@@ -31,7 +31,6 @@ export const page: Page = {
         ],
         icon: "check",
         title: "Pasiruošimas diegimui",
-        caption: "Demonstracinis pavyzdys, ne sistemos ekranas",
       },
     },
     {

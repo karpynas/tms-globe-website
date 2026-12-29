@@ -143,7 +143,7 @@ export const page: Page = {
             short: "Įvykdyti klientų užsakymai",
           },
         ],
-        note: "Pavyzdys pagal sistemos formuojamą Excel ataskaitą. Demonstraciniai duomenys.",
+        note: "Pavyzdys pagal sistemos formuojamą Excel ataskaitą.",
       },
       aside: {
         title: "Ką rodo šis pavyzdys",
@@ -151,7 +151,6 @@ export const page: Page = {
           "Pajamos už 11 užsakymų – 9 550,00 EUR. Visos suvestos išlaidos ir vairuotojo atlyginimas – 6 936,39 EUR.",
           "Skirtumas – 2 613,61 EUR. Iš jo dar reikia padengti bendras įmonės išlaidas, kurių reiso ataskaitoje nėra.",
         ],
-        note: "Skaičiai demonstraciniai, tai nėra kliento rezultatas.",
         link: {
           label: "Kaip skaičiuoti reiso pelningumą",
           href: "/lt/ziniu-centras/kaip-ivertinti-reiso-pelninguma/",

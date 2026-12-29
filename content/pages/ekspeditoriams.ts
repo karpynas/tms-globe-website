@@ -31,7 +31,6 @@ export const page: Page = {
           icon: "invoices",
           title: "Vieno pervežimo kaina",
         },
-        caption: "Demonstracinis pavyzdys, ne sistemos ekranas",
       },
     },
     {

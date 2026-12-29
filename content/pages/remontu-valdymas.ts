@@ -95,7 +95,6 @@ export const page: Page = {
         ],
         icon: "repairs",
         title: "Baigti darbai · FHG445",
-        caption: "Demonstracinis pavyzdys, ne sistemos ekranas",
       },
       mediaWidth: 560,
     },

@@ -119,7 +119,7 @@ export type VideoPairSection = {
 export type ReportSection = {
   type: "report";
   report: Report;
-  aside: { title: string; paragraphs: string[]; note: string; link: LinkRef };
+  aside: { title: string; paragraphs: string[]; note?: string; link: LinkRef };
 } & Heading & Toned;
 export type QuoteSection = { type: "quote"; quote: string; name: string; company: string; link: LinkRef } & Toned;
 export type FlowSection = { type: "flow"; items: { title: string; text: string; accent?: boolean }[] } & Heading & Toned;
@@ -213,7 +213,6 @@ export type HomeContent = {
   integrations: Heading & { link: LinkRef; items: { title: string; status: string; systems: string; text: string }[] };
   ai: Heading & {
     link: LinkRef;
-    note: string;
     order: AiCard & { window: OrderWindowText };
     analytics: AiCard & { window: ChatWindowText };
   };

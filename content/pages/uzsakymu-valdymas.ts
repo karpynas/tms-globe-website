@@ -98,7 +98,7 @@ export const page: Page = {
         alt: "Pervežimo užsakymo maršrutas žemėlapyje ir sąnaudų laukai",
         width: 720,
         height: 364,
-        caption: "Pervežimo užsakymo maršrutas ir kelių mokesčiai pagal šalis. Demonstraciniai duomenys",
+        caption: "Pervežimo užsakymo maršrutas ir kelių mokesčiai pagal šalis",
       },
       mediaWidth: 720,
     },
@@ -120,7 +120,7 @@ export const page: Page = {
         alt: "TMS Globe pervežimo užsakymų sąrašas su būsenomis",
         width: 1312,
         height: 530,
-        caption: "Pervežimo užsakymų sąrašas. Demonstraciniai duomenys",
+        caption: "Pervežimo užsakymų sąrašas",
       },
     },
     {

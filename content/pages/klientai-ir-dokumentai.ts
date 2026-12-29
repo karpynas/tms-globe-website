@@ -27,7 +27,6 @@ export const page: Page = {
         ],
         icon: "purchases",
         title: "Užsakymo dokumentai",
-        caption: "Demonstracinis pavyzdys, ne sistemos ekranas",
       },
     },
     {

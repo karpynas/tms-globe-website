@@ -28,8 +28,6 @@ export const integrationMap = {
   },
 };
 
-const demoCaption = "Demonstracinis pavyzdys, ne sistemos ekranas";
-
 /** AI analitikos pokalbio pavyzdys. */
 export const chatExample = {
   title: "Jūsų AI asistentas",
@@ -40,7 +38,6 @@ export const chatExample = {
     ["Klientas C", "2 sąskaitos", "1 320 EUR"],
   ],
   source: "Duomenys iš TMS Globe pardavimo sąskaitų",
-  caption: demoCaption,
 };
 
 export const calculatorTexts = {

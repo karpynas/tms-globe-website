@@ -79,7 +79,7 @@ export const page: Page = {
           cells: ["Nėra ką perkelti", "Įrašo su klientu sutartą kainą"],
         },
       ],
-      note: "Demonstracinis pavyzdys. Jei klientas neatpažįstamas, jį pasirenka vadybininkas.",
+      note: "Jei klientas neatpažįstamas, jį pasirenka vadybininkas.",
     },
     {
       type: "rows",

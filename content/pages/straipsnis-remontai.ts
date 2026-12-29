@@ -71,7 +71,7 @@ export const page: Page = {
                 width: 800,
                 height: 430,
               },
-              caption: "Planavimo kalendorius: prie vilkiko matyti remonto žyma, demonstraciniai duomenys",
+              caption: "Planavimo kalendorius: prie vilkiko matyti remonto žyma",
             },
           ],
         },

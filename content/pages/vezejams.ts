@@ -32,7 +32,6 @@ export const page: Page = {
           icon: "fleet",
           title: "Vilkikas FHG445",
         },
-        caption: "Demonstracinis pavyzdys, ne sistemos ekranas",
       },
     },
     {
@@ -63,7 +62,7 @@ export const page: Page = {
         alt: "TMS Globe planavimo kalendorius: vilkikai, užsakymai ir jų būsenos pagal dienas",
         width: 1312,
         height: 520,
-        caption: "Vilkikų užimtumas kalendoriuje. Demonstraciniai duomenys",
+        caption: "Vilkikų užimtumas kalendoriuje",
       },
       link: {
         label: "Kaip veikia planavimo kalendorius",

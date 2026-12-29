@@ -60,7 +60,7 @@ export const page: Page = {
         alt: "TMS Globe planavimo kalendorius su naujų užsakymų sąrašu",
         width: 1312,
         height: 540,
-        caption: "Kairėje – nauji užsakymai, dešinėje – vilkikai. Demonstraciniai duomenys",
+        caption: "Kairėje – nauji užsakymai, dešinėje – vilkikai",
       },
     },
     {
@@ -142,7 +142,6 @@ export const page: Page = {
         ],
         icon: "fleet",
         title: "Reisas TROR24040012",
-        caption: "Demonstracinis pavyzdys, ne sistemos ekranas",
       },
       mediaWidth: 560,
     },

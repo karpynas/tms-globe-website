@@ -85,7 +85,6 @@ export function ChatExample() {
         </table>
         <p className={styles.small}>{chatExample.source}</p>
       </div>
-      <figcaption>{chatExample.caption}</figcaption>
     </figure>
   );
 }

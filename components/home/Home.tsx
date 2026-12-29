@@ -147,7 +147,6 @@ export function Home() {
             <TextLink link={ai.analytics.link} />
           </article>
         </div>
-        <p className={styles.small}>{ai.note}</p>
       </HomeSection>
 
       <section data-tone="dark" className={`${styles.section} ${styles.services}`}>

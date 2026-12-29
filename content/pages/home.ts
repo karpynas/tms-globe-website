@@ -178,7 +178,7 @@ export const home: HomeContent = {
                 short: "Įvykdyti klientų užsakymai",
               },
             ],
-            note: "Pavyzdys pagal sistemos formuojamą Excel ataskaitą. Demonstraciniai duomenys.",
+            note: "Pavyzdys pagal sistemos formuojamą Excel ataskaitą.",
           },
         },
       },
@@ -224,7 +224,6 @@ export const home: HomeContent = {
   ai: {
     title: "AI užsakymams suvesti ir duomenims analizuoti",
     link: { label: "AI galimybės", href: "/lt/ai/" },
-    note: "Kortelėse rodomi demonstraciniai duomenys.",
     order: {
       title: "AI užsakymų nuskaitymas",
       status: "Įjungiama pagal poreikį",

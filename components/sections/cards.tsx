@@ -115,7 +115,7 @@ export function ReportExample({ section }: { section: ReportSection }) {
         <div className={cardStyles.reportAside}>
           <h3>{section.aside.title}</h3>
           {section.aside.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          <p className={cardStyles.small}>{section.aside.note}</p>
+          {section.aside.note && <p className={cardStyles.small}>{section.aside.note}</p>}
           <TextLink link={section.aside.link} />
         </div>
       </div>

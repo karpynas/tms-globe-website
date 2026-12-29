@@ -27,7 +27,6 @@ export const page: Page = {
         ],
         icon: "fleet",
         title: "Vilkikas FHG445",
-        caption: "Demonstracinis pavyzdys, ne sistemos ekranas",
       },
     },
     {
@@ -75,7 +74,6 @@ export const page: Page = {
           { icon: "orders", title: "OS 971", text: "Puspriekabė" },
           { icon: "user", title: "Vairuotojas 1", text: "Dirba nuo 2027-01-04" },
         ],
-        caption: "Demonstracinis pavyzdys, ne sistemos ekranas",
       },
       mediaWidth: 560,
     },

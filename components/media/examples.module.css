@@ -2,11 +2,6 @@
   display: grid;
   gap: 14px;
 }
-.figure figcaption {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 20px;
-}
 .card {
   display: flex;
   flex-direction: column;
