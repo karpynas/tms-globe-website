@@ -1,0 +1,249 @@
+.figure {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.figure figcaption {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+[data-framed] .image {
+  border: 1px solid var(--line-strong);
+}
+.bleed {
+  width: 820px;
+  overflow: hidden;
+  border: 1px solid var(--navy-outline);
+  border-radius: var(--radius);
+}
+.bleed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.video {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--navy);
+}
+.video:focus-visible {
+  border-radius: var(--radius);
+}
+.video img,
+.video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+.play {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding-left: 4px;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  transform: translate(-50%, -50%);
+  transition: background-color 0.15s, transform 0.15s;
+}
+.video:hover .play {
+  background: var(--blue-hover);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.facts {
+  display: grid;
+  gap: 14px;
+  padding: 26px 28px;
+  border-radius: var(--radius);
+}
+.factsTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.factsTitle svg {
+  flex: none;
+  color: var(--blue);
+}
+.facts dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 20px;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  font-weight: 500;
+  text-align: right;
+}
+.facts dd[data-accent="blue"] {
+  color: var(--blue);
+}
+.facts dd[data-accent="red"] {
+  color: var(--red);
+}
+.facts[data-compact] {
+  padding: 22px 24px;
+}
+.facts[data-compact] dl div {
+  padding: 10px 0;
+}
+
+.photoFacts {
+  position: relative;
+}
+.photoFacts > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.photoFacts > div {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: 372px;
+  max-width: calc(100% - 48px);
+}
+.photoFacts[data-side="right"] > div {
+  right: 24px;
+  left: auto;
+}
+
+.chain {
+  display: grid;
+  gap: 10px;
+}
+.chain li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+}
+.chain svg {
+  flex: none;
+  color: var(--blue);
+}
+.chain p:first-child {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.chain p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.links {
+  display: grid;
+  gap: 14px;
+}
+.links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 28px;
+  border-radius: var(--radius);
+  transition: background-color 0.15s;
+}
+.links a:hover {
+  background: var(--blue-tint);
+}
+.links span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.links strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--navy);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.links svg {
+  flex: none;
+  color: var(--blue);
+}
+
+@media (max-width: 767px) {
+  .figure {
+    gap: 12px;
+  }
+  .play {
+    width: 52px;
+    height: 52px;
+  }
+  .bleed {
+    width: calc(100% + 20px);
+    aspect-ratio: 370 / 250 !important;
+    border-right: 0;
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+  .bleed img {
+    width: auto;
+    max-width: none;
+  }
+  .facts {
+    padding: 20px;
+  }
+  .photoFacts > img {
+    aspect-ratio: 350 / 220;
+    object-fit: cover;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .photoFacts > div {
+    position: static;
+    width: auto;
+    max-width: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .links a {
+    padding: 18px 20px;
+  }
+}
+
+/* Siauroje dviejų stulpelių eilutėje kortelė dedama po nuotrauka, kad jos neuždengtų. */
+@media (min-width: 960px) and (max-width: 1199px) {
+  .photoFacts > img {
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .photoFacts > div {
+    position: static;
+    width: auto;
+    max-width: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+}

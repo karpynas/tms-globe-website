@@ -1,0 +1,218 @@
+/* Centralizuoti dizaino parametrai (TMS Globe, B kryptis „Valdymo centras“). */
+:root {
+  --navy: #0d1666;
+  --navy-hero: #0d1766;
+  --navy-card: #18227a;
+  --navy-line: #27318c;
+  --navy-outline: #5660b4;
+  --blue: #285aff;
+  --blue-hover: #1746e0;
+  --blue-light: #94adff;
+  --blue-tint: #e9eeff;
+  --gray-bg: #f3f3f7;
+  --white: #fff;
+  --text-muted: #565b7d;
+  --text-muted-dark: #c8cdec;
+  --line-light: #d9dbe7;
+  --line-strong: #8a8eab;
+  --red: #c62f3b;
+
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-xs: 4px;
+
+  --content: 1312px;
+  --pad: 64px;
+  --gutter: max(var(--pad), calc((100vw - var(--content)) / 2));
+  --header: 88px;
+  --section-y: 92px;
+  --section-gap: 48px;
+
+  --h1: 62px;
+  --h2: 44px;
+  --h2-lh: 50px;
+  --h3: 28px;
+  --h3-lh: 34px;
+  --lead: 20px;
+  --lead-lh: 30px;
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --pad: 40px;
+    --header: 76px;
+    --section-y: 72px;
+    --section-gap: 40px;
+    --h1: 52px;
+    --h2: 38px;
+    --h2-lh: 44px;
+    --h3: 26px;
+    --h3-lh: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --pad: 20px;
+    --header: 64px;
+    --section-y: 52px;
+    --section-gap: 28px;
+    --h1: 42px;
+    --h2: 32px;
+    --h2-lh: 38px;
+    --h3: 24px;
+    --h3-lh: 30px;
+    --lead: 18px;
+    --lead-lh: 28px;
+  }
+}
+
+/* Fono tonai: komponentai spalvas ima iš šių kintamųjų. */
+[data-tone] {
+  --bg: var(--white);
+  --fg: var(--navy);
+  --muted: var(--text-muted);
+  --line: var(--line-light);
+  --link: var(--blue);
+  --card: var(--gray-bg);
+  --chip: var(--blue-tint);
+  --chip-fg: var(--blue);
+  --outline: var(--line-strong);
+  background: var(--bg);
+  color: var(--fg);
+}
+[data-tone="gray"] {
+  --bg: var(--gray-bg);
+  --card: var(--white);
+}
+[data-tone="blue"] {
+  --bg: var(--blue-tint);
+  --card: var(--white);
+}
+[data-tone="dark"],
+[data-tone="gradient"] {
+  --bg: var(--navy);
+  --fg: var(--white);
+  --muted: var(--text-muted-dark);
+  --line: var(--navy-line);
+  --link: var(--blue-light);
+  --card: var(--navy-card);
+  --chip: var(--navy-line);
+  --chip-fg: var(--blue-light);
+  --outline: var(--navy-outline);
+}
+[data-tone="gradient"] {
+  background: linear-gradient(90deg, #0d1461, #1a33b8);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 24px;
+}
+body {
+  background: var(--white);
+  color: var(--navy);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 26px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+ul,
+ol,
+dl,
+dd {
+  padding: 0;
+  list-style: none;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--blue-light);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+[data-tone="white"] :focus-visible,
+[data-tone="gray"] :focus-visible,
+[data-tone="blue"] :focus-visible {
+  outline-color: var(--blue);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 500;
+  transform: translateY(-80px);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+html.menu-open {
+  overflow: hidden;
+}

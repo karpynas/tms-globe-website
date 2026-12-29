@@ -1,0 +1,52 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { videoPoster, videoSettings } from "@/content/videos";
+import styles from "./media.module.css";
+
+type Props = { id: string; title: string; width?: number; eager?: boolean };
+
+/** „YouTube“ grotuvas įkeliamas tik paspaudus, iki tol su „YouTube“ nesijungiama. */
+export function Video({ id, title, width = 720, eager }: Props) {
+  const [playing, setPlaying] = useState(false);
+  const { play = [76, 50], end } = videoSettings(id);
+
+  if (playing) {
+    const params = new URLSearchParams({ autoplay: "1", rel: "0", hl: "lt", ...(end && { end: String(end) }) });
+    return (
+      <div className={styles.video}>
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${id}?${params}`}
+          title={title}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      </div>
+    );
+  }
+  return (
+    <button
+      type="button"
+      className={styles.video}
+      aria-label={`Leisti vaizdo įrašą „${title}“`}
+      onClick={() => setPlaying(true)}
+    >
+      <Image
+        src={videoPoster(id)}
+        alt=""
+        width={1280}
+        height={720}
+        quality={85}
+        sizes={`(max-width: 767px) 100vw, ${width}px`}
+        {...(eager && { loading: "eager" as const, fetchPriority: "high" as const })}
+      />
+      <span className={styles.play} style={{ left: `${play[0]}%`, top: `${play[1]}%` }}>
+        <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true">
+          <path d="M2 1.8v20.4c0 .8.9 1.3 1.6.9l17-10.2c.7-.4.7-1.4 0-1.8l-17-10.2C2.9.5 2 1 2 1.8Z" fill="currentColor" />
+        </svg>
+      </span>
+    </button>
+  );
+}

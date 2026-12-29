@@ -1,0 +1,156 @@
+import { expect, test, type Page } from "@playwright/test";
+import { forms } from "../content/forms";
+
+const dialog = (page: Page) => page.getByRole("dialog");
+
+test("meniu atsidaro, užsidaro ir veda į puslapį", async ({ page }) => {
+  await page.goto("/lt/");
+  const menu = page.getByRole("navigation", { name: "Pagrindinis meniu" });
+  const system = menu.getByRole("button", { name: "Sistema" });
+  await system.click();
+  await expect(system).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(system).toHaveAttribute("aria-expanded", "false");
+  await expect(system).toBeFocused();
+  await system.click();
+  await menu.getByRole("link", { name: /Remont/ }).click();
+  await expect(page).toHaveURL(/remontu-valdymas\/$/);
+  await expect(system).toHaveAttribute("aria-expanded", "false");
+});
+
+test("procesų skirtukai valdomi pele ir klaviatūra", async ({ page }) => {
+  await page.goto("/lt/");
+  const tabs = page.getByRole("tab");
+  await expect(tabs).toHaveCount(6);
+  for (let i = 0; i < 6; i++) {
+    await tabs.nth(i).click();
+    await expect(tabs.nth(i)).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tabpanel")).toHaveCount(1);
+  }
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.nth(0)).toBeFocused();
+  await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
+});
+
+const openers = {
+  demo: ["/lt/", "Užsisakyti demonstraciją"],
+  trial: ["/lt/", "Išbandyti 30 dienų nemokamai"],
+  needs: ["/lt/paslaugos/", "Aptarti poreikius"],
+  offer: ["/lt/kainodara/", "Gauti pasiūlymą"],
+} as const;
+
+for (const id of Object.keys(openers) as (keyof typeof openers)[]) {
+  test(`forma „${forms[id].title}“: klaidos, pateikimas, jokių duomenų išorėn`, async ({ page }) => {
+    const [path, button] = openers[id];
+    const content = forms[id];
+    await page.goto(path);
+    const opener = page.getByRole("main").getByRole("button", { name: button }).first();
+    await opener.click();
+    await expect(dialog(page).getByRole("heading", { name: content.title })).toBeVisible();
+
+    await dialog(page).getByRole("button", { name: content.submit }).click();
+    await expect(dialog(page).getByRole("alert")).toHaveText(content.errorSummary);
+    for (const field of content.fields.filter((item) => item.required)) {
+      await expect(dialog(page).locator(`[data-field=${field.name}] [aria-invalid=true]`)).toBeVisible();
+    }
+    const values = { name: "Testas", company: "Testo įmonė", contact: "neteisingas", email: "a@b", phone: "12", message: "Testas" };
+    const fill = async (extra = {}) => {
+      for (const field of content.fields) {
+        const input = dialog(page).locator(`[name=${field.name}]`);
+        if (field.options) await input.selectOption(field.options[0]);
+        else await input.fill({ ...values, ...extra }[field.name as keyof typeof values]);
+      }
+    };
+    await fill();
+    await dialog(page).getByRole("button", { name: content.submit }).click();
+    await expect(dialog(page).getByRole("alert")).toBeVisible();
+
+    const posts: string[] = [];
+    page.on("request", (request) => request.method() !== "GET" && posts.push(request.url()));
+    await fill({ contact: "testas@example.com", email: "testas@example.com", phone: "+370 600 00000" });
+    await dialog(page).getByRole("button", { name: content.submit }).click();
+    await expect(dialog(page).getByRole("heading", { name: content.success.title })).toBeVisible();
+    await expect(dialog(page)).toContainText("niekur nesiunčiami");
+    expect(posts).toEqual([]);
+
+    await dialog(page).getByRole("button", { name: content.success.again }).click();
+    await expect(dialog(page).getByRole("button", { name: content.submit })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(opener).toBeFocused();
+  });
+}
+
+test("slapukų ir kalbos langai", async ({ page, context }) => {
+  await page.goto("/lt/");
+  await page.getByRole("button", { name: "Slapukų nustatymai" }).click();
+  await expect(dialog(page)).toContainText("Visada įjungti");
+  await dialog(page).getByRole("button").click();
+  await expect(dialog(page)).toHaveCount(0);
+  await page.getByRole("button", { name: "Kalba: LT, lietuvių" }).first().click();
+  await page.getByRole("button", { name: /Deutsch/ }).click();
+  await expect(dialog(page)).toContainText("Kita kalba");
+  expect(await context.cookies()).toEqual([]);
+});
+
+test("skaičiuoklė skaičiuoja tik patvirtintą dalį", async ({ page }) => {
+  await page.goto("/lt/kainodara/");
+  const trucks = page.getByRole("textbox", { name: "Vilkikų skaičius" });
+  const orders = page.getByRole("textbox", { name: /Kitiems vežėjams/ });
+  const result = page.locator("main [aria-live=polite]");
+  await expect(result).toContainText("150 €");
+  await page.getByRole("button", { name: "Vilkikų skaičius: padidinti" }).click();
+  await expect(result).toContainText("165 €");
+  await trucks.fill("100");
+  await expect(result).toContainText(/1\s500 €/);
+  await orders.fill("20");
+  await expect(result).toContainText("dalį nurodysime pasiūlyme");
+  await trucks.fill("0");
+  await expect(result).toContainText("Nurodysime pasiūlyme");
+  await orders.fill("abc");
+  await expect(result).toContainText("Įveskite bent vieną skaičių");
+});
+
+test("vaizdo įrašas įkeliamas tik paspaudus", async ({ page }) => {
+  const youtube: string[] = [];
+  await page.route(/youtube/, (route) => {
+    youtube.push(route.request().url());
+    return route.fulfill({ contentType: "text/html", body: "" });
+  });
+  await page.goto("/lt/demonstracijos/");
+  const buttons = page.getByRole("button", { name: /^Leisti vaizdo įrašą/ });
+  await expect(buttons).toHaveCount(10);
+  expect(youtube).toEqual([]);
+  await buttons.first().click();
+  await expect(page.locator("iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\//);
+});
+
+test("žinių centro filtrai ir paieška", async ({ page }) => {
+  await page.goto("/lt/ziniu-centras/");
+  await page.getByRole("button", { name: "Rinkos aktualijos" }).click();
+  await expect(page.getByRole("heading", { name: "Rinkos aktualijos" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Produkto naujienos" })).toBeHidden();
+  await page.getByRole("searchbox").fill("remontai");
+  await expect(page.getByRole("heading", { name: "Rasta pagal „remontai“: 1 straipsnis ir 1 vaizdo įrašas" })).toBeVisible();
+  await page.getByRole("searchbox").fill("xyzxyz");
+  await expect(page.getByRole("heading", { name: /nieko neradome/ })).toBeVisible();
+  await page.getByRole("button", { name: "Išvalyti" }).click();
+  await expect(page.getByRole("heading", { name: "Praktiniai patarimai" })).toBeVisible();
+});
+
+test("klausimai išskleidžiami", async ({ page }) => {
+  await page.goto("/lt/kainodara/");
+  const items = page.locator("details");
+  await expect(items.first()).toHaveAttribute("open", "");
+  await items.nth(1).locator("summary").click();
+  await expect(items.nth(1)).toHaveAttribute("open", "");
+});
+
+test("pradžios ekrane tekstas kairėje, sistemos ekranas dešinėje", async ({ page }) => {
+  await page.goto("/lt/");
+  const title = (await page.locator("h1").boundingBox())!;
+  const screen = (await page.getByRole("main").getByRole("img").first().boundingBox())!;
+  expect(title.x).toBe(64);
+  expect(screen.x).toBeGreaterThan(title.x + title.width);
+  expect(Math.abs(screen.y - title.y)).toBeLessThan(60);
+});

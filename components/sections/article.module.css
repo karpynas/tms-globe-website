@@ -1,0 +1,251 @@
+.article {
+  display: grid;
+  gap: 40px;
+  padding: 72px var(--gutter);
+}
+.cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1312 / 440;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 300fr 924fr;
+  gap: 88px;
+}
+.aside {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+.aside nav {
+  display: grid;
+  gap: 10px;
+}
+.aside nav p {
+  color: var(--link);
+  line-height: 24px;
+  font-weight: 500;
+}
+.aside nav ul {
+  display: grid;
+  gap: 10px;
+}
+.aside nav a {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+}
+.aside nav a:hover {
+  color: var(--link);
+}
+.product {
+  display: grid;
+  gap: 10px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--blue-tint);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.product strong {
+  color: var(--fg);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.product svg {
+  color: var(--link);
+  transition: transform 0.15s;
+}
+.product:hover svg {
+  transform: translateX(3px);
+}
+.product .tag {
+  color: var(--link);
+  font-weight: 500;
+}
+
+.body {
+  display: grid;
+  gap: 52px;
+  max-width: 800px;
+}
+.body > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.body h2 {
+  font-size: var(--h3);
+  line-height: var(--h3-lh);
+  letter-spacing: -0.005em;
+}
+.body h3 {
+  font-size: 20px;
+  line-height: 28px;
+}
+.paragraph,
+.list {
+  color: var(--muted);
+  font-size: var(--lead);
+  line-height: var(--lead-lh);
+}
+.note,
+.figure figcaption {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.list {
+  display: grid;
+  gap: 12px;
+}
+.list li {
+  display: flex;
+  gap: 14px;
+}
+.list li::before {
+  flex: none;
+  color: var(--link);
+  content: "–";
+}
+.definitions {
+  padding: 8px 28px;
+  border-radius: var(--radius);
+  background: var(--gray-bg);
+}
+.definitions div {
+  display: grid;
+  grid-template-columns: 240fr 480fr;
+  gap: 24px;
+  padding: 14px 0;
+}
+.definitions div + div {
+  border-top: 1px solid var(--line);
+}
+.definitions dt {
+  font-weight: 500;
+}
+.definitions dd {
+  color: var(--muted);
+}
+.calculation div {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+.calculation dt {
+  color: var(--fg);
+  font-weight: 400;
+}
+.calculation dd {
+  color: var(--fg);
+  text-align: right;
+  white-space: nowrap;
+}
+.calculation [data-strong="true"] dt,
+.calculation [data-strong="true"] dd {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.calculation [data-strong="true"] dd {
+  color: var(--blue);
+}
+.steps {
+  display: grid;
+  gap: 20px;
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 16px;
+}
+.steps span {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border-radius: var(--radius);
+  background: var(--chip);
+  color: var(--link);
+  line-height: 24px;
+  font-weight: 500;
+}
+.steps div {
+  display: grid;
+  gap: 4px;
+  padding-top: 4px;
+}
+.steps p {
+  color: var(--muted);
+}
+.callout {
+  display: grid;
+  gap: 8px;
+  padding: 28px 32px;
+  border-radius: var(--radius);
+  background: var(--blue-tint);
+}
+.figure {
+  display: grid;
+  gap: 14px;
+}
+.figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.figure button img {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+.article + section {
+  padding-top: 0;
+}
+
+@media (max-width: 1199px) {
+  .layout {
+    grid-template-columns: 240px 1fr;
+    gap: 48px;
+  }
+}
+@media (max-width: 899px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+@media (max-width: 767px) {
+  .article {
+    gap: 36px;
+    padding: 36px 20px;
+  }
+  .cover {
+    aspect-ratio: 350 / 210;
+  }
+  .body {
+    gap: 40px;
+  }
+  .definitions {
+    padding: 4px 16px;
+  }
+  .definitions div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .callout {
+    padding: 20px;
+  }
+  .figure img {
+    aspect-ratio: 350 / 228;
+    object-fit: cover;
+    object-position: left top;
+  }
+}

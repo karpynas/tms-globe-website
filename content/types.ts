@@ -1,0 +1,220 @@
+import type { IconName } from "@/components/ui/icons";
+
+/** Iššokantys langai (formos). */
+export type DialogId = "demo" | "needs" | "trial" | "offer";
+
+/** Nuoroda į puslapį arba lango atidarymas. */
+export type Action = { label: string } & ({ href: string; dialog?: never } | { dialog: DialogId; href?: never });
+export type ButtonAction = Action & { variant: "primary" | "secondary" };
+export type LinkRef = { label: string; href: string };
+
+export type Tone = "white" | "gray" | "blue" | "dark" | "gradient";
+
+export type ImageRef = { src: string; alt: string; width: number; height: number };
+export type VideoRef = { id: string; title: string; caption?: string };
+
+export type FactRow = { label: string; value: string; accent?: "blue" | "red" };
+export type Facts = { icon: IconName; title: string; rows: FactRow[]; compact?: boolean };
+
+export type Media =
+  | ({ kind: "image"; caption?: string; bleed?: boolean } & ImageRef)
+  | ({ kind: "video" } & VideoRef)
+  | ({ kind: "facts"; caption?: string } & Facts)
+  | ({ kind: "photoFacts"; facts: Facts; side?: "left" | "right"; caption?: string } & ImageRef)
+  | { kind: "chain"; items: { icon: IconName; title: string; text: string }[]; caption?: string }
+  | { kind: "links"; items: (LinkRef & { text: string })[] }
+  | { kind: "calculator" }
+  | { kind: "integrationMap" }
+  | { kind: "scan" }
+  | { kind: "chat" };
+
+export type Card = {
+  icon?: IconName;
+  tag?: string;
+  title: string;
+  text?: string;
+  points?: string[];
+  link?: LinkRef;
+  button?: ButtonAction;
+};
+
+export type Report = {
+  title: string;
+  period: string;
+  groups: { title: string; rows: string[][]; total: string[]; short: string }[];
+  note: string;
+};
+
+type Heading = { title: string; lead?: string };
+type Toned = { tone: Tone };
+
+export type HeroSection = {
+  type: "hero";
+  breadcrumbs: { label: string; href?: string }[];
+  badge?: string;
+  title: string;
+  size: number;
+  lead?: string;
+  actions?: ButtonAction[];
+  contacts?: (LinkRef & { icon: IconName })[];
+  media?: Media;
+};
+export type SplitSection = { type: "split"; title: string; paragraphs: string[]; link?: LinkRef } & Toned;
+export type TableSection = {
+  type: "table";
+  columns: string[];
+  /** Stulpelių pločių santykis. */
+  widths?: number[];
+  rows: { title: string; sub?: string; href?: string; cells: (string | LinkRef)[] }[];
+  note?: string;
+} & Heading & Toned;
+export type CardsSection = {
+  type: "cards";
+  items: Card[];
+  columns: number;
+  size?: "large" | "line";
+  note?: string;
+  footnote?: string;
+  details?: { title: string; items: Card[] };
+} & Heading & Toned;
+export type ColumnsSection = { type: "columns"; items: Card[] } & Heading & Toned;
+export type StepsSection = {
+  type: "steps";
+  items: { title: string; text: string }[];
+  image?: ImageRef & { caption?: string };
+  link?: LinkRef;
+  note?: string;
+  footnote?: string;
+} & Heading & Toned;
+export type StatusesSection = {
+  type: "statuses";
+  statuses: { label: string; color: string; light?: boolean }[];
+  image: ImageRef & { caption?: string };
+} & Heading & Toned;
+export type RowsSection = {
+  type: "rows";
+  items: { title: string; text?: string; link?: LinkRef; logos?: (ImageRef | string)[] }[];
+} & Heading & Toned;
+export type MediaSection = {
+  type: "media";
+  id?: string;
+  title: string;
+  paragraphs: string[];
+  points?: string[];
+  note?: string;
+  extra?: { title: string; text: string };
+  link?: LinkRef;
+  media: Media;
+  mediaWidth: number;
+  reverse?: boolean;
+} & Toned;
+export type VideoPairSection = {
+  type: "videoPair";
+  items: (VideoRef & { tag: string; text: string })[];
+} & Heading & Toned;
+export type ReportSection = {
+  type: "report";
+  report: Report;
+  aside: { title: string; paragraphs: string[]; note: string; link: LinkRef };
+} & Heading & Toned;
+export type QuoteSection = { type: "quote"; quote: string; name: string; company: string; link: LinkRef } & Toned;
+export type FlowSection = { type: "flow"; items: { title: string; text: string; accent?: boolean }[] } & Heading & Toned;
+export type QuestionsSection = {
+  type: "questions";
+  groups: { title: string; items: string[] }[];
+  note: string;
+} & Heading & Toned;
+export type TeamSection = {
+  type: "team";
+  people: { name: string; role: string; text: string; image?: ImageRef; initials?: string }[];
+} & Heading & Toned;
+export type FaqSection = {
+  type: "faq";
+  title: string;
+  items: { question: string; answer: string }[];
+  link?: LinkRef;
+};
+export type RelatedSection = { type: "related"; title: string; items: { title: string; text: string; href: string }[] };
+export type CtaSection = { type: "cta"; title: string; lead?: string; actions: ButtonAction[] };
+
+export type DemoVideo = VideoRef & { duration: string; text: string; link?: LinkRef };
+export type DemoListSection = {
+  type: "demoList";
+  featured: DemoVideo;
+  groups: { title: string; text: string; items: DemoVideo[] }[];
+};
+
+export type ArticleHeroSection = {
+  type: "articleHero";
+  breadcrumbs: { label: string; href?: string }[];
+  meta: string;
+  title: string;
+  lead: string;
+  author: { initials: string; name: string; role: string };
+};
+export type ArticleBlock =
+  | { type: "paragraph" | "note"; text: string }
+  | { type: "list"; marker: "dash" | "check"; items: string[] }
+  | { type: "definitions"; rows: string[][] }
+  | { type: "calculation"; rows: { label: string; value: string; strong?: boolean }[] }
+  | { type: "steps"; items: { title: string; text: string }[] }
+  | { type: "callout"; title: string; text: string }
+  | { type: "image"; image: ImageRef; caption?: string }
+  | ({ type: "video" } & VideoRef)
+  | ({ type: "link" } & LinkRef);
+export type ArticleSection = {
+  type: "article";
+  image: ImageRef;
+  toc: string[];
+  product: { tag: string; title: string; text: string; href: string };
+  sections: { title: string; blocks: ArticleBlock[] }[];
+};
+
+export type KnowledgeSection = {
+  type: "knowledge";
+  news: Heading & { items: { icon: IconName; title: string; text: string; tag: string; href: string }[] };
+  articles: Heading & { items: { image: ImageRef; meta: string; title: string; text: string; href: string }[] };
+  market: Heading & {
+    items: { date: string; title: string; text: string; todoTitle: string; todo: string; source: LinkRef }[];
+    note: string;
+  };
+  promo: { title: string; text: string; link: LinkRef };
+};
+
+export type Section =
+  | HeroSection | SplitSection | TableSection | CardsSection | ColumnsSection | StepsSection | StatusesSection
+  | RowsSection | MediaSection | VideoPairSection | ReportSection | QuoteSection | FlowSection | QuestionsSection
+  | TeamSection | FaqSection | RelatedSection | CtaSection | DemoListSection | ArticleHeroSection | ArticleSection
+  | KnowledgeSection;
+
+export type PageMeta = { path: string; title: string; description: string };
+export type Page = PageMeta & { sections: Section[] };
+
+export type ProcessMedia =
+  | { kind: "screen" | "inset" | "sheet"; image: ImageRef }
+  | { kind: "documents"; image: ImageRef; title: string; items: { title: string; text: string }[] }
+  | { kind: "report"; report: Report };
+
+export type HomeContent = {
+  hero: { eyebrow: string; title: string; lead: string; actions: ButtonAction[]; screen: ImageRef };
+  clients: { title: string; association: { title: string; since: string } };
+  audience: Heading & { items: Card[] };
+  process: Heading & {
+    link: LinkRef;
+    steps: { icon: IconName; title: string; text: string; link: LinkRef; media: ProcessMedia }[];
+    moreTitle: string;
+    more: LinkRef[];
+  };
+  integrations: Heading & { link: LinkRef; items: { title: string; status: string; systems: string; text: string }[] };
+  ai: Heading & {
+    link: LinkRef;
+    note: string;
+    order: AiCard & { fields: string[][]; confirm: string };
+    analytics: AiCard & { question: string; rows: string[][] };
+  };
+  services: Heading & { actions: ButtonAction[]; allLink: LinkRef; items: { title: string; text: string; href: string }[] };
+  testimonials: Heading & { items: { quote: string; name: string; company: string }[] };
+  news: Heading & { link: LinkRef; items: { tag: string; title: string; href: string }[] };
+  start: Heading & { items: Card[]; pricingLink: LinkRef };
+};
+type AiCard = { title: string; status: string; text: string; link: LinkRef };

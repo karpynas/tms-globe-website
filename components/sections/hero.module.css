@@ -1,0 +1,223 @@
+.hero {
+  display: grid;
+  gap: 40px;
+  overflow: clip;
+  padding: calc(var(--header) + 40px) var(--gutter) 88px;
+  background: radial-gradient(55.6% 62.5% at 83.3% 75%, rgb(41 82 255 / 0.55), rgb(41 82 255 / 0)) var(--navy-hero);
+}
+.hero[data-layout="plain"],
+.hero[data-layout="article"] {
+  background: var(--navy);
+}
+.hero[data-layout="plain"],
+.hero[data-layout="contacts"],
+.hero[data-layout="article"] {
+  padding-bottom: 72px;
+}
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+.breadcrumbs li {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.breadcrumbs li + li::before {
+  content: "/";
+}
+.breadcrumbs a:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.breadcrumbs [aria-current] {
+  color: var(--white);
+}
+.content {
+  display: grid;
+  grid-template-columns: 600fr 640fr;
+  gap: 72px;
+  align-items: center;
+}
+.content[data-align="start"] {
+  align-items: start;
+}
+[data-layout="bleed"] .content {
+  grid-template-columns: 540fr 708fr;
+  gap: 64px;
+}
+[data-layout="contacts"] .content {
+  grid-template-columns: 740fr 500fr;
+}
+[data-layout="plain"] .content {
+  display: block;
+}
+.text {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  min-width: 0;
+}
+.hero h1 {
+  font-size: var(--size);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+.text > p {
+  color: var(--muted);
+  font-size: var(--lead);
+  line-height: var(--lead-lh);
+}
+[data-layout="plain"] .text {
+  grid-template-columns: 768fr 480fr;
+  gap: 64px;
+  align-items: end;
+}
+[data-layout="plain"] .text h1 {
+  line-height: 1.08;
+}
+.media {
+  min-width: 0;
+}
+.contacts {
+  display: grid;
+  gap: 16px;
+  padding: 8px 0 8px 40px;
+}
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.contacts a:hover {
+  color: var(--blue-light);
+}
+.contacts svg {
+  flex: none;
+  color: var(--blue-light);
+}
+
+.article {
+  display: grid;
+  gap: 24px;
+  max-width: 980px;
+}
+.article h1 {
+  line-height: 1.08;
+}
+.meta {
+  color: var(--blue-light);
+  line-height: 24px;
+  font-weight: 500;
+}
+.lead {
+  max-width: 760px;
+  color: var(--muted);
+  font-size: var(--lead);
+  line-height: var(--lead-lh);
+}
+.author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.author span {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  background: var(--navy-card);
+  font-size: 14px;
+  font-weight: 600;
+}
+.author p {
+  line-height: 24px;
+  font-weight: 500;
+}
+.author p + p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+@media (max-width: 1199px) {
+  .hero {
+    gap: 32px;
+    padding-top: calc(var(--header) + 28px);
+    padding-bottom: 64px;
+  }
+  .content,
+  [data-layout="bleed"] .content {
+    gap: 48px;
+  }
+  .hero h1 {
+    font-size: min(var(--size), 46px);
+  }
+}
+
+@media (max-width: 959px) {
+  .content,
+  [data-layout="bleed"] .content,
+  [data-layout="contacts"] .content,
+  [data-layout="plain"] .text {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  [data-layout="plain"] .text {
+    gap: 20px;
+  }
+  .contacts {
+    padding: 0;
+    border: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    gap: 24px;
+    padding-top: calc(var(--header) + 20px);
+    padding-bottom: 40px;
+    background: radial-gradient(50% 35.7% at 60% 85.7%, rgb(41 82 255 / 0.55), rgb(41 82 255 / 0)) var(--navy-hero);
+  }
+  .hero[data-layout="bleed"] {
+    padding-bottom: 0;
+  }
+  .hero[data-layout="plain"],
+  .hero[data-layout="contacts"],
+  .hero[data-layout="article"] {
+    padding-bottom: 40px;
+  }
+  .hero h1 {
+    font-size: 34px;
+    line-height: 1.12;
+  }
+  .content,
+  [data-layout="bleed"] .content {
+    gap: 28px;
+  }
+  .text {
+    justify-items: stretch;
+  }
+  .text > span {
+    justify-self: start;
+  }
+  .contacts a {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  [data-align="start"] .text > div {
+    display: none;
+  }
+}

@@ -1,0 +1,166 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import type { KnowledgeSection } from "@/content/types";
+import { knowledgeTexts } from "@/content/special";
+import { knowledgeResultLabel, matchesQuery, type SearchItem } from "@/lib/search";
+import { Icon } from "@/components/ui/Icon";
+import { Picture } from "@/components/ui/Picture";
+import { TextLink } from "@/components/ui/TextLink";
+import styles from "./knowledge.module.css";
+
+type Props = { section: KnowledgeSection; articles: SearchItem[]; videos: SearchItem[] };
+
+const groups = ["news", "articles", "market"] as const;
+type Filter = "all" | (typeof groups)[number];
+
+export function Knowledge({ section, articles, videos }: Props) {
+  const [filter, setFilter] = useState<Filter>("all");
+  const [query, setQuery] = useState("");
+  const { news, market, promo } = section;
+  const term = query.trim();
+
+  const found = useMemo(
+    () => ({
+      articles: articles.filter((item) => matchesQuery(item, term)),
+      videos: videos.filter((item) => matchesQuery(item, term)),
+    }),
+    [articles, videos, term],
+  );
+  const searching = term.length > 1;
+  const show = (group: Filter) => filter === "all" || filter === group;
+  const foundImages = new Map(section.articles.items.map((item) => [item.href, item.image]));
+
+  return (
+    <div className={styles.knowledge} data-tone="white">
+      <div className={styles.toolbar}>
+        <div className={styles.filters} role="group" aria-label="Temos">
+          {(["all", ...groups] as const).map((key) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={!searching && filter === key}
+              onClick={() => {
+                setFilter(key);
+                setQuery("");
+              }}
+            >
+              {key === "all" ? knowledgeTexts.all : section[key].title}
+            </button>
+          ))}
+        </div>
+        <input
+          type="search"
+          aria-label="Ieškoti žinių centre"
+          placeholder={knowledgeTexts.searchPlaceholder}
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setFilter("all");
+          }}
+        />
+      </div>
+
+      {searching ? (
+        <section className={styles.group} aria-live="polite">
+          <div className={styles.resultHead}>
+            <h2>{knowledgeResultLabel(term, found.articles.length, found.videos.length)}</h2>
+            <button type="button" onClick={() => setQuery("")}>
+              {knowledgeTexts.clear}
+            </button>
+          </div>
+          <ul className={styles.articles}>
+            {[...found.articles, ...found.videos].map((item) => (
+              <li key={`${item.href}-${item.title}`}>
+                <Link href={item.href}>
+                  {(item.image ?? foundImages.get(item.href)) && (
+                    <Picture image={(item.image ?? foundImages.get(item.href))!} sizes="(max-width: 767px) 100vw, 420px" />
+                  )}
+                  <span className={styles.articleText}>
+                    <span className={styles.meta}>{item.meta}</span>
+                    <strong>{item.title}</strong>
+                    <span>{item.text}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : (
+        <>
+          <section className={styles.group} hidden={!show("news")}>
+            <GroupHead title={news.title} lead={news.lead} />
+            <ul className={styles.news}>
+              {news.items.map((item) => (
+                <li key={item.title}>
+                  <Link href={item.href}>
+                    <Icon name={item.icon} size={28} />
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                    <span className={styles.newsFoot}>
+                      {item.tag}
+                      <Icon name="arrow" size={22} />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className={styles.group} hidden={!show("articles")}>
+            <GroupHead title={section.articles.title} lead={section.articles.lead} />
+            <ul className={styles.articles}>
+              {section.articles.items.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>
+                    <Picture image={item.image} sizes="(max-width: 767px) 100vw, 420px" />
+                    <div className={styles.articleText}>
+                      <p className={styles.meta}>{item.meta}</p>
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className={`${styles.group} ${styles.marketGroup}`} hidden={!show("market")}>
+            <GroupHead title={market.title} lead={market.lead} />
+            <ul className={styles.market}>
+              {market.items.map((item) => (
+                <li key={item.title}>
+                  <p className={styles.date}>{item.date}</p>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                  <div>
+                    <h4>{item.todoTitle}</h4>
+                    <p>{item.todo}</p>
+                    <TextLink link={item.source} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.note}>{market.note}</p>
+          </section>
+        </>
+      )}
+
+      <aside className={styles.promo}>
+        <div>
+          <h2>{promo.title}</h2>
+          <p>{promo.text}</p>
+        </div>
+        <TextLink link={promo.link} />
+      </aside>
+    </div>
+  );
+}
+
+const GroupHead = ({ title, lead }: { title: string; lead?: string }) => (
+  <div className={styles.groupHead}>
+    <h2>{title}</h2>
+    {lead && <p>{lead}</p>}
+  </div>
+);

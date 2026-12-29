@@ -1,0 +1,60 @@
+import type { Page, PageMeta } from "@/content/types";
+import { contacts } from "@/content/navigation";
+import { absoluteUrl } from "./site";
+
+/**
+ * Struktūrizuoti duomenys. Įtraukiami tik puslapiuose matomi faktai:
+ * be įvertinimų, kainų ar datų, kurių svetainėje nėra.
+ */
+export function structuredData(page: PageMeta & Partial<Page>) {
+  const organizationId = absoluteUrl("/#organization");
+  const graph: object[] = [
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: "TMS Globe",
+      url: absoluteUrl("/lt/"),
+      logo: absoluteUrl("/icon-512.png"),
+      email: contacts.email.label,
+      telephone: contacts.phone.label,
+      sameAs: [contacts.linkedin],
+    },
+    {
+      "@type": "WebPage",
+      "@id": absoluteUrl(page.path),
+      url: absoluteUrl(page.path),
+      name: page.title,
+      description: page.description,
+      inLanguage: "lt",
+      publisher: { "@id": organizationId },
+    },
+  ];
+
+  const sections = page.sections ?? [];
+  const hero = sections.find((section) => section.type === "hero" || section.type === "articleHero");
+  if (hero) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: hero.breadcrumbs.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.label,
+        item: absoluteUrl(item.href ?? page.path),
+      })),
+    });
+  }
+  if (hero?.type === "articleHero") {
+    const article = sections.find((section) => section.type === "article");
+    graph.push({
+      "@type": "Article",
+      headline: hero.title,
+      description: page.description,
+      inLanguage: "lt",
+      mainEntityOfPage: absoluteUrl(page.path),
+      author: { "@type": "Person", name: hero.author.name },
+      publisher: { "@id": organizationId },
+      ...(article && { image: absoluteUrl(article.image.src) }),
+    });
+  }
+  return { "@context": "https://schema.org", "@graph": graph };
+}

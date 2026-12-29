@@ -1,0 +1,225 @@
+.figure {
+  display: grid;
+  gap: 14px;
+}
+.figure figcaption {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: var(--radius);
+}
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.cardTitle svg {
+  color: var(--blue);
+}
+.small {
+  font-size: 14px;
+  line-height: 20px;
+}
+.scan {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.mark {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-tint);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.fields div {
+  position: relative;
+  padding: 8px 24px 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 20px;
+}
+.fields dt {
+  color: var(--muted);
+}
+.fields dd {
+  margin-top: 2px;
+  font-weight: 500;
+}
+.fields svg {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  color: var(--blue);
+  transform: translateY(-50%);
+}
+.fields [data-manual] dd {
+  color: var(--blue);
+}
+.chat {
+  gap: 16px;
+  padding: 28px;
+}
+.bubble {
+  margin-left: 72px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--blue);
+  color: var(--white);
+  line-height: 24px;
+  font-weight: 500;
+}
+.chat table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.chat tr {
+  border-bottom: 1px solid var(--line);
+}
+.chat th,
+.chat td {
+  padding: 10px 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: left;
+}
+.chat td {
+  padding-left: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+.chat td:nth-child(2),
+.chat .small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.map {
+  display: grid;
+  gap: 14px;
+}
+.mapCard {
+  display: grid;
+  gap: 20px;
+  padding: 22px 28px;
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: center;
+}
+.gpsLogos,
+.accountingLogos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.accountingLogos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+}
+.textLogo {
+  color: var(--navy);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+}
+.mapExtra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.arrows {
+  display: flex;
+  gap: 8px;
+  color: var(--blue-light);
+}
+.arrows svg {
+  transform: rotate(90deg);
+}
+.arrows svg:nth-child(2) {
+  transform: rotate(-90deg);
+}
+.mapSystem {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 26px;
+  border: 2px solid var(--blue-light);
+  border-radius: var(--radius);
+  background: var(--navy);
+}
+.mapSystem p {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .scan {
+    grid-template-columns: 1fr;
+  }
+  .card,
+  .chat {
+    padding: 20px;
+  }
+  .bubble {
+    margin-left: 24px;
+  }
+  .mapCard {
+    gap: 16px;
+    padding: 20px 18px;
+  }
+  .gpsLogos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+  }
+  .mapCard img {
+    width: auto;
+    max-width: 88px;
+    height: auto;
+    max-height: 34px;
+  }
+  .textLogo {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .mapSystem {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+    padding: 20px;
+  }
+  .mapSystem img {
+    width: 180px;
+    height: auto;
+  }
+}

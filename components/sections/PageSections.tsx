@@ -1,0 +1,43 @@
+import type { Section } from "@/content/types";
+import { articleSearchItems, videoSearchItems } from "@/lib/knowledge";
+import { Article } from "./Article";
+import { Cards, MediaRow, ReportExample, VideoPair } from "./cards";
+import {
+  Columns, Cta, Faq, Flow, Questions, Quote, Related, Rows, Split, Statuses, Steps, Table, Team,
+} from "./content";
+import { DemoList } from "./Demos";
+import { ArticleHero, Hero } from "./Hero";
+import { Knowledge } from "./Knowledge";
+
+/** Pagal turinio tipą parenka bendrą sekcijos komponentą. */
+function SectionView({ section }: { section: Section }) {
+  switch (section.type) {
+    case "hero": return <Hero section={section} />;
+    case "articleHero": return <ArticleHero section={section} />;
+    case "article": return <Article section={section} />;
+    case "split": return <Split section={section} />;
+    case "table": return <Table section={section} />;
+    case "cards": return <Cards section={section} />;
+    case "columns": return <Columns section={section} />;
+    case "steps": return <Steps section={section} />;
+    case "statuses": return <Statuses section={section} />;
+    case "rows": return <Rows section={section} />;
+    case "media": return <MediaRow section={section} />;
+    case "videoPair": return <VideoPair section={section} />;
+    case "report": return <ReportExample section={section} />;
+    case "quote": return <Quote section={section} />;
+    case "flow": return <Flow section={section} />;
+    case "questions": return <Questions section={section} />;
+    case "team": return <Team section={section} />;
+    case "faq": return <Faq section={section} />;
+    case "related": return <Related section={section} />;
+    case "cta": return <Cta section={section} />;
+    case "demoList": return <DemoList section={section} />;
+    case "knowledge":
+      return <Knowledge section={section} articles={articleSearchItems()} videos={videoSearchItems()} />;
+  }
+}
+
+export function PageSections({ sections }: { sections: Section[] }) {
+  return sections.map((section, index) => <SectionView key={index} section={section} />);
+}
