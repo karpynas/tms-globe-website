@@ -257,3 +257,17 @@ test("išskleisti meniu lygiuojasi į tuos pačius stulpelius ir telpa", async (
     await page.keyboard.press("Escape");
   }
 });
+
+test("sistemos puslapių pradžios vaizdai neišeina už turinio krašto", async ({ page }) => {
+  for (const slug of ["transporto-planavimas", "uzsakymu-valdymas", "vairuotoju-valdymas", "finansai-ir-pelningumas"]) {
+    await page.goto(`/lt/tms-sistema/${slug}/`);
+    for (const width of [390, 820, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const [content, image] = await page.locator("main section").first().evaluate((section) => {
+        const figure = section.querySelector("figure")!;
+        return [figure.parentElement!.parentElement!, figure.firstElementChild!].map((item) => Math.round(item.getBoundingClientRect().right));
+      });
+      expect(image, `${slug} ${width}`).toBe(content);
+    }
+  }
+});

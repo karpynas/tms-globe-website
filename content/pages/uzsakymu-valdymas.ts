@@ -21,7 +21,7 @@ export const page: Page = {
       ],
       media: {
         kind: "image",
-        src: "/images/uzsakymu-sarasas-fragmentas.webp",
+        src: "/images/uzsakymu-sarasas-fragmentas3.webp",
         alt: "TMS Globe užsakymų sąrašas su datomis, maršrutais ir būsenomis",
         width: 820,
         height: 470,

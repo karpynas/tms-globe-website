@@ -19,7 +19,7 @@
   border: 1px solid var(--line-strong);
 }
 .bleed {
-  width: 820px;
+  width: 100%;
   overflow: hidden;
   border: 1px solid var(--navy-outline);
   border-radius: var(--radius);
@@ -215,10 +215,7 @@
     height: 52px;
   }
   .bleed {
-    width: calc(100% + 20px);
     aspect-ratio: 370 / 250 !important;
-    border-right: 0;
-    border-radius: var(--radius) 0 0 var(--radius);
   }
   .bleed img {
     width: auto;

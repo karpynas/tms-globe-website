@@ -191,9 +191,6 @@
     padding-bottom: 40px;
     background: radial-gradient(50% 35.7% at 60% 85.7%, rgb(41 82 255 / 0.55), rgb(41 82 255 / 0)) var(--navy-hero);
   }
-  .hero[data-layout="bleed"] {
-    padding-bottom: 0;
-  }
   .hero[data-layout="plain"],
   .hero[data-layout="contacts"],
   .hero[data-layout="article"] {
