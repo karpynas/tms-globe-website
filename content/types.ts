@@ -30,7 +30,7 @@ export type Media =
   | { kind: "integrationMap" }
   | { kind: "repairScene"; scene: SceneText }
   | { kind: "scanScene"; scene: SceneText }
-  | { kind: "chat" };
+  | { kind: "chatScene"; scene: SceneText };
 
 export type Card = {
   icon?: IconName;

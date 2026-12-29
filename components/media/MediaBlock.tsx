@@ -2,10 +2,11 @@ import type { Media } from "@/content/types";
 import { Icon } from "@/components/ui/Icon";
 import { Picture } from "@/components/ui/Picture";
 import { SmartLink } from "@/components/ui/SmartLink";
+import { ChatScene } from "@/components/scene/ChatScene";
 import { RepairScene } from "@/components/scene/RepairScene";
 import { ScanScene } from "@/components/scene/ScanScene";
 import { Calculator } from "./Calculator";
-import { ChatExample, IntegrationMap } from "./examples";
+import { IntegrationMap } from "./examples";
 import { FactsCard } from "./FactsCard";
 import { Video } from "./Video";
 import styles from "./media.module.css";
@@ -19,8 +20,8 @@ export function MediaBlock({ media, eager }: Props) {
       return <Calculator />;
     case "integrationMap":
       return <IntegrationMap />;
-    case "chat":
-      return <ChatExample />;
+    case "chatScene":
+      return <ChatScene scene={media.scene} />;
     case "repairScene":
       return <RepairScene scene={media.scene} />;
     case "scanScene":

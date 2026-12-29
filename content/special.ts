@@ -28,18 +28,6 @@ export const integrationMap = {
   },
 };
 
-/** AI analitikos pokalbio pavyzdys. */
-export const chatExample = {
-  title: "Jūsų AI asistentas",
-  question: "Kurie klientai vėluoja apmokėti ir kokia bendra suma?",
-  rows: [
-    ["Klientas A", "3 sąskaitos", "4 250 EUR"],
-    ["Klientas B", "1 sąskaita", "1 800 EUR"],
-    ["Klientas C", "2 sąskaitos", "1 320 EUR"],
-  ],
-  source: "Duomenys iš TMS Globe pardavimo sąskaitų",
-};
-
 export const calculatorTexts = {
   title: "Apskaičiuokite mėnesio kainą",
   trucks: { label: "Vilkikų skaičius", hint: "Savo vilkikai, kuriuos valdysite sistemoje." },

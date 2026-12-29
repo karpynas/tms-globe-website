@@ -17,7 +17,19 @@ export const page: Page = {
       size: 48,
       lead: "Klauskite apie savo užsakymus, išlaidas ir remontus įprasta kalba, nekeldami duomenų į atskiras lenteles.",
       actions: [{ label: "Aptarti prijungimą", dialog: "needs", variant: "primary" }],
-      media: { kind: "chat" },
+      media: {
+        kind: "chatScene",
+        scene: {
+          label:
+            "Pokalbis su AI asistentu: iš TMS Globe duomenų jis atsako, kurie klientai pelningiausi ir kokie jų maršrutai, ir kuriuose regionuose vilkikai ilgiausiai laukia be krovinio. Demonstraciniai duomenys.",
+          steps: [
+            { name: "Klausimas", text: "Klausiate įprasta kalba." },
+            { name: "Atsakymas", text: "AI atsako iš jūsų TMS Globe duomenų." },
+            { name: "Kitas klausimas", text: "Iškart užduodate kitą klausimą." },
+            { name: "Prastovos", text: "Matote, kur vilkikai laukia ilgiausiai." },
+          ],
+        },
+      },
     },
     {
       type: "questions",

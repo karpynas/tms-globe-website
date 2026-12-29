@@ -1,0 +1,272 @@
+/* AI pokalbio langas: šilta šviesi spalva ir serifinis atsakymų šriftas, be gamintojo ženklų. */
+.world {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  color: #29261f;
+  background: #faf9f5;
+  font-size: 14px;
+  line-height: 20px;
+  transform-origin: 0 0;
+}
+.rail {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  justify-content: center;
+  padding-top: 18px;
+  color: #6b675d;
+  background: #f4f2ea;
+  border-right: 1px solid #e8e4d9;
+}
+.page {
+  position: relative;
+  padding: 0 56px;
+}
+.view {
+  height: 326px;
+  overflow: hidden;
+}
+.thread {
+  position: relative;
+}
+.turn {
+  min-height: 326px;
+  padding-top: 20px;
+}
+.question,
+.status,
+.lead,
+.clients > div,
+.regions > div {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.question {
+  width: fit-content;
+  max-width: 88%;
+  margin-left: auto;
+  padding: 9px 14px;
+  background: #efebe0;
+  border-radius: 14px;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 20px;
+  margin: 14px 0 6px;
+  color: #6b675d;
+  font-size: 13px;
+}
+.status i {
+  width: 8px;
+  height: 8px;
+  margin-right: -16px;
+  background: #b8583b;
+  border-radius: 50%;
+  opacity: 0;
+}
+.status i[data-on] {
+  margin-right: 0;
+  animation: pulse 0.9s infinite alternate;
+}
+@keyframes pulse {
+  to {
+    transform: scale(0.55);
+  }
+}
+.lead {
+  margin-bottom: 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15.5px;
+  line-height: 23px;
+}
+.clients > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid #e8e4d9;
+}
+.clients b,
+.regions b {
+  font-weight: 500;
+}
+.clients span {
+  color: #5f5b51;
+}
+.clients strong,
+.regions strong {
+  font-weight: 600;
+  text-align: right;
+}
+.regions > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  padding: 9px 0 6px;
+}
+.regions span {
+  grid-column: 1 / -1;
+  height: 8px;
+  overflow: hidden;
+  background: #efebe0;
+  border-radius: 4px;
+}
+.regions i {
+  display: block;
+  height: 100%;
+  background: #b8583b;
+  border-radius: 4px;
+  transform-origin: 0 0;
+}
+
+.composer {
+  position: absolute;
+  right: 56px;
+  bottom: 16px;
+  left: 56px;
+}
+.composer > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 12px 10px 16px;
+  color: #6b675d;
+  background: #fff;
+  border: 1px solid #dfdacc;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgb(60 50 20 / 7%);
+}
+.composer div > p {
+  position: relative;
+  grid-column: 1 / -1;
+  min-height: 20px;
+  color: #29261f;
+}
+.composer small {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #6b675d;
+  font-size: inherit;
+  opacity: 0;
+}
+.composer i {
+  display: inline-block;
+  width: 1.5px;
+  height: 16px;
+  margin-left: 1px;
+  vertical-align: -3px;
+  background: #29261f;
+  opacity: 0;
+}
+.composer div > b {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  color: #fff;
+  background: #b8583b;
+  border-radius: 9px;
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+.composer div > b[data-on] {
+  opacity: 1;
+}
+.composer b b {
+  position: absolute;
+  inset: 0;
+  background: #7f3821;
+  opacity: 0;
+}
+.composer b svg {
+  position: relative;
+}
+.greeting {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 22px);
+  left: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  line-height: 36px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+@media (max-width: 767px) {
+  .world {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .rail {
+    display: none;
+  }
+  .page {
+    padding: 0 16px;
+  }
+  .view {
+    height: 256px;
+  }
+  .turn {
+    min-height: 256px;
+    padding-top: 12px;
+  }
+  .question {
+    padding: 7px 12px;
+  }
+  .status {
+    margin: 8px 0 2px;
+    font-size: 12px;
+  }
+  .lead {
+    margin-bottom: 2px;
+    font-size: 14px;
+    line-height: 19px;
+  }
+  .clients > div {
+    grid-template-columns: 1fr auto;
+    gap: 0 12px;
+    padding: 6px 0;
+  }
+  .clients strong {
+    grid-area: 1 / 2;
+  }
+  .clients span {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .regions > div {
+    gap: 4px 12px;
+    padding: 6px 0 4px;
+  }
+  .composer {
+    right: 12px;
+    bottom: 10px;
+    left: 12px;
+  }
+  .composer > div {
+    padding: 8px 8px 8px 14px;
+    border-radius: 16px;
+  }
+  .composer div > p {
+    grid-column: 1;
+  }
+  .composer div > svg {
+    display: none;
+  }
+  .greeting {
+    bottom: calc(100% + 16px);
+    font-size: 25px;
+    line-height: 30px;
+  }
+}

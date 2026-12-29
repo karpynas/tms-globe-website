@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { chatExample, integrationMap } from "@/content/special";
+import { integrationMap } from "@/content/special";
 import type { ImageRef } from "@/content/types";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./examples.module.css";
@@ -59,32 +59,5 @@ export function IntegrationMap() {
         </div>
       </div>
     </div>
-  );
-}
-
-export function ChatExample() {
-  return (
-    <figure className={styles.figure}>
-      <div className={`${styles.card} ${styles.chat}`} data-tone="white">
-        <p className={styles.cardTitle}>
-          <Icon name="message" />
-          {chatExample.title}
-        </p>
-        <p className={styles.bubble}>{chatExample.question}</p>
-        <table>
-          <caption className="sr-only">Vėluojantys mokėjimai</caption>
-          <tbody>
-            {chatExample.rows.map(([client, count, sum]) => (
-              <tr key={client}>
-                <th scope="row">{client}</th>
-                <td>{count}</td>
-                <td>{sum}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className={styles.small}>{chatExample.source}</p>
-      </div>
-    </figure>
   );
 }
