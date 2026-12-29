@@ -62,16 +62,16 @@
   align-items: center;
   gap: 18px;
 }
-/* Išskleistas meniu: nuorodos eina horizontaliai, visos grupės lygiuojamos į vieną tinklelį. */
+/* Išskleistas meniu: visos grupės lygiuojamos į tą patį keturių stulpelių tinklelį. */
 .panel {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
   display: grid;
-  grid-template-columns: 236px repeat(5, auto);
-  gap: 16px 8px;
-  padding: 24px var(--gutter) 28px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  padding: 28px var(--gutter) 32px;
   border: solid var(--navy-line);
   border-width: 1px 0;
   background: var(--navy);
@@ -82,97 +82,56 @@
   display: none;
 }
 .panelColumn {
-  display: grid;
-  grid-column: 2 / -1;
-  grid-template-columns: subgrid;
-  gap: 4px 8px;
+  position: relative;
 }
-.panelColumn:first-child {
-  grid-row: 1 / 3;
-  grid-column: 1;
-  align-content: start;
-  padding-right: 20px;
-  margin-right: 12px;
-  border-right: 1px solid var(--navy-line);
+.panelColumn:nth-child(2) {
+  grid-column: span 2;
+}
+.panelColumn + .panelColumn::before {
+  position: absolute;
+  inset: 0 auto 0 -32px;
+  width: 1px;
+  background: var(--navy-line);
+  content: "";
 }
 .panelColumn p {
-  grid-column: 1 / -1;
-  padding: 0 10px;
+  margin-bottom: 4px;
   color: var(--blue-light);
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
 }
-.panelColumn:first-child p {
-  padding: 0;
-}
-.panelColumn ul {
-  display: contents;
+.panelColumn:nth-child(2) ul {
+  display: grid;
+  grid-template: repeat(3, auto) / 1fr 1fr;
+  grid-auto-flow: column;
+  column-gap: 32px;
 }
 .panelColumn a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px;
-  border-radius: var(--radius-sm);
-  font-size: 15px;
+  display: block;
+  padding: 8px 0;
+  font-size: 16px;
   line-height: 24px;
   font-weight: 500;
-  white-space: nowrap;
-  transition: background-color 0.15s, color 0.15s;
+  transition: color 0.15s;
 }
 .panelColumn a:hover,
 .panelColumn a[aria-current] {
-  background: var(--navy-card);
-}
-.panelColumn a[aria-current] {
   color: var(--blue-light);
 }
-.panelColumn svg {
-  display: none;
-  flex: none;
-  color: var(--blue-light);
-  transition: transform 0.15s;
-}
-.panelColumn a:hover svg {
-  transform: translateX(3px);
-}
-/* Vienos grupės meniu ir „Sistemos apžvalga“ – lygios plytelės per visą plotį. */
-.panel[data-single="true"] {
+.panelColumn small {
   display: block;
+  color: var(--text-muted-dark);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
 }
-.panel[data-single="true"][hidden] {
-  display: none;
-}
-.panel[data-single="true"] .panelColumn {
-  display: block;
-  margin: 0;
-  padding: 0;
-  border: 0;
+.panel[data-single="true"] .panelColumn,
+.panel[data-single="true"] ul {
+  display: contents;
 }
 .panel[data-single="true"] p {
   display: none;
-}
-.panel[data-single="true"] ul {
-  display: grid;
-  grid-template-columns: repeat(var(--n), 1fr);
-  gap: 16px;
-}
-.panel[data-single="true"] a,
-.panelColumn:first-child a {
-  padding: 16px 20px;
-  border-radius: var(--radius);
-  background: var(--navy-card);
-  font-size: 16px;
-}
-.panel[data-single="true"] a:hover,
-.panelColumn:first-child a:hover {
-  background: var(--navy-line);
-}
-.panel[data-single="true"] svg,
-.panelColumn:first-child svg {
-  display: block;
 }
 .mobileActions,
 .burger {
@@ -326,44 +285,26 @@
     line-height: 28px;
     font-weight: 600;
   }
-  .panel,
-  .panel[data-single="true"] {
+  .panel {
     position: static;
-    display: grid;
     grid-template-columns: 1fr;
     gap: 16px;
     padding: 0 0 20px;
     border: 0;
   }
   .panelColumn,
-  .panelColumn:first-child {
-    display: block;
-    grid-area: auto;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-  .panelColumn p {
-    padding: 0;
-  }
-  .panelColumn ul,
+  .panelColumn:nth-child(2) ul,
+  .panel[data-single="true"] .panelColumn,
   .panel[data-single="true"] ul {
     display: block;
+    grid-column: auto;
   }
-  .panelColumn a,
-  .panelColumn:first-child a,
-  .panel[data-single="true"] a {
-    padding: 10px 0;
-    background: none;
-    font-size: 16px;
-  }
-  .panelColumn a:hover {
-    color: var(--blue-light);
-  }
-  .panelColumn svg,
-  .panelColumn:first-child svg,
-  .panel[data-single="true"] svg {
+  .panelColumn + .panelColumn::before,
+  .panelColumn small {
     display: none;
+  }
+  .panelColumn a {
+    padding: 10px 0;
   }
   .mobileActions {
     display: grid;

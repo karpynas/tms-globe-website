@@ -11,11 +11,12 @@ export const externalLinks = {
   privacy: "https://tmsglobe.com/lt/privacy-policy/",
 };
 
-type MenuColumn = { title: string; links: LinkRef[] };
+type MenuLink = LinkRef & { text?: string };
+type MenuColumn = { title: string; links: MenuLink[] };
 export type MenuItem = { label: string; href?: string; columns?: MenuColumn[] };
 
 const system = {
-  overview: { label: "Sistemos apžvalga", href: "/lt/tms-sistema/" },
+  overview: { label: "Sistemos apžvalga", href: "/lt/tms-sistema/", text: "Visos sritys vienoje vietoje" },
   orders: { label: "Užsakymų valdymas", href: "/lt/tms-sistema/uzsakymu-valdymas/" },
   planning: { label: "Transporto planavimas", href: "/lt/tms-sistema/transporto-planavimas/" },
   fleet: { label: "Transporto parko valdymas", href: "/lt/tms-sistema/transporto-parko-valdymas/" },
@@ -26,25 +27,25 @@ const system = {
   integrations: { label: "Integracijos", href: "/lt/integracijos/" },
 };
 const solutions = [
-  { label: "Vežėjams", href: "/lt/sprendimai/vezejams/" },
-  { label: "Ekspeditoriams", href: "/lt/sprendimai/ekspeditoriams/" },
+  { label: "Vežėjams", href: "/lt/sprendimai/vezejams/", text: "Savo parkas ir reisai" },
+  { label: "Ekspeditoriams", href: "/lt/sprendimai/ekspeditoriams/", text: "Partnerių transportas" },
 ];
 const ai = [
-  { label: "AI ir automatizavimas", href: "/lt/ai/" },
-  { label: "AI užsakymų nuskaitymas", href: "/lt/ai/uzsakymu-nuskaitymas/" },
-  { label: "AI analitika (MCP)", href: "/lt/ai/mcp/" },
+  { label: "AI ir automatizavimas", href: "/lt/ai/", text: "Kas veikia, kas įjungiama, kas planuojama" },
+  { label: "AI užsakymų nuskaitymas", href: "/lt/ai/uzsakymu-nuskaitymas/", text: "Įjungiama pagal poreikį" },
+  { label: "AI analitika (MCP)", href: "/lt/ai/mcp/", text: "Įjungiama pagal poreikį" },
 ];
 const services = [
-  { label: "Paslaugų apžvalga", href: "/lt/paslaugos/" },
-  { label: "Procesų analizė ir konsultacijos", href: "/lt/paslaugos/procesu-analize/" },
-  { label: "Diegimas ir individualūs sprendimai", href: "/lt/paslaugos/diegimas/" },
+  { label: "Paslaugų apžvalga", href: "/lt/paslaugos/", text: "Nuo analizės iki tobulinimo" },
+  { label: "Procesų analizė ir konsultacijos", href: "/lt/paslaugos/procesu-analize/", text: "Kaip dirbate ir ką keisti" },
+  { label: "Diegimas ir individualūs sprendimai", href: "/lt/paslaugos/diegimas/", text: "Duomenys, mokymai, integracijos" },
 ];
 const pricing = { label: "Kainodara", href: "/lt/kainodara/" };
 const company = [
-  { label: "Įmonė ir komanda", href: "/lt/apie-mus/" },
-  { label: "Žinių centras", href: "/lt/ziniu-centras/" },
-  { label: "Sistemos demonstracijos", href: "/lt/demonstracijos/" },
-  { label: "Kontaktai", href: "/lt/kontaktai/" },
+  { label: "Įmonė ir komanda", href: "/lt/apie-mus/", text: "Žmonės, su kuriais dirbsite" },
+  { label: "Žinių centras", href: "/lt/ziniu-centras/", text: "Straipsniai transporto įmonėms" },
+  { label: "Sistemos demonstracijos", href: "/lt/demonstracijos/", text: "Trumpi vaizdo įrašai" },
+  { label: "Kontaktai", href: "/lt/kontaktai/", text: "Telefonas ir el. paštas" },
 ];
 
 export const mainMenu: MenuItem[] = [

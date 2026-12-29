@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { externalLinks, mainMenu } from "@/content/navigation";
 import type { ButtonAction } from "@/content/types";
 import { Button } from "@/components/ui/Button";
-import { Chevron, Icon } from "@/components/ui/Icon";
+import { Chevron } from "@/components/ui/Icon";
 import { LanguageMenu } from "./LanguageMenu";
 import { Logo } from "./Logo";
 import styles from "./layout.module.css";
@@ -81,7 +81,7 @@ function HeaderBar({ pathname }: { pathname: string }) {
                     {item.columns.map((column) => (
                       <div key={column.title} className={styles.panelColumn}>
                         <p>{column.title}</p>
-                        <ul style={{ "--n": column.links.length } as React.CSSProperties}>
+                        <ul>
                           {column.links.map((link) => (
                             <li key={link.href}>
                               <Link
@@ -90,7 +90,7 @@ function HeaderBar({ pathname }: { pathname: string }) {
                                 aria-current={pathname === link.href ? "page" : undefined}
                               >
                                 {link.label}
-                                <Icon name="arrow" size={18} />
+                                {link.text && <small>{link.text}</small>}
                               </Link>
                             </li>
                           ))}
