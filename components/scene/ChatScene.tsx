@@ -6,10 +6,10 @@ import { type PaintArgs, ScenePlayer } from "./ScenePlayer";
 import { progress, type SceneLayout } from "./timeline";
 
 /* Įprastas AI pokalbio langas be gamintojo ženklų. Klausimai – tik tokie, į kuriuos AI jungtis gali atsakyti
-   iš užsakymų: pajamos, planuotos išlaidos, maršrutai, iškrovimo ir kito pakrovimo datos. Duomenys demonstraciniai. */
+   iš užsakymų: pajamos, planuotos išlaidos, maršrutai, tušti kilometrai ir iškrovimo pašto kodai (regionas – šalis ir du pirmi skaitmenys). Duomenys demonstraciniai. */
 const questions = [
   "Kurie klientai šį ketvirtį pelningiausi ir kokie jų maršrutai?",
-  "Kuriuose regionuose vilkikai ilgiausiai laukia be krovinio?",
+  "Iš kurių regionų vilkikai nuvažiuoja daugiausia tuščių kilometrų?",
 ];
 const clients = [
   ["Demo Handel GmbH", "Vilnius – Hamburgas", "6 840 €"],
@@ -17,9 +17,9 @@ const clients = [
   ["Demo Trans SRL", "Klaipėda – Milanas", "3 970 €"],
 ];
 const regions = [
-  { name: "Katalonija, Ispanija", days: "2,1 d.", share: 1 },
-  { name: "Lombardija, Italija", days: "1,6 d.", share: 0.76 },
-  { name: "Bavarija, Vokietija", days: "0,9 d.", share: 0.43 },
+  { name: "FR57", orders: "14 užsakymų", km: "2 480 km", share: 1 },
+  { name: "DE95", orders: "11 užsakymų", km: "1 650 km", share: 0.67 },
+  { name: "ES08", orders: "6 užsakymai", km: "1 210 km", share: 0.49 },
 ];
 
 const timing = { duration: 18.4, stillTime: 7.5, stepStarts: [0, 3.5, 9.2, 12] };
@@ -89,7 +89,7 @@ function Turn({ index, lead, children }: { index: number; lead: string; children
   );
 }
 
-/** AI pokalbis: klausimas apie klientus ir maršrutus → atsakymas → klausimas apie prastovas → atsakymas. */
+/** AI pokalbis: klausimas apie klientus ir maršrutus → atsakymas → klausimas apie tuščius kilometrus → atsakymas. */
 export function ChatScene({ scene }: { scene: SceneText }) {
   return (
     <ScenePlayer scene={scene} timing={timing} wide={wide} compact={compact} paint={paint}>
@@ -110,11 +110,11 @@ export function ChatScene({ scene }: { scene: SceneText }) {
                   ))}
                 </div>
               </Turn>
-              <Turn index={1} lead="Tiek vidutiniškai praeina nuo iškrovimo iki kito pakrovimo:">
+              <Turn index={1} lead="Tušti kilometrai nuo iškrovimo iki kito pakrovimo:">
                 <div className={styles.regions}>
                   {regions.map((region, i) => (
                     <div key={region.name} data-part={`row1${i}`}>
-                      <b>{region.name}</b><strong>{region.days}</strong>
+                      <b>{region.name}</b><em>{region.orders}</em><strong>{region.km}</strong>
                       <span><i data-part={`bar${i}`} /></span>
                     </div>
                   ))}

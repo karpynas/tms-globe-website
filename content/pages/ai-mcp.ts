@@ -21,12 +21,12 @@ export const page: Page = {
         kind: "chatScene",
         scene: {
           label:
-            "Pokalbis su AI asistentu: iš TMS Globe duomenų jis atsako, kurie klientai pelningiausi ir kokie jų maršrutai, ir kuriuose regionuose vilkikai ilgiausiai laukia be krovinio. Demonstraciniai duomenys.",
+            "Pokalbis su AI asistentu: iš TMS Globe duomenų jis atsako, kurie klientai pelningiausi ir kokie jų maršrutai, ir iš kurių regionų vilkikai nuvažiuoja daugiausia tuščių kilometrų. Demonstraciniai duomenys.",
           steps: [
             { name: "Klausimas", text: "Klausiate įprasta kalba." },
             { name: "Atsakymas", text: "AI atsako iš jūsų TMS Globe duomenų." },
             { name: "Kitas klausimas", text: "Iškart užduodate kitą klausimą." },
-            { name: "Prastovos", text: "Matote, kur vilkikai laukia ilgiausiai." },
+            { name: "Tušti kilometrai", text: "Matote, iš kur vilkikai važiuoja tušti." },
           ],
         },
       },

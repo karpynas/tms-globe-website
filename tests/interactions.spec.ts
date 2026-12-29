@@ -220,7 +220,7 @@ test("remonto, užsakymo, nuskaitymo ir AI pokalbio vaizdai parodo visą eigą i
     { path: "/lt/tms-sistema/remontu-valdymas/", scene: 0, step: 4, text: "Sukurti naują pirkimą" },
     { path: "/lt/", scene: 1, step: 3, text: "108.69 EUR" },
     { path: "/lt/ai/uzsakymu-nuskaitymas/", scene: 0, step: 3, text: "Patvirtinti kaip kliento užsakymą" },
-    { path: "/lt/ai/mcp/", scene: 0, step: 3, text: "Katalonija, Ispanija" },
+    { path: "/lt/ai/mcp/", scene: 0, step: 3, text: "FR57" },
   ];
   for (const view of views) {
     for (const width of [1440, 390]) {
