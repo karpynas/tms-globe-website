@@ -43,3 +43,7 @@ Adresas, SEO duomenys, svetainės medis ir struktūrizuoti duomenys sukuriami au
 ## Režimai
 
 Numatytasis režimas – bandomasis: svetainė uždaryta slaptažodžiu, neindeksuojama, formos duomenų niekur nesiunčia. Oficialus paleidimas aprašytas `docs/oficialus-paleidimas.md`.
+
+## Diegimas
+
+Kiekvienas pakeitimas `main` šakoje automatiškai įdiegiamas į https://tms-globe-website.vercel.app. Kitų šakų pakeitimai gauna atskirą peržiūros adresą. Slaptažodis saugomas „Vercel“ aplinkos kintamajame `SITE_PASSWORD`.
