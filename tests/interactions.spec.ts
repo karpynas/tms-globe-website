@@ -190,3 +190,24 @@ test("slenkant sekcijos pasirodo, paspausti galima visą kortelę", async ({ bro
   await expect(page.getByRole("dialog")).toBeVisible();
   await context.close();
 });
+
+test("pirmo ekrano vaizdas: žingsniai, sustabdymas ir ramus režimas", async ({ page, browser }) => {
+  await page.goto("/lt/");
+  // Išjungus animacijas įrenginyje vaizdas pats nejuda.
+  await expect(page.getByRole("button", { name: "Leisti vaizdą" })).toBeVisible();
+
+  const context = await browser.newContext({ reducedMotion: "no-preference", viewport: { width: 1440, height: 900 } });
+  const moving = await context.newPage();
+  await moving.goto(new URL("/lt/", page.url()).href);
+  const scene = moving.locator("[data-scene]");
+  await scene.getByRole("button", { name: "Siuntimas vairuotojui" }).click();
+  await expect(scene.getByText("reisas nusiunčiamas vairuotojui į planšetę", { exact: false }).last()).toBeVisible();
+  await expect(scene.locator("[data-part=tablet]")).toHaveAttribute("data-on", "", { timeout: 6000 });
+  await scene.getByRole("button", { name: "Sustabdyti vaizdą" }).click();
+  const task = () => scene.locator("[data-part=taskTitle]").textContent();
+  await expect(scene.getByRole("button", { name: "Leisti vaizdą" })).toBeVisible();
+  expect(await task()).toBe("Nauja užduotis");
+  await moving.waitForTimeout(3000);
+  expect(await task()).toBe("Nauja užduotis");
+  await context.close();
+});

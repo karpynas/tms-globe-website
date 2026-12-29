@@ -6,10 +6,10 @@ import { homeClients, homeClientText } from "@/content/special";
 import type { LinkRef, Tone } from "@/content/types";
 import { Actions, Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { Picture } from "@/components/ui/Picture";
 import { Chip } from "@/components/ui/Text";
 import { TextLink } from "@/components/ui/TextLink";
 import { ProcessTabs } from "./ProcessTabs";
+import { SystemScene } from "./SystemScene";
 import styles from "./home.module.css";
 
 type SectionProps = {
@@ -51,16 +51,9 @@ function HomeHero() {
         <p>{hero.lead}</p>
         <Actions actions={hero.actions} />
       </div>
-      <Picture image={hero.screen} eager className={styles.heroScreen} />
-      <Image
-        src="/images/planavimo-kalendorius-telefonas.webp"
-        alt={hero.screen.alt}
-        width={310}
-        height={144}
-        quality={85}
-        loading="lazy"
-        className={styles.heroScreenPhone}
-      />
+      <div className={styles.heroScene}>
+        <SystemScene scene={hero.scene} />
+      </div>
     </section>
   );
 }

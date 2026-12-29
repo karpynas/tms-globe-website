@@ -15,11 +15,15 @@ export const home: HomeContent = {
       { label: "Išbandyti 30 dienų nemokamai", dialog: "trial", variant: "primary" },
       { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "secondary" },
     ],
-    screen: {
-      src: "/images/planavimo-kalendorius-fragmentas.webp",
-      alt: "TMS Globe planavimo kalendorius: vilkikai, užsakymai ir jų būsenos pagal dienas",
-      width: 680,
-      height: 373,
+    scene: {
+      label:
+        "Judantis TMS Globe pavyzdys: naujas užsakymas planavimo kalendoriuje nutempiamas ant vilkiko, reisas nusiunčiamas vairuotojui į planšetę, o reiso būsena grįžta į kalendorių.",
+      steps: [
+        { name: "Užsakymas", text: "Naujas užsakymas laukia sąraše." },
+        { name: "Planavimas", text: "Nutempiate jį ant laisvo vilkiko." },
+        { name: "Siuntimas vairuotojui", text: "Paspaudžiate mygtuką, ir reisas nusiunčiamas vairuotojui į planšetę." },
+        { name: "Būsena", text: "Vairuotojui vykdant reisą, būsena kalendoriuje keičiasi pati." },
+      ],
     },
   },
   clients: { title: "TMS Globe naudoja", association: { title: "Asociacijos narys", since: "nuo 2024 m." } },

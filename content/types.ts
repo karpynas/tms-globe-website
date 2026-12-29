@@ -196,7 +196,7 @@ export type ProcessMedia =
   | { kind: "report"; report: Report };
 
 export type HomeContent = {
-  hero: { eyebrow: string; title: string; lead: string; actions: ButtonAction[]; screen: ImageRef };
+  hero: { eyebrow: string; title: string; lead: string; actions: ButtonAction[]; scene: { label: string; steps: { name: string; text: string }[] } };
   clients: { title: string; association: { title: string; since: string } };
   audience: Heading & { items: Card[] };
   process: Heading & {

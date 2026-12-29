@@ -83,16 +83,10 @@
   font-size: var(--lead);
   line-height: var(--lead-lh);
 }
-.heroScreen {
+.heroScene {
   position: relative;
-  width: 100%;
-  height: auto;
+  min-width: 0;
   margin-top: 28px;
-  border: 1px solid var(--navy-outline);
-  border-radius: var(--radius);
-}
-.heroScreenPhone {
-  display: none;
 }
 
 .clients {
@@ -500,7 +494,7 @@
   .hero h1 {
     max-width: 560px;
   }
-  .heroScreen {
+  .heroScene {
     margin-top: 0;
   }
   .heroImage img {
@@ -553,27 +547,13 @@
     font-size: 16px;
     line-height: 26px;
   }
-  .heroScreen {
-    display: none;
-  }
-  .heroScreenPhone {
-    position: absolute;
-    bottom: 168px;
-    left: 40px;
-    display: block;
-    width: calc(100% - 80px);
-    height: auto;
-    border: 1px solid var(--navy-outline);
-    border-radius: var(--radius);
+  .heroScene {
+    margin: 0 20px;
+    padding-bottom: 168px;
   }
   .heroImage img {
     top: auto;
     height: 293px;
-  }
-  .hero::after {
-    display: block;
-    height: 320px;
-    content: "";
   }
 
   .clients {
