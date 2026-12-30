@@ -21,12 +21,16 @@ export const page: Page = {
         { label: "Kas lemia kainą", href: "/lt/kainodara/", variant: "secondary" },
       ],
       media: {
-        kind: "solutionMap",
-        from: { title: "Ką naudojate dabar", items: ["El. paštas", "Excel", "TMS", "GPS", "Apskaita"] },
-        input: "Duomenys, kuriuos šiandien perrašote",
-        work: "Sutvarkome, susiejame, automatizuojame",
-        output: "Informacija, su kuria dirbate",
-        to: { title: "Ką galima pasiekti", items: ["Mažiau rankinio darbo", "Pranešimai laiku", "Aiškios ataskaitos"] },
+        kind: "systemsScene",
+        scene: {
+          label: "Judanti schema: padrikos programos susiejamos į bendrą darbo eigą, o duomenys virsta aiškia informacija ir sprendimais",
+          steps: [
+            { name: "Padrikos sistemos", text: "Duomenys išsibarstę po skirtingas programas." },
+            { name: "Tvarka", text: "Sutvarkome procesą ir susiejame sistemas." },
+            { name: "Automatizavimas", text: "Pasikartojantį darbą atlieka automatika ir AI." },
+            { name: "Sprendimai", text: "Matote aiškius duomenis ir laiku priimate sprendimus." },
+          ],
+        },
       },
     },
     {
@@ -40,7 +44,7 @@ export const page: Page = {
           title: "Norite pradėti naudoti TMS Globe",
           text: "Paruošiame sistemą pagal jūsų darbo eigą ir padedame komandai pradėti.",
           points: ["Pasirenkame reikalingas dalis", "Perkeliame duomenis", "Apmokome darbuotojus"],
-          link: { label: "Ką apima TMS Globe diegimas", href: "#tms-globe-diegimas" },
+          link: { label: "Ką apima TMS Globe", href: "/lt/tms-sistema/" },
         },
         {
           tag: "Turimos sistemos",
@@ -71,7 +75,7 @@ export const page: Page = {
       items: [
         {
           title: "TMS Globe diegimas ir konfigūravimas",
-          text: "Nuo duomenų perkėlimo ir teisių iki darbuotojų mokymų.",
+          text: "Perkeliame duomenis, nustatome teises ir dokumentų šablonus, apmokome darbuotojus.",
         },
         {
           title: "Turimų sistemų tobulinimas ir integravimas",
@@ -92,10 +96,29 @@ export const page: Page = {
       ],
     },
     {
+      type: "processMap",
+      tone: "gray",
+      title: "Programa dirba, žmogus sprendžia",
+      lead: "Pavyzdys, kaip užsakymas gali keliauti automatizavus pasikartojančius veiksmus.",
+      lanes: [
+        { icon: "integrations", title: "Sistema ir AI" },
+        { icon: "user", title: "Žmogus", accent: true },
+      ],
+      steps: [
+        { lane: 0, text: "Perskaito gautą užsakymą" },
+        { lane: 0, text: "Užpildo duomenis" },
+        { lane: 1, text: "Patikrina ir patvirtina" },
+        { lane: 0, text: "Perduoda duomenis kitoms sistemoms" },
+        { lane: 0, text: "Stebi reisą ir praneša apie nuokrypį" },
+        { lane: 1, text: "Priima sprendimą" },
+      ],
+      note: "Tiksli eiga priklauso nuo jūsų procesų ir nuo to, ar naudojamos sistemos leidžia keistis duomenimis.",
+    },
+    {
       type: "table",
       id: "automatizavimas",
       widths: [300, 440, 508],
-      tone: "gray",
+      tone: "white",
       title: "Ką galima automatizuoti",
       lead: "Dalis galimybių jau veikia TMS Globe sistemoje. Kitas įvertiname ir kuriame pagal poreikį.",
       columns: ["Darbas", "Jau veikia TMS Globe", "Vertiname individualiai"],
@@ -152,35 +175,6 @@ export const page: Page = {
         { title: "Įgyvendinimas", text: "Atliekame darbus ir išbandome su jūsų pavyzdžiais." },
         { title: "Naudojimas", text: "Apmokome komandą ir aptariame, ką dar patikslinti." },
       ],
-    },
-    {
-      type: "cards",
-      id: "tms-globe-diegimas",
-      tone: "gray",
-      title: "Kas įeina į TMS Globe diegimą",
-      items: [
-        {
-          title: "Duomenų perkėlimas",
-          text: "Iš parengtų failų įkeliame kontaktus, adresus ir parko sąrašą.",
-        },
-        { title: "Dokumentų šablonai", text: "Sąskaitose nustatome jūsų rekvizitus ir logotipą." },
-        {
-          title: "Naudotojai ir teisės",
-          text: "Nustatome, ką kiekvienas darbuotojas gali matyti ir keisti.",
-        },
-        {
-          title: "GPS ir apskaita",
-          text: "Susiejame palaikomas sistemas, jei jas naudojate.",
-          link: { label: "Integracijų sąrašas", href: "/lt/integracijos/" },
-        },
-        {
-          title: "Išlaidų importas",
-          text: "Parengiame šablonus kuro ir kelių mokesčių failams.",
-          link: { label: "Pirkimai ir išlaidos", href: "/lt/tms-sistema/finansai-ir-pelningumas/" },
-        },
-        { title: "Mokymai", text: "Atskirai mokome vadybininkus, parko ir finansų specialistus." },
-      ],
-      columns: 3,
     },
     {
       type: "faq",

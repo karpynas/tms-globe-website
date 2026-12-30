@@ -19,14 +19,6 @@ export type Facts = { icon: IconName; title: string; rows: FactRow[]; compact?: 
 /** Judančio sistemos vaizdo aprašas ir žingsnių paaiškinimai. */
 export type SceneText = { label: string; steps: { name: string; text: string }[] };
 
-export type SolutionMapContent = {
-  from: { title: string; items: string[] };
-  input: string;
-  work: string;
-  output: string;
-  to: { title: string; items: string[] };
-};
-
 export type Media =
   | ({ kind: "image"; caption?: string; bleed?: boolean } & ImageRef)
   | ({ kind: "video" } & VideoRef)
@@ -36,9 +28,9 @@ export type Media =
   | { kind: "links"; items: (LinkRef & { text: string })[] }
   | { kind: "calculator" }
   | { kind: "integrationMap" }
-  | ({ kind: "solutionMap" } & SolutionMapContent)
   | { kind: "repairScene"; scene: SceneText }
   | { kind: "scanScene"; scene: SceneText }
+  | { kind: "systemsScene"; scene: SceneText }
   | { kind: "chatScene"; scene: SceneText };
 
 export type Card = {
@@ -135,6 +127,15 @@ export type ReportSection = {
 } & Heading & Toned;
 export type QuoteSection = { type: "quote"; quote: string; name: string; company: string; link: LinkRef } & Toned;
 export type FlowSection = { type: "flow"; items: { title: string; text: string; accent?: boolean }[] } & Heading & Toned;
+export type ProcessMapSection = {
+  type: "processMap";
+  id?: string;
+  lanes: { icon: IconName; title: string; accent?: boolean }[];
+  /** lane – juostos eilės numeris nuo 0, mark – paaiškinimo numeris nuo 1. */
+  steps: { lane: number; text: string; mark?: number }[];
+  findings?: { title: string; text: string }[];
+  note?: string;
+} & Heading & Toned;
 export type QuestionsSection = {
   type: "questions";
   groups: { title: string; items: string[] }[];
@@ -199,7 +200,7 @@ export type KnowledgeSection = {
 
 export type Section =
   | HeroSection | SplitSection | TableSection | CardsSection | ColumnsSection | StepsSection | StatusesSection
-  | RowsSection | MediaSection | VideoPairSection | ReportSection | QuoteSection | FlowSection | QuestionsSection
+  | RowsSection | MediaSection | VideoPairSection | ReportSection | QuoteSection | FlowSection | QuestionsSection | ProcessMapSection
   | TeamSection | FaqSection | RelatedSection | CtaSection | DemoListSection | ArticleHeroSection | ArticleSection
   | KnowledgeSection;
 

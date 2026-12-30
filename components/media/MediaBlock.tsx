@@ -5,10 +5,10 @@ import { SmartLink } from "@/components/ui/SmartLink";
 import { ChatScene } from "@/components/scene/ChatScene";
 import { RepairScene } from "@/components/scene/RepairScene";
 import { ScanScene } from "@/components/scene/ScanScene";
+import { SystemsScene } from "@/components/scene/SystemsScene";
 import { Calculator } from "./Calculator";
 import { IntegrationMap } from "./examples";
 import { FactsCard } from "./FactsCard";
-import { SolutionMap } from "./SolutionMap";
 import { Video } from "./Video";
 import styles from "./media.module.css";
 
@@ -21,14 +21,14 @@ export function MediaBlock({ media, eager }: Props) {
       return <Calculator />;
     case "integrationMap":
       return <IntegrationMap />;
-    case "solutionMap":
-      return <SolutionMap content={media} />;
     case "chatScene":
       return <ChatScene scene={media.scene} />;
     case "repairScene":
       return <RepairScene scene={media.scene} />;
     case "scanScene":
       return <ScanScene scene={media.scene} />;
+    case "systemsScene":
+      return <SystemsScene scene={media.scene} />;
     case "links":
       return (
         <ul className={styles.links}>

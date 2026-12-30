@@ -1,0 +1,329 @@
+/* Padrikos programos, bendra darbo eiga ir rezultatas. Padėtis nustato SystemsScene. */
+.world {
+  position: absolute;
+  inset: 0;
+  color: #0d1666;
+  background: radial-gradient(60% 70% at 48% 42%, #2a3fc4, rgb(42 63 196 / 0)) #0d1666;
+  font-size: 14px;
+  line-height: 18px;
+  transform-origin: 0 0;
+}
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lines path {
+  fill: none;
+  stroke: #94adff;
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.lines .out {
+  stroke: #5fe0a8;
+  stroke-width: 2;
+}
+.lines circle {
+  fill: #fff;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.lines .outDot {
+  fill: #5fe0a8;
+}
+.tangles {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.lines .tangles path {
+  stroke: #f3a46b;
+  stroke-dasharray: 5 6;
+}
+.system {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 140px;
+  height: 40px;
+  padding: 0 12px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgb(5 10 60 / 35%);
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.system svg {
+  color: #285aff;
+}
+.problem {
+  position: absolute;
+  padding: 5px 11px;
+  color: #7a2a06;
+  background: #ffe1cc;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.problem[data-index="0"] {
+  top: 140px;
+  left: 150px;
+}
+.problem[data-index="1"] {
+  top: 238px;
+  left: 282px;
+}
+.problem[data-index="2"] {
+  top: 290px;
+  left: 470px;
+}
+.hub {
+  position: absolute;
+  top: 118px;
+  left: 250px;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  color: #fff;
+  background: #285aff;
+  border: 2px solid #94adff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 12px rgb(148 173 255 / 16%),
+    0 0 50px rgb(40 90 255 / 80%);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.4s,
+    transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.hub[data-on] {
+  transform: none;
+}
+.methods {
+  position: absolute;
+  top: 254px;
+  left: 228px;
+  display: grid;
+  gap: 8px;
+  width: 152px;
+}
+.methods p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  color: #fff;
+  background: #18227a;
+  border: 1px solid #5660b4;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: 0.4s;
+}
+.methods p[data-on] {
+  transform: none;
+}
+.methods svg {
+  color: #5fe0a8;
+}
+.cards {
+  position: absolute;
+  top: 28px;
+  left: 432px;
+  display: grid;
+  grid-template-rows: repeat(3, 120px);
+  gap: 12px;
+  width: 228px;
+}
+.cards > div {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 14px 16px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgb(5 10 60 / 35%);
+  opacity: 0;
+  transform: translateX(16px);
+  transition:
+    opacity 0.4s,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cards > div[data-on] {
+  transform: none;
+}
+.cards strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.cards p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px;
+  background: #f3f3f7;
+  border-radius: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.cards p[data-level]::before {
+  width: 9px;
+  height: 9px;
+  background: #e59c46;
+  border-radius: 50%;
+  content: "";
+}
+.cards p[data-level="missing"]::before {
+  background: #f15642;
+}
+.cards p[data-part] {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.cards p[data-part][data-on] {
+  opacity: 1;
+}
+.cards p svg {
+  color: #1a9c61;
+}
+.bars {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  height: 64px;
+  border-bottom: 1.5px solid #d9dbe7;
+}
+.bars i {
+  background: #8ea9f8;
+  border-radius: 3px 3px 0 0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+}
+.bars i:last-child {
+  background: #29c581;
+}
+
+@media (max-width: 767px) {
+  .world {
+    font-size: 10px;
+    line-height: 12px;
+  }
+  .system {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    width: 72px;
+    height: 40px;
+    padding: 0;
+    border-radius: 7px;
+  }
+  .system svg {
+    width: 14px;
+    height: 14px;
+  }
+  .problem {
+    padding: 3px 9px;
+    font-size: 11px;
+  }
+  .problem[data-index="0"] {
+    top: 96px;
+    left: 26px;
+  }
+  .problem[data-index="1"] {
+    top: 168px;
+    left: 106px;
+  }
+  .problem[data-index="2"] {
+    top: 198px;
+    left: 190px;
+  }
+  .hub {
+    top: 124px;
+    left: 132px;
+    width: 56px;
+    height: 56px;
+    box-shadow:
+      0 0 0 6px rgb(148 173 255 / 16%),
+      0 0 30px rgb(40 90 255 / 80%);
+  }
+  .hub svg {
+    width: 22px;
+    height: 22px;
+  }
+  .methods {
+    display: contents;
+  }
+  .methods p {
+    position: absolute;
+    top: 126px;
+    left: 8px;
+    gap: 5px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 6px;
+    font-size: 10.5px;
+  }
+  .methods p:nth-child(2) {
+    left: 202px;
+  }
+  .methods p:nth-child(3) {
+    top: 154px;
+    left: 202px;
+  }
+  .cards {
+    top: 214px;
+    left: 6px;
+    grid-template-rows: 98px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    width: 308px;
+  }
+  .cards > div {
+    gap: 5px;
+    padding: 8px 7px;
+    border-radius: 7px;
+  }
+  .cards strong {
+    font-size: 11px;
+    line-height: 13px;
+  }
+  .cards p {
+    gap: 4px;
+    height: auto;
+    min-height: 24px;
+    padding: 2px 5px;
+    font-size: 10px;
+    line-height: 11px;
+    white-space: normal;
+  }
+  .cards p[data-level]::before {
+    flex: none;
+    width: 7px;
+    height: 7px;
+  }
+  .cards p svg {
+    width: 9px;
+    height: 9px;
+  }
+  .bars {
+    gap: 4px;
+    height: 58px;
+  }
+}

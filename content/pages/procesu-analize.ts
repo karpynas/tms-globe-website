@@ -3,7 +3,7 @@ import type { Page } from "../types";
 export const page: Page = {
   path: "/lt/paslaugos/procesu-analize/",
   title: "Transporto procesų analizė ir konsultavimas | TMS Globe",
-  description: "Įvertiname transporto įmonės darbo eigą, atsakomybes, sistemas ir rodiklius. Gaunate rekomendacijas, prioritetus ir praktišką pokyčių planą.",
+  description: "Įvertiname transporto įmonės darbo eigą, atsakomybes, sistemas ir rodiklius. Parengiame pokyčių planą ir padedame jį įgyvendinti.",
   service: "Transporto procesų analizė ir konsultavimas",
   sections: [
     {
@@ -35,91 +35,60 @@ export const page: Page = {
       ],
     },
     {
-      type: "media",
+      type: "processMap",
       tone: "gray",
-      title: "Išmanome ir transporto darbą, ir sistemas",
-      paragraphs: [
-        "Andrius Juknevičius turi beveik 10 metų patirties transporto operacijų, planavimo, procesų valdymo ir IT sistemų srityse.",
-        "Kai reikia įvertinti integraciją ar naują funkciją, prisijungia mūsų programuotojai.",
+      title: "Ką parodo procesų analizė",
+      lead: "Nubraižome tikrą jūsų darbo eigą ir pažymime vietas, kur prarandamas laikas, dubliuojasi duomenys arba neaišku, kas atsakingas.",
+      lanes: [
+        { icon: "orders", title: "Vadybininkas" },
+        { icon: "planning", title: "Planavimas" },
+        { icon: "fleet", title: "Vairuotojas" },
+        { icon: "invoices", title: "Buhalterija" },
       ],
-      link: { label: "Susipažinti su komanda", href: "/lt/apie-mus/" },
-      media: {
-        kind: "facts",
-        rows: [
-          { label: "Transporto procesai", value: "Andrius Juknevičius" },
-          { label: "Produktas ir diegimas", value: "Mindaugas Banaitis" },
-          { label: "Programavimas", value: "Vadim Kravčiuk" },
-        ],
-        icon: "message",
-        title: "Su kuo aptarsite",
-      },
-      mediaWidth: 560,
-    },
-    {
-      type: "questions",
-      tone: "white",
-      title: "Į kokius klausimus atsako analizė",
-      groups: [
-        {
-          title: "Darbo eiga ir atsakomybės",
-          items: [
-            "Kas už ką atsako ir kur laukiama sprendimo?",
-            "Kur darbas stringa ir kokios to priežastys?",
-            "Kas nutinka, kai atostogauja vienas žmogus?",
-          ],
-        },
-        {
-          title: "Sistemos, automatizavimas ir AI",
-          items: [
-            "Kokie duomenys suvedami kelis kartus?",
-            "Kurių turimų programų galimybių nenaudojate?",
-            "Ką verta automatizuoti ar patikėti AI?",
-          ],
-        },
-        {
-          title: "Rodikliai ir augimas",
-          items: [
-            "Kokios informacijos vadovui trūksta laiku?",
-            "Kaip matuojamas reiso ir vilkiko rezultatas?",
-            "Kas neatlaikys, jei užsakymų padaugės?",
-          ],
-        },
+      steps: [
+        { lane: 0, text: "Užsakymas gaunamas el. paštu" },
+        { lane: 0, text: "Duomenys perrašomi į lentelę", mark: 1 },
+        { lane: 1, text: "Vilkiko ieškoma skambinant", mark: 2 },
+        { lane: 2, text: "Reisas vykdomas" },
+        { lane: 2, text: "CMR atsiunčiamas žinute", mark: 3 },
+        { lane: 3, text: "Duomenys vedami dar kartą", mark: 1 },
+        { lane: 3, text: "Rezultatas aiškus po mėnesio", mark: 4 },
       ],
-      note: "Apimtį sutariame kartu: galima pradėti nuo vieno proceso arba peržiūrėti visą kelią nuo užsakymo iki sąskaitos.",
+      findings: [
+        { title: "Dubliuojamas darbas", text: "Kur tie patys duomenys suvedami kelis kartus ir kuriuos žingsnius galima sujungti ar automatizuoti." },
+        { title: "Atsakomybės ir informacija", text: "Kas priima sprendimus, ar laiku gauna duomenis ir kur darbas priklauso nuo vieno žmogaus." },
+        { title: "Sistemų panaudojimas", text: "Ką jau gali turimos programos, kokių ryšių tarp jų trūksta ir kur prasminga pasitelkti AI." },
+        { title: "Rodikliai ir augimas", text: "Kokios informacijos reikia valdymui ir ar procesai atlaikys didesnį užsakymų skaičių." },
+      ],
     },
     {
       type: "steps",
       tone: "dark",
-      title: "Kaip vyksta analizė",
+      title: "Nuo analizės iki įgyvendintų pokyčių",
       items: [
-        {
-          title: "Nemokamas pokalbis",
-          text: "Per 30 minučių aptariame situaciją ir nusprendžiame, ar analizė jums reikalinga.",
-        },
-        {
-          title: "Darbo peržiūra",
-          text: "Suderinę apimtį ir kainą, su darbuotojais pereiname kelis tikrus užsakymus.",
-        },
-        { title: "Išvados", text: "Parodome, kur darbas stringa ar kartojasi, ir aptariame priežastis." },
-        { title: "Planas", text: "Sutariame, ką keisti pirmiausia ir kas už tai atsakingas." },
+        { title: "Konsultacija", text: "Per nemokamą 30 minučių pokalbį aptariame situaciją ir tikslus." },
+        { title: "Procesų analizė", text: "Suderinę apimtį ir kainą, su komanda pereiname procesus, atsakomybes ir sistemas." },
+        { title: "Efektyvinimas", text: "Sutariame, ką supaprastinti, sujungti, automatizuoti ar ko atsisakyti." },
+        { title: "Pokyčių planas", text: "Susitariame dėl prioritetų, terminų ir atsakingų žmonių." },
+        { title: "Įgyvendinimas", text: "Keičiame darbo tvarką, diegiame sistemas ir automatizuojame sutartus darbus." },
       ],
     },
     {
       type: "media",
       tone: "gray",
-      title: "Ką gausite po analizės",
+      title: "Ne tik planas, bet ir įgyvendinimas",
       paragraphs: [
-        "Medžiagą, pagal kurią galima priimti sprendimus ir pradėti darbus.",
-        "Planą įgyvendinsite su mumis, kitu tiekėju arba savo jėgomis.",
+        "Analizė baigiasi konkrečiais susitarimais. Sutartus pokyčius padedame įgyvendinti, kol jie tampa kasdieniu darbu.",
+        "Įgyvendinimo apimtį ir kainą suderiname atskirai.",
       ],
-      link: { label: "Kaip padedame įgyvendinti", href: "/lt/paslaugos/diegimas/" },
+      link: { label: "Diegimas ir AI sprendimai", href: "/lt/paslaugos/diegimas/" },
       media: {
         kind: "chain",
         items: [
-          { icon: "orders", title: "Esamos situacijos vaizdas", text: "Darbo eiga, atsakomybės ir vietos, kur prarandamas laikas" },
-          { icon: "message", title: "Rekomendacijos", text: "Ką keisti darbo tvarkoje, turimose sistemose ir ką automatizuoti" },
-          { icon: "profit", title: "Prioritetai", text: "Pokyčiai surikiuoti pagal svarbą" },
-          { icon: "planning", title: "Pokyčių planas", text: "Žingsniai, jų eilė ir atsakingi žmonės" },
+          { icon: "orders", title: "Aiškus esamos situacijos vaizdas", text: "Procesai, atsakomybės, sistemos ir pagrindinės problemos" },
+          { icon: "profit", title: "Rekomendacijos ir prioritetai", text: "Ką keisti pirmiausia ir kokio rezultato siekiama" },
+          { icon: "planning", title: "Praktiškas pokyčių planas", text: "Darbai, terminai ir atsakingi žmonės" },
+          { icon: "integrations", title: "Įgyvendinti pokyčiai", text: "Sutvarkyti procesai, susietos sistemos, automatizavimas ir AI" },
         ],
       },
       mediaWidth: 640,
@@ -130,7 +99,7 @@ export const page: Page = {
       items: [
         {
           question: "Kuo analizė skiriasi nuo nemokamos konsultacijos?",
-          answer: "Konsultacija – pirminis 30 minučių pokalbis apie jūsų situaciją ir galimas kryptis. Analizė yra mokamas darbas: peržiūrime tikrus užsakymus, kalbamės su darbuotojais ir parengiame pokyčių planą.",
+          answer: "Konsultacija – pirminis 30 minučių pokalbis apie jūsų situaciją ir galimas kryptis. Analizė yra mokamas darbas: išnagrinėjame procesus, atsakomybes ir sistemas, kalbamės su darbuotojais ir sutariame pokyčių planą.",
         },
         {
           question: "Ar po analizės būtina įsigyti TMS Globe?",
@@ -142,7 +111,7 @@ export const page: Page = {
         },
         {
           question: "Ko reikės iš mūsų?",
-          answer: "Kelių tikrų užsakymų pavyzdžių ir pokalbių su žmonėmis, kurie tą darbą atlieka kasdien.",
+          answer: "Pokalbių su žmonėmis, kurie darbą atlieka kasdien, ir naudojamų lentelių, dokumentų bei ataskaitų pavyzdžių.",
         },
       ],
       link: { label: "Susisiekti", href: "/lt/kontaktai/" },

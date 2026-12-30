@@ -272,6 +272,7 @@ const scenes = [
   { name: "sąskaita", path: "/lt/", scene: 5, step: 3, text: "Mokėjimo terminas", tab: "Sąskaita", results: ["sent", "mail", "attachment1"] },
   { name: "pelningumas", path: "/lt/", scene: 6, step: 2, text: "Kelių ir kitos išlaidos", tab: "Pelningumas", results: ["incomeRow", "result"] },
   { name: "nuskaitymas", path: "/lt/ai/uzsakymu-nuskaitymas/", scene: 0, step: 3, text: "Patvirtinti kaip kliento užsakymą" },
+  { name: "sistemų tvarka", path: "/lt/paslaugos/diegimas/", scene: 0, step: 3, text: "Aiškūs duomenys", results: ["card0", "card2", "done1"] },
   { name: "AI pokalbis", path: "/lt/ai/mcp/", scene: 0, step: 3, text: "FR57" },
 ];
 for (const view of scenes) {

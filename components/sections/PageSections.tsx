@@ -8,6 +8,7 @@ import {
 import { DemoList } from "./Demos";
 import { ArticleHero, Hero } from "./Hero";
 import { Knowledge } from "./Knowledge";
+import { ProcessMap } from "./ProcessMap";
 
 /** Pagal turinio tipą parenka bendrą sekcijos komponentą. */
 function SectionView({ section }: { section: Section }) {
@@ -28,6 +29,7 @@ function SectionView({ section }: { section: Section }) {
     case "quote": return <Quote section={section} />;
     case "flow": return <Flow section={section} />;
     case "questions": return <Questions section={section} />;
+    case "processMap": return <ProcessMap section={section} />;
     case "team": return <Team section={section} />;
     case "faq": return <Faq section={section} />;
     case "related": return <Related section={section} />;
