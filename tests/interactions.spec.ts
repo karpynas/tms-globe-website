@@ -280,7 +280,7 @@ test("sistemos puslapių pradžios vaizdai neišeina už turinio krašto", async
 
 for (const [name, title, count] of [
   ["integracijų", "Sistemos ir jų prijungimo būdas", 13],
-  ["klientų", "TMS Globe naudoja", 6],
+  ["klientų", "TMS Globe naudoja", 10],
 ] as const) {
   test(`${name} juosta slenka, sustoja nuo pelės ir klaviatūros ir gerbia „mažiau judesio“`, async ({ browser, page }) => {
     await page.goto("/lt/");

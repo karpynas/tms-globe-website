@@ -81,13 +81,17 @@ export const languageDialog = {
   submit: "Grįžti į lietuvišką versiją",
 };
 
-/* Tik oficialūs įmonių logotipai; matmenys parinkti taip, kad visi atrodytų vienodo dydžio. */
+/* Matmenys parinkti taip, kad visi logotipai atrodytų vienodo dydžio. Šalautos ir Vavito – tekstiniai pavadinimai, nes grafinių logotipų nėra. */
 export const homeClients: ImageRef[] = [
   { src: "/images/klientas-telmento-transportas.webp", alt: "Telmento transportas", width: 198, height: 24 },
   { src: "/images/klientas-4-ratai.webp", alt: "4 RATAI Logistics", width: 134, height: 44 },
+  { src: "/images/klientas-dustum.webp", alt: "Dustum", width: 165, height: 33 },
   { src: "/images/klientas-transaim.svg", alt: "Transaim", width: 150, height: 37 },
+  { src: "/images/klientas-salauta.svg", alt: "Šalauta", width: 104, height: 30 },
   { src: "/images/klientas-rumsiskiu-paukstynas.webp", alt: "Rumšiškių paukštynas", width: 134, height: 55 },
+  { src: "/images/klientas-eita.svg", alt: "EITA", width: 116, height: 24 },
   { src: "/images/klientas-stransa.webp", alt: "Stransa", width: 137, height: 34 },
+  { src: "/images/klientas-vavitas.svg", alt: "Vavitas", width: 122, height: 26 },
   { src: "/images/klientas-transfina.webp", alt: "Transfina", width: 119, height: 44 },
 ];
 

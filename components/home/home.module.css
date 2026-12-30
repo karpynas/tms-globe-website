@@ -118,7 +118,7 @@
 }
 .clientStrip {
   --logo-gap: 72px;
-  --strip-time: 50s;
+  --strip-time: 80s;
   flex: 1;
   min-width: 0;
 }
