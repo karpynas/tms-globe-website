@@ -61,6 +61,7 @@ export function structuredData(page: PageMeta & Partial<Page>) {
       description: page.description,
       inLanguage: "lt",
       mainEntityOfPage: absoluteUrl(page.path),
+      ...(hero.published && { datePublished: hero.published }),
       author: { "@id": organizationId },
       publisher: { "@id": organizationId },
       ...(article && { image: absoluteUrl(article.image.src) }),

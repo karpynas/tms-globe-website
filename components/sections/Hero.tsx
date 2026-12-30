@@ -60,7 +60,10 @@ export function ArticleHero({ section }: { section: ArticleHeroSection }) {
     <header className={styles.hero} data-tone="dark" data-layout="article">
       <Breadcrumbs items={section.breadcrumbs} />
       <div className={styles.article}>
-        <p className={styles.meta}>{section.meta}</p>
+        <p className={styles.meta}>
+          {section.published && <><time dateTime={section.published}>{section.published}</time> · </>}
+          {section.meta}
+        </p>
         <h1 style={{ "--size": "56px" } as React.CSSProperties}>{section.title}</h1>
         <p className={styles.lead}>{section.lead}</p>
         <div className={styles.author}>

@@ -21,6 +21,8 @@ import { page as apieMus } from "@/content/pages/apie-mus";
 import { page as kainodara } from "@/content/pages/kainodara";
 import { page as kontaktai } from "@/content/pages/kontaktai";
 import { page as ziniuCentras } from "@/content/pages/ziniu-centras";
+import { page as straipsnisAutomatizavimas } from "@/content/pages/straipsnis-automatizavimas";
+import { page as straipsnisPlanavimas } from "@/content/pages/straipsnis-planavimas";
 import { page as straipsnisSkaitmenizavimas } from "@/content/pages/straipsnis-skaitmenizavimas";
 import { page as straipsnisRemontai } from "@/content/pages/straipsnis-remontai";
 import { page as straipsnisPelningumas } from "@/content/pages/straipsnis-pelningumas";
@@ -49,6 +51,8 @@ export const pages: Page[] = [
   kainodara,
   kontaktai,
   ziniuCentras,
+  straipsnisAutomatizavimas,
+  straipsnisPlanavimas,
   straipsnisSkaitmenizavimas,
   straipsnisRemontai,
   straipsnisPelningumas,

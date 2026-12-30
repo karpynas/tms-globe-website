@@ -65,6 +65,20 @@ export const page: Page = {
         lead: "Atsakymai į kasdienius transporto įmonės klausimus.",
         items: [
           {
+            image: { src: "/images/komanda-aptaria-procesus.webp", alt: "Darbo eigos schema ant stalo, už lango stovi vilkikai", width: 419, height: 230 },
+            meta: "Automatizavimas · 2 min.",
+            title: "Kuriuos transporto įmonės darbus automatizuoti pirmiausia?",
+            text: "Keturi klausimai, tipinės situacijos ir naudos matavimas.",
+            href: "/lt/ziniu-centras/kuriuos-darbus-automatizuoti-pirmiausia/",
+          },
+          {
+            image: { src: "/images/vilkikas-naktiniame-kelyje.webp", alt: "Vilkikas su puspriekabe naktį važiuoja greitkeliu", width: 419, height: 230 },
+            meta: "Planavimas · 2 min.",
+            title: "Transporto planavimas: kaip sumažinti tuščius kilometrus ir prastovas?",
+            text: "Kaip planuoti visą ratą ir suderinti reisus su remontais.",
+            href: "/lt/ziniu-centras/transporto-planavimas-tusti-kilometrai/",
+          },
+          {
             image: {
               src: "/images/vilkikas-kelyje-diena.webp",
               alt: "Vilkikas su puspriekabe važiuoja greitkeliu dieną",

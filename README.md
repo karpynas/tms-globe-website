@@ -1,6 +1,6 @@
 # TMS Globe svetainė
 
-Vieša TMS Globe svetainė: „Next.js“ (App Router), „TypeScript“, CSS moduliai. Visi 26 puslapiai sugeneruojami iš anksto.
+Vieša TMS Globe svetainė: „Next.js“ (App Router), „TypeScript“, CSS moduliai. Visi 28 puslapiai sugeneruojami iš anksto.
 
 ## Paleidimas
 

@@ -183,7 +183,7 @@ test("žinių centro filtrai ir paieška", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Rinkos aktualijos" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Produkto naujienos" })).toBeHidden();
   await page.getByRole("searchbox").fill("remontai");
-  await expect(page.getByRole("heading", { name: "Rasta pagal „remontai“: 1 straipsnis ir 1 vaizdo įrašas" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Rasta pagal „remontai“: 2 straipsniai ir 1 vaizdo įrašas" })).toBeVisible();
   await page.getByRole("searchbox").fill("xyzxyz");
   await expect(page.getByRole("heading", { name: /nieko neradome/ })).toBeVisible();
   await page.getByRole("button", { name: "Išvalyti" }).click();

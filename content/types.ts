@@ -171,6 +171,8 @@ export type DemoListSection = {
 
 export type ArticleHeroSection = {
   type: "articleHero";
+  /** Pirmoji paskelbimo data (MMMM-MM-DD). */
+  published?: string;
   breadcrumbs: { label: string; href?: string }[];
   meta: string;
   title: string;
