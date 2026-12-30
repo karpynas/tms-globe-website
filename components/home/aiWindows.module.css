@@ -3,7 +3,7 @@
 }
 .window {
   display: grid;
-  aspect-ratio: 58 / 39.5;
+  aspect-ratio: 58 / 35.5;
   overflow: hidden;
   background: #fff;
   border: 1px solid #d9dbe7;
@@ -149,6 +149,16 @@
   font-size: 1.2em;
   font-weight: 600;
   line-height: 2.8em;
+}
+
+/* Mygtukas antraštės eilutėje, kad langas būtų žemesnis, o laukai liktų to paties dydžio. */
+@container (min-width: 461px) {
+  .form strong,
+  .form b {
+    grid-row: 1;
+    align-self: center;
+    white-space: nowrap;
+  }
 }
 
 /* Pokalbio langas */

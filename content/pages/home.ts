@@ -197,23 +197,23 @@ export const home: HomeContent = {
   },
   integrations: {
     title: "Sujunkite sistemas, kurias jau naudojate",
-    lead: "GPS, apskaitos sistemos, krovinių biržos ir duomenų importas.",
+    lead: "GPS, apskaitos sistemos, krovinių biržos ir duomenų importas. Dalis integracijų jau veikia, kitų, įskaitant krovinių biržas, galimybes vertiname individualiai.",
     link: { label: "Visos integracijos", href: "/lt/integracijos/" },
     listLabel: "Sistemos ir jų prijungimo būdas",
     // Būsenos turi sutapti su integracijų puslapiu. Matomos tik užvedus pelę ir ekrano skaitytuvams.
     items: [
-      { name: "LocTracker", status: "Veikia", logo: { src: "/images/logo-loctracker-sviesus.webp", width: 131, height: 28 } },
-      { name: "Fleethand", status: "Veikia", logo: { src: "/images/logo-fleethand-sviesus.webp", width: 141, height: 28 } },
-      { name: "Linqo", status: "Veikia", logo: { src: "/images/logo-linqo-sviesus.webp", width: 130, height: 36 } },
-      { name: "Wialon", status: "Veikia", logo: { src: "/images/logo-wialon-sviesus.webp", width: 105, height: 26 } },
-      { name: "FleetMaster", status: "Pagal poreikį", logo: { src: "/images/logo-fleetmaster-sviesus.webp", width: 149, height: 27 } },
-      { name: "Rivilė", status: "Veikia", logo: { src: "/images/logo-rivile-sviesus.webp", width: 65, height: 44 } },
-      { name: "Finvalda", status: "Pagal susitarimą", logo: { src: "/images/logo-finvalda-sviesus.webp", width: 41, height: 48 } },
+      { name: "LocTracker", status: "Veikia", logo: { src: "/images/logo-loctracker.webp", width: 131, height: 28 } },
+      { name: "Fleethand", status: "Veikia", logo: { src: "/images/logo-fleethand.webp", width: 141, height: 28 } },
+      { name: "Linqo", status: "Veikia", logo: { src: "/images/logo-linqo.webp", width: 130, height: 36 } },
+      { name: "Wialon", status: "Veikia", logo: { src: "/images/logo-wialon.webp", width: 105, height: 26 } },
+      { name: "FleetMaster", status: "Pagal poreikį", logo: { src: "/images/logo-fleetmaster.webp", width: 149, height: 27 } },
+      { name: "Rivilė", status: "Veikia", logo: { src: "/images/logo-rivile.webp", width: 65, height: 44 } },
+      { name: "Finvalda", status: "Pagal susitarimą", logo: { src: "/images/logo-finvalda.webp", width: 41, height: 48 } },
       { name: "B1", status: "Pagal susitarimą" },
-      { name: "Agnum", status: "Sąskaitų eksportas", logo: { src: "/images/logo-agnum-baltas.webp", width: 114, height: 34 } },
-      { name: "Transporeon", status: "Individualus sprendimas", logo: { src: "/images/logo-transporeon-sviesus.svg", width: 149, height: 28 } },
-      { name: "TIMOCOM", status: "Individualus sprendimas", logo: { src: "/images/logo-timocom-sviesus.svg", width: 149, height: 20 } },
-      { name: "Trans.eu", status: "Individualus sprendimas", logo: { src: "/images/logo-trans-eu-sviesus.svg", width: 142, height: 29 } },
+      { name: "Agnum", status: "Sąskaitų eksportas", logo: { src: "/images/logo-agnum.webp", width: 114, height: 34 } },
+      { name: "Transporeon", status: "Individualus sprendimas", logo: { src: "/images/logo-transporeon.svg", width: 149, height: 28 } },
+      { name: "TIMOCOM", status: "Individualus sprendimas", logo: { src: "/images/logo-timocom.svg", width: 149, height: 20 } },
+      { name: "Trans.eu", status: "Individualus sprendimas", logo: { src: "/images/logo-trans-eu.svg", width: 142, height: 29 } },
       { name: "Microsoft Excel", status: "Duomenų importas", logo: { src: "/images/logo-excel.svg", width: 36, height: 36 }, showName: true },
     ],
   },
@@ -325,17 +325,17 @@ export const home: HomeContent = {
     link: { label: "Visas žinių centras", href: "/lt/ziniu-centras/" },
     items: [
       {
-        tag: "Produkto naujienos",
-        title: "AI užsakymų nuskaitymas ir AI analitika: kas įjungiama jūsų įmonei",
-        href: "/lt/ai/",
-      },
-      {
-        tag: "Praktiniai patarimai",
+        tag: "Skaitmenizavimas",
         title: "Kaip skaitmenizuoti mažą transporto įmonę: nuo Excel iki TMS",
         href: "/lt/ziniu-centras/kaip-skaitmenizuoti-transporto-imone/",
       },
       {
-        tag: "Praktiniai patarimai",
+        tag: "Transporto parkas",
+        title: "Kaip organizuoti vilkikų remontus ir techninę priežiūrą?",
+        href: "/lt/ziniu-centras/kaip-organizuoti-vilkiku-remontus/",
+      },
+      {
+        tag: "Pelningumas",
         title: "Kaip įvertinti reiso pelningumą?",
         href: "/lt/ziniu-centras/kaip-ivertinti-reiso-pelninguma/",
       },
@@ -343,23 +343,12 @@ export const home: HomeContent = {
   },
   start: {
     title: "Nuo ko norite pradėti?",
-    items: [
-      {
-        title: "30 dienų bandymas",
-        text: "Išbandote sistemą savo darbe. Užpildykite formą ir susisieksime dėl nemokamos bandomosios paskyros.",
-        button: { label: "Išbandyti 30 dienų nemokamai", dialog: "trial", variant: "primary" },
-      },
-      {
-        title: "Gyva demonstracija",
-        text: "Parodome jums aktualias sistemos dalis ir atsakome į klausimus.",
-        button: { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "secondary" },
-      },
-      {
-        title: "Procesų analizė ir konsultavimas",
-        text: "Analizuojame jūsų veiklos procesus ir padedame rasti efektyvesnius darbo organizavimo būdus.",
-        button: { label: "Aptarti poreikius", dialog: "needs", variant: "secondary" },
-      },
+    lead: "Išbandote sistemą savo darbe. Užpildykite formą ir susisieksime dėl nemokamos bandomosios paskyros.",
+    actions: [
+      { label: "Išbandyti 30 dienų nemokamai", dialog: "trial", variant: "primary" },
+      { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "secondary" },
     ],
+    needs: "Aptarti poreikius",
     pricingLink: { label: "Kaip nustatoma kaina", href: "/lt/kainodara/" },
   },
 };

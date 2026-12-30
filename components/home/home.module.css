@@ -85,24 +85,23 @@
   margin-top: 28px;
 }
 
+/* Narystė po mygtukais – viena rami eilutė, nekonkuruojanti su kvietimais. */
 .association {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 32px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 .association img {
   flex: none;
   box-sizing: content-box;
-  padding: 7px 10px;
-  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  border-radius: var(--radius-xs);
   background: var(--white);
 }
 .association p {
-  font-size: 15px;
-  line-height: 22px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
 }
 
 .clients {
@@ -121,6 +120,11 @@
   --strip-time: 80s;
   flex: 1;
   min-width: 0;
+}
+.clientName {
+  font-size: 24px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 .testimonials figcaption {
   color: var(--muted);
@@ -172,9 +176,7 @@
 .audience li > a {
   margin-top: auto;
 }
-.section .audience h3,
-.section .aiTitle h3,
-.section .start h3 {
+.section .audience h3 {
   font-size: var(--h3);
   line-height: var(--h3-lh);
   letter-spacing: -0.005em;
@@ -193,6 +195,12 @@
   color: var(--muted);
 }
 
+.section.aiSection {
+  --bg: #f5f8ff;
+  --line: #d5dffb;
+  padding-top: 52px;
+  padding-bottom: 52px;
+}
 .ai {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -201,17 +209,19 @@
 .ai article {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 32px;
+  gap: 14px;
+  padding: 22px 24px 12px;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--card);
 }
 .ai article > p {
   color: var(--muted);
+  font-size: 15px;
+  line-height: 24px;
 }
 .ai article > a {
   margin-top: auto;
-  padding-top: 26px;
 }
 .aiTitle {
   display: flex;
@@ -220,19 +230,26 @@
   justify-content: space-between;
   gap: 8px 12px;
 }
+.section .aiTitle h3 {
+  font-size: 24px;
+  line-height: 32px;
+}
 .aiTitle span {
   align-self: center;
 }
-.services {
+/* Paslaugos, atsiliepimai ir naujienos: ta pati ramybė – antraštė kairėje, sąrašas dešinėje. */
+.split {
   grid-template-columns: 440fr 792fr;
-  gap: 80px;
+  gap: 32px 80px;
+  padding-top: 52px;
+  padding-bottom: 52px;
 }
-.servicesText {
+.splitText {
   display: grid;
-  gap: 20px;
+  gap: 18px;
   align-content: start;
 }
-.servicesText > p {
+.splitText > p {
   color: var(--muted);
   font-size: var(--lead);
   line-height: var(--lead-lh);
@@ -249,14 +266,14 @@
 .serviceList {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
+  gap: 28px 40px;
   align-content: start;
 }
 .serviceList a {
   display: grid;
   grid-template-columns: 1fr 20px;
   gap: 6px 16px;
-  padding-top: 20px;
+  padding-top: 18px;
   border-top: 1px solid var(--line);
 }
 .serviceList p {
@@ -279,91 +296,105 @@
   color: var(--link);
 }
 
+.section.voices,
+.section.newsSection {
+  --bg: #f5f8ff;
+  --line: #d5dffb;
+  padding-top: 48px;
+  padding-bottom: 40px;
+}
 .testimonials {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 40px;
 }
 .testimonials figure {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 32px;
-  border-radius: var(--radius);
-  background: var(--card);
-}
-.testimonials blockquote {
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 600;
-}
-
-.news {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-}
-.news a {
-  display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
 }
-.newsTag {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--link);
-  font-size: 14px;
-  line-height: 20px;
+.testimonials blockquote {
+  font-size: 18px;
+  line-height: 27px;
   font-weight: 500;
 }
 
-.start {
+/* Nuo atsiliepimų atskirta tik plona linija. */
+.section.newsSection {
+  position: relative;
+  padding-top: 40px;
+  padding-bottom: 48px;
+}
+.newsSection::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--gutter) auto;
+  border-top: 1px solid var(--line);
+}
+.newsSection .splitText {
+  gap: 10px;
+}
+.news li + li {
+  border-top: 1px solid var(--line);
+}
+.news a {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: 150px 1fr 20px;
+  gap: 0 16px;
+  align-items: center;
+  padding: 13px 0;
 }
-.start li {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 32px;
+.news li:first-child a {
+  padding-top: 8px;
+}
+.section .news h3 {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+}
+.news span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.section.closing {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+.section > .start {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px 64px;
+  align-items: center;
+  padding: 44px 48px;
   border-radius: var(--radius);
-  background: var(--card);
-}
-.start li:first-child {
-  background: var(--blue-tint);
 }
 .start p {
-  padding-bottom: 20px;
+  max-width: 560px;
+  margin-top: 12px;
   color: var(--muted);
 }
-.start li > button {
-  margin-top: auto;
+.startActions {
+  display: grid;
+  gap: 14px;
 }
-.contacts {
+.startActions > div:last-child {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 40px;
+  gap: 0 28px;
 }
-.contacts > a:not(:last-child) {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 0;
+.startLink {
+  padding: 6px 0;
+  color: var(--link);
   line-height: 24px;
   font-weight: 500;
 }
-.contacts > a:not(:last-child):hover {
-  color: var(--blue);
+.startLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.contacts svg {
-  color: var(--blue);
-}
-
 @media (max-width: 1360px) {
   .hero {
     grid-template-columns: 1fr 1fr;
@@ -380,9 +411,13 @@
   .hero h1 {
     font-size: 48px;
   }
-  .services {
+  .split {
+    grid-template-columns: 300fr 560fr;
+    gap: 32px 48px;
+  }
+  .section > .start {
     grid-template-columns: 1fr;
-    gap: 40px;
+    padding: 36px 40px;
   }
   .clients {
     gap: 32px;
@@ -403,10 +438,8 @@
 
 @media (max-width: 959px) {
   .audience,
-  .news,
-  .start,
   .ai,
-  .testimonials {
+  .section.split {
     grid-template-columns: 1fr;
   }
   .audience {
@@ -423,27 +456,13 @@
   }
 }
 
-/* Siauruose ekranuose vaizdas pakeliamas, kad TIA eilutė būtų ramiame tamsiame fone, o ne ant vilkiko. */
-@media (max-width: 959px) {
-  .heroImage::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 130px;
-    background: linear-gradient(transparent, #040c35 62%);
-  }
-  .association {
-    bottom: 20px;
-  }
-}
-
 /* Planšetėje ekranas dedamas po tekstu, o apačioje paliekama vietos vilkikui. */
 @media (min-width: 768px) and (max-width: 959px) {
   .hero {
     grid-template-columns: 1fr;
     align-content: start;
     gap: 40px;
-    padding-bottom: 330px;
+    padding-bottom: 280px;
   }
   .hero h1 {
     max-width: 560px;
@@ -454,7 +473,7 @@
   .heroImage img {
     height: 720px;
     top: auto;
-    bottom: 50px;
+    bottom: 0;
   }
   .heroImage {
     background: #040c35;
@@ -464,8 +483,6 @@
   .section {
     gap: 24px;
     padding: 44px 20px;
-  }
-  .section h2 {
   }
   .heading {
     display: grid;
@@ -503,27 +520,13 @@
   }
   .heroScene {
     margin: 0 20px;
-    padding-bottom: 212px;
+    padding-bottom: 168px;
   }
   .heroImage img {
     top: auto;
-    bottom: 44px;
     height: 293px;
   }
 
-  .association {
-    bottom: 16px;
-    gap: 10px;
-  }
-  .association img {
-    width: 104px;
-    height: 22px;
-    padding: 6px 8px;
-  }
-  .association p {
-    font-size: 14px;
-    white-space: nowrap;
-  }
   .clients {
     display: grid;
     gap: 14px;
@@ -564,23 +567,34 @@
   .more svg {
     display: none;
   }
+  .section.aiSection {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
   .ai {
-    gap: 16px;
+    gap: 14px;
   }
   .ai article {
-    gap: 14px;
-    padding: 20px 16px;
+    gap: 12px;
+    padding: 18px 16px 10px;
   }
-  .ai article > a {
-    padding-top: 4px;
+  .section .aiTitle h3 {
+    font-size: 22px;
+    line-height: 28px;
   }
-  .services {
+  .split {
     gap: 20px;
+    padding-top: 40px;
+    padding-bottom: 40px;
   }
-  .servicesText {
+  .splitText {
+    gap: 12px;
+  }
+  /* Telefone kvietimas rodomas po paslaugų sąrašo. */
+  .services .splitText {
     display: contents;
   }
-  .servicesText > p {
+  .services .splitText > p {
     margin-top: -8px;
   }
   .servicesActions {
@@ -596,33 +610,48 @@
     gap: 0;
   }
   .serviceList a {
-    padding: 16px 0;
-  }
-  .testimonials {
-    gap: 12px;
-  }
-  .testimonials figure {
-    gap: 14px;
-    padding: 20px;
-  }
-  .news {
-    gap: 0;
-  }
-  .news a {
     padding: 14px 0;
   }
-  .start {
+  .section .serviceList h3 {
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .section.voices {
+    padding-top: 40px;
+    padding-bottom: 32px;
+  }
+  .testimonials {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .testimonials figure {
+    gap: 10px;
+  }
+  .section.newsSection {
     gap: 12px;
+    padding-top: 32px;
+    padding-bottom: 36px;
   }
-  .start li {
-    align-items: stretch;
-    padding: 20px;
+  .newsSection .splitText {
+    gap: 6px;
   }
-  .start p {
-    padding-bottom: 8px;
+  .news a {
+    grid-template-columns: 1fr 20px;
+    padding: 12px 0;
   }
-  .contacts {
-    display: grid;
-    justify-items: start;
+  .news span {
+    grid-column: 1 / -1;
+  }
+  .section.closing {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .section > .start {
+    gap: 20px;
+    padding: 26px 18px 14px;
+  }
+  .startActions > div:last-child {
+    justify-content: space-between;
+    gap: 0 10px;
   }
 }

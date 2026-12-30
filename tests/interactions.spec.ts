@@ -149,7 +149,7 @@ test("klausimai išskleidžiami", async ({ page }) => {
 test("pradžios ekrane tekstas kairėje, sistemos ekranas dešinėje", async ({ page }) => {
   await page.goto("/lt/");
   const title = (await page.locator("h1").boundingBox())!;
-  const screen = (await page.getByRole("main").getByRole("img").first().boundingBox())!;
+  const screen = (await page.getByRole("main").getByRole("img", { name: /^Judantis TMS Globe pavyzdys/ }).boundingBox())!;
   expect(title.x).toBe(64);
   expect(screen.x).toBeGreaterThan(title.x + title.width);
   expect(Math.abs(screen.y - title.y)).toBeLessThan(60);
@@ -174,10 +174,10 @@ test("meniu eilučių skaičius ir plotis telpa į langą", async ({ page }) => 
   }
 });
 
-test("slenkant sekcijos pasirodo, paspausti galima visą kortelę", async ({ browser }) => {
+test("vidiniuose puslapiuose sekcijos pasirodo slenkant, pagrindiniame matomos iškart", async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: "no-preference", viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
-  await page.goto("http://localhost:3310/lt/");
+  await page.goto("http://localhost:3310/lt/tms-sistema/");
   const waiting = page.locator("[data-reveal=wait]");
   await expect(waiting.first()).toBeAttached();
   for (let i = 0; i < 14; i++) {
@@ -185,14 +185,32 @@ test("slenkant sekcijos pasirodo, paspausti galima visą kortelę", async ({ bro
     await page.waitForTimeout(120);
   }
   await expect(waiting).toHaveCount(0);
-  const cards = page.locator("main li[data-lift]");
-  await cards.filter({ has: page.getByRole("button") }).nth(1).click({ position: { x: 40, y: 60 } });
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await page.keyboard.press("Escape");
+
+  await page.goto("http://localhost:3310/lt/");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator("[data-reveal]")).toHaveCount(0);
   // „Kam skirta“ kortelės atidaro savo puslapį paspaudus bet kur kortelėje.
+  const cards = page.locator("main li[data-lift]");
   await cards.filter({ hasText: "Ekspeditoriams" }).first().click({ position: { x: 40, y: 100 } });
   await expect(page).toHaveURL(/\/lt\/sprendimai\/ekspeditoriams\/$/);
   await context.close();
+});
+
+test("baigiamasis blokas atidaro visas tris formas, naujienos veda į esamus straipsnius", async ({ page }) => {
+  await page.goto("/lt/");
+  const closing = page.locator("main > section").filter({ has: page.getByRole("heading", { name: "Nuo ko norite pradėti?" }) });
+  for (const [button, id] of [["Išbandyti 30 dienų nemokamai", "trial"], ["Užsisakyti demonstraciją", "demo"], ["Aptarti poreikius", "needs"]] as const) {
+    await closing.getByRole("button", { name: button }).click();
+    await expect(dialog(page).getByRole("heading", { name: forms[id].title })).toBeVisible();
+    await page.keyboard.press("Escape");
+  }
+  const news = page.locator("main > section").filter({ has: page.getByRole("heading", { name: "Naujienos ir patarimai" }) });
+  const articles = await news.locator("li").evaluateAll((items) => items.map((item) => [item.querySelector("a")!.getAttribute("href")!, item.querySelector("h3")!.textContent!]));
+  expect(articles).toHaveLength(3);
+  for (const [href, title] of articles) {
+    await page.goto(href);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+  }
 });
 
 test("pirmo ekrano vaizdas: žingsniai, sustabdymas ir ramus režimas", async ({ page, browser }) => {
@@ -280,7 +298,7 @@ test("sistemos puslapių pradžios vaizdai neišeina už turinio krašto", async
 
 for (const [name, title, count] of [
   ["integracijų", "Sistemos ir jų prijungimo būdas", 13],
-  ["klientų", "TMS Globe naudoja", 10],
+  ["klientų", "TMS Globe naudoja", 11],
 ] as const) {
   test(`${name} juosta slenka, sustoja nuo pelės ir klaviatūros ir gerbia „mažiau judesio“`, async ({ browser, page }) => {
     await page.goto("/lt/");
@@ -317,7 +335,6 @@ test("klientų juosta matoma tik paslinkus ir iškart yra vietoje", async ({ bro
     const clients = view.getByRole("region", { name: "TMS Globe naudoja" });
     const top = await clients.evaluate((element) => element.getBoundingClientRect().top);
     expect(top, `${width}×${height}`).toBeGreaterThanOrEqual(height);
-    await expect(view.locator("[data-reveal=wait]").first()).toBeAttached();
     expect(await clients.getAttribute("data-reveal")).toBeNull();
     await context.close();
   }

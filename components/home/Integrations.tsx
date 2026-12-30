@@ -7,9 +7,14 @@ import styles from "./integrations.module.css";
 export function Integrations() {
   const { title, lead, link, listLabel, items } = home.integrations;
   return (
-    <section data-tone="dark" className={styles.section}>
-      <h2>{title}</h2>
-      <p>{lead}</p>
+    <section data-tone="white" data-still className={styles.section}>
+      <div className={styles.heading}>
+        <div>
+          <h2>{title}</h2>
+          <p>{lead}</p>
+        </div>
+        <TextLink link={link} />
+      </div>
       <LogoStrip label={listLabel} className={styles.strip}>
         {(copy) =>
           items.map(({ name, status, logo, showName }) => (
@@ -22,7 +27,6 @@ export function Integrations() {
           ))
         }
       </LogoStrip>
-      <TextLink link={link} />
     </section>
   );
 }

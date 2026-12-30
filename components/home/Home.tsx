@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { home } from "@/content/pages/home";
-import { contacts } from "@/content/navigation";
 import { homeClients } from "@/content/special";
 import type { LinkRef, Tone } from "@/content/types";
-import { Actions, Button } from "@/components/ui/Button";
+import { DialogButton } from "@/components/dialogs/DialogProvider";
+import { Actions } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Chip } from "@/components/ui/Text";
 import { TextLink } from "@/components/ui/TextLink";
@@ -25,9 +25,10 @@ type SectionProps = {
   children: React.ReactNode;
 };
 
+/* data-still: pagrindiniame puslapyje slenkant turinys matomas iš karto, be pasirodymo efekto. */
 function HomeSection({ tone, title, lead, link, gap = 40, className = "", children }: SectionProps) {
   return (
-    <section data-tone={tone} className={`${styles.section} ${className}`} style={{ "--gap": `${gap}px` } as React.CSSProperties}>
+    <section data-tone={tone} data-still className={`${styles.section} ${className}`} style={{ "--gap": `${gap}px` } as React.CSSProperties}>
       <div className={styles.heading}>
         <div>
           <h2>{title}</h2>
@@ -54,13 +55,13 @@ function HomeHero() {
         <h1>{hero.title}</h1>
         <p>{hero.lead}</p>
         <Actions actions={hero.actions} />
+        <div className={styles.association}>
+          <Image src="/images/logo-tia.webp" alt="Transporto inovacijų asociacija" width={104} height={22} quality={85} />
+          <p>{hero.association}</p>
+        </div>
       </div>
       <div className={styles.heroScene}>
         <SystemScene scene={hero.scene} />
-      </div>
-      <div className={styles.association}>
-        <Image src="/images/logo-tia.webp" alt="Transporto inovacijų asociacija" width={132} height={28} quality={85} />
-        <p>{hero.association}</p>
       </div>
     </section>
   );
@@ -73,11 +74,15 @@ function Clients() {
       <p>{clients.title}</p>
       <LogoStrip label={clients.title} className={styles.clientStrip}>
         {(copy) =>
-          homeClients.map((client) => (
-            <li key={client.src}>
-              <Image {...client} alt={copy ? "" : client.alt} quality={85} loading="eager" fetchPriority="low" />
-            </li>
-          ))
+          homeClients.map((client) =>
+            typeof client === "string" ? (
+              <li key={client} className={styles.clientName}>{client}</li>
+            ) : (
+              <li key={client.src}>
+                <Image {...client} alt={copy ? "" : client.alt} quality={85} loading="eager" fetchPriority="low" />
+              </li>
+            ),
+          )
         }
       </LogoStrip>
     </section>
@@ -116,7 +121,7 @@ export function Home() {
 
       <Integrations />
 
-      <HomeSection tone="white" title={ai.title} link={ai.link}>
+      <HomeSection tone="blue" title={ai.title} link={ai.link} gap={28} className={styles.aiSection}>
         <div className={styles.ai}>
           <article data-lift="whole">
             <div className={styles.aiTitle}>
@@ -139,8 +144,8 @@ export function Home() {
         </div>
       </HomeSection>
 
-      <section data-tone="dark" className={`${styles.section} ${styles.services}`}>
-        <div className={styles.servicesText}>
+      <section data-tone="white" data-still className={`${styles.section} ${styles.split} ${styles.services}`}>
+        <div className={styles.splitText}>
           <h2>{services.title}</h2>
           <p>{services.lead}</p>
           <div className={styles.servicesActions}>
@@ -161,7 +166,8 @@ export function Home() {
         </ul>
       </section>
 
-      <HomeSection tone="gray" title={testimonials.title} gap={32}>
+      <section data-tone="blue" data-still className={`${styles.section} ${styles.split} ${styles.voices}`}>
+        <h2>{testimonials.title}</h2>
         <div className={styles.testimonials}>
           {testimonials.items.map((item) => (
             <figure key={item.name}>
@@ -173,46 +179,41 @@ export function Home() {
             </figure>
           ))}
         </div>
-      </HomeSection>
+      </section>
 
-      <HomeSection tone="dark" title={news.title} link={news.link} gap={32}>
+      <section data-tone="blue" data-still className={`${styles.section} ${styles.split} ${styles.newsSection}`}>
+        <div className={styles.splitText}>
+          <h2>{news.title}</h2>
+          <TextLink link={news.link} />
+        </div>
         <ul className={styles.news}>
           {news.items.map((item) => (
             <li key={item.title}>
               <Link href={item.href}>
-                <span>
-                  <span className={styles.newsTag}>{item.tag}</span>
-                  <h3>{item.title}</h3>
-                </span>
+                <span>{item.tag}</span>
+                <h3>{item.title}</h3>
                 <Icon name="arrow" />
               </Link>
             </li>
           ))}
         </ul>
-      </HomeSection>
+      </section>
 
-      <HomeSection tone="white" title={start.title} gap={32}>
-        <ul className={styles.start}>
-          {start.items.map((item) => (
-            <li key={item.title} data-lift="whole">
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              {item.button && <Button action={item.button} />}
-            </li>
-          ))}
-        </ul>
-        <div className={styles.contacts}>
-          <a href={contacts.phone.href}>
-            <Icon name="phone" />
-            {contacts.phone.label}
-          </a>
-          <a href={contacts.email.href}>
-            <Icon name="mail" />
-            {contacts.email.label}
-          </a>
-          <TextLink link={start.pricingLink} />
+      <section data-tone="white" data-still className={`${styles.section} ${styles.closing}`}>
+        <div data-tone="dark" className={styles.start}>
+          <div>
+            <h2>{start.title}</h2>
+            <p>{start.lead}</p>
+          </div>
+          <div className={styles.startActions}>
+            <Actions actions={start.actions} />
+            <div>
+              <DialogButton dialog="needs" className={styles.startLink}>{start.needs}</DialogButton>
+              <TextLink link={start.pricingLink} />
+            </div>
+          </div>
         </div>
-      </HomeSection>
+      </section>
     </>
   );
 }

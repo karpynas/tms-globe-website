@@ -219,7 +219,7 @@ export type HomeContent = {
   services: Heading & { actions: ButtonAction[]; allLink: LinkRef; items: { title: string; text: string; href: string }[] };
   testimonials: Heading & { items: { quote: string; name: string; company: string }[] };
   news: Heading & { link: LinkRef; items: { tag: string; title: string; href: string }[] };
-  start: Heading & { items: Card[]; pricingLink: LinkRef };
+  start: Heading & { actions: ButtonAction[]; needs: string; pricingLink: LinkRef };
 };
 type AiCard = { title: string; status: string; text: string; link: LinkRef };
 
