@@ -4,7 +4,7 @@ import type { SceneText } from "@/content/types";
 import styles from "./plan.module.css";
 import { type PaintArgs, ScenePlayer } from "./ScenePlayer";
 import { Shape } from "./Shape";
-import { type SceneLayout, progress, valuesAt } from "./timeline";
+import { type Frame, type SceneLayout, progress, valuesAt } from "./timeline";
 import ui from "./ui.module.css";
 
 /* Demonstraciniai duomenys: tas pats užsakymas ir vilkikas kaip „Užsakymo“ skirtuke.
@@ -20,18 +20,22 @@ const newOrders = [
 ];
 const target = "DEM103 / SEM103";
 
-const timing = { duration: 19.6, stillTime: 18, stepStarts: [0, 5, 9.4, 13.8] };
+const comment = "Iškrovus derinti grįžtamą krovinį";
+
+const timing = { duration: 26, stillTime: 25, stepStarts: [0, 5, 9.4, 13.8, 17.4] };
 
 type Layout = SceneLayout & {
   /** Kada tempiamas užsakymas pasiekia vilkiko eilutę. */
   over: number;
 };
 
+const planning: Frame[] = [[4.6, 900, 420], [5.8, 1100, 74], [6, 1100, 74], [6.5, 1010, 188], [6.7, 1010, 188], [7.3, 856, 208], [7.7, 856, 208], [9.8, 262, 222], [10.6, 262, 222], [12.3, 640, 424], [13.4, 640, 424], [14.2, 560, 470], [17.3, 900, 560], [18.3, 1071, 546], [18.7, 1071, 546]];
+
 const wide: Layout = {
   width: 860,
   height: 420,
   camera: [[1, 0.744, 0, 0], [2.1, 1, 296, 106], [5, 1, 296, 106], [5.8, 1, 296, 44], [8.8, 1, 296, 44], [9.8, 0.86, 0, 92], [13.6, 0.86, 0, 92], [14.7, 1, 296, 146]],
-  cursor: [[4.6, 900, 420], [5.8, 1100, 74], [6, 1100, 74], [6.5, 1010, 188], [6.7, 1010, 188], [7.3, 856, 208], [7.7, 856, 208], [9.8, 262, 222], [10.6, 262, 222], [12.3, 640, 424], [13.4, 640, 424], [14.2, 560, 470]],
+  cursor: [...planning, [19.4, 940, 270], [21.6, 940, 270], [22.2, 944, 336], [22.6, 944, 336], [23.4, 900, 420]],
   over: 12,
 };
 
@@ -39,11 +43,11 @@ const compact: Layout = {
   width: 320,
   height: 320,
   camera: [[0.8, 0.5, 290, 40], [1.8, 0.72, 296, 106], [2.6, 0.72, 296, 106], [3.4, 0.72, 712, 106], [5, 0.72, 712, 106], [5.8, 0.82, 766, 44], [7.7, 0.82, 766, 44], [8.3, 0.72, 296, 106], [9, 0.72, 296, 106], [9.8, 0.86, 0, 106], [10.9, 0.86, 0, 106], [12, 0.86, 290, 200], [13.6, 0.86, 290, 200], [14.7, 0.96, 822, 292]],
-  cursor: wide.cursor,
+  cursor: [...planning, [19.4, 1000, 420], [21.6, 1000, 420], [22.2, 962, 490], [22.6, 962, 490], [23.4, 960, 540]],
   over: 11.8,
 };
 
-const clicks = [5.95, 6.65, 7.55];
+const clicks = [5.95, 6.65, 7.55, 18.5, 19.5, 22.4];
 
 function paint({ parts, time, layout, show }: PaintArgs<Layout>) {
   const within = (from: number, to: number) => time > from && time < to;
@@ -70,9 +74,19 @@ function paint({ parts, time, layout, show }: PaintArgs<Layout>) {
   parts.source.style.opacity = dropped ? "0" : dragging ? "0.35" : "1";
   show("assign", within(layout.over, 13.3));
   show("planned", dropped);
+  parts.row3.toggleAttribute("data-tall", dropped);
+
+  // Komentaras prie dienos: nuoroda langelyje atidaro langą šone.
+  const saved = time > 22.5;
+  show("write", within(17.8, 22.5));
+  show("comments", within(18.6, 22.5));
+  const text = Math.round(progress(time, 19.7, 21.4) * comment.length);
+  parts.text.textContent = comment.slice(0, text);
+  show("field", within(19.5, 22.5));
+  show("comment", saved);
 
   return {
-    cursor: within(4.8, 8) || within(9.2, 14.1),
+    cursor: within(4.8, 8) || within(9.2, 14.1) || within(17.5, 23.2),
     pressed: dragging || clicks.some((click) => within(click - 0.08, click + 0.12)),
   };
 }
@@ -202,7 +216,14 @@ function Calendar() {
             <Stop code="R27010020" place={newOrders[0].place} time="FIX 08:00" />
             <div className={styles.confirm}><span>Patvirtinti ir nusiųsti vairuotojui</span>Atšaukti</div>
           </Day>
-          <Day column={3}><Stop unload code="R27010020" place={["Hafenstraße 8, 30419", "Hannover, Vokietija"]} time="FIX 08:00" /></Day>
+          <Day column={3}><Stop unload code="R27010020" place={["Hafenstraße 8, 30419", "Hannover, Vokietija"]} time="FIX 08:00" />
+            <div className={styles.write} data-part="write"><Shape name="chat" size={11} />Rašyti komentarą</div>
+            <div className={styles.comment} data-part="comment">
+              Rasa Demaitė
+              <p>{comment}</p>
+              <span>Visi komentarai (1)</span>
+            </div>
+          </Day>
         </div>
         <div className={styles.assign} data-part="assign">Priskirti vilkikui <b>{target}</b></div>
       </Row>
@@ -219,11 +240,23 @@ function Calendar() {
   );
 }
 
-/** Planavimas: užimtumas ir remontai → tinkamos puspriekabės filtras → laisvas vilkikas → reisas kalendoriuje. */
+function Comments() {
+  return (
+    <div className={`${ui.side} ${styles.comments}`} data-part="comments">
+      <strong>Komentarai</strong>
+      <p><Shape name="truck" size={17} />{target}<Shape name="date" size={14} />{days[3]}</p>
+      <div data-part="field"><span data-part="text" /></div>
+      <b>Išsaugoti komentarą</b>
+    </div>
+  );
+}
+
+/** Planavimas: užimtumas ir remontai → tinkamos puspriekabės filtras → laisvas vilkikas → reisas kalendoriuje → komentaras. */
 export function PlanScene({ scene }: { scene: SceneText }) {
   return (
     <ScenePlayer scene={scene} timing={timing} wide={wide} compact={compact} paint={paint}>
       <Calendar />
+      <Comments />
     </ScenePlayer>
   );
 }

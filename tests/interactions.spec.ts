@@ -233,19 +233,20 @@ test("pirmo ekrano vaizdas: žingsniai, sustabdymas ir ramus režimas", async ({
   await context.close();
 });
 
-test("remonto, užsakymo, planavimo, nuskaitymo ir AI pokalbio vaizdai parodo visą eigą ir telpa į turinio plotį", async ({ browser, page }) => {
-  await page.goto("/lt/");
-  const context = await browser.newContext({ reducedMotion: "no-preference" });
-  const moving = await context.newPage();
-  const views = [
-    { path: "/lt/tms-sistema/remontu-valdymas/", scene: 0, step: 4, text: "Sukurti naują pirkimą" },
-    { path: "/lt/", scene: 1, step: 3, text: "108.69 EUR", tab: "Užsakymas", result: "tolls" },
-    { path: "/lt/", scene: 2, step: 2, text: "Priskirti vilkikui DEM103 / SEM103", tab: "Planavimas", result: "planned" },
-    { path: "/lt/ai/uzsakymu-nuskaitymas/", scene: 0, step: 3, text: "Patvirtinti kaip kliento užsakymą" },
-    { path: "/lt/ai/mcp/", scene: 0, step: 3, text: "FR57" },
-  ];
-  for (const view of views) {
-    for (const width of [1440, 390]) {
+const scenes = [
+  { name: "remontas", path: "/lt/tms-sistema/remontu-valdymas/", scene: 0, step: 4, text: "Sukurti naują pirkimą" },
+  { name: "užsakymas", path: "/lt/", scene: 1, step: 3, text: "108.69 EUR", tab: "Užsakymas", results: ["tolls"] },
+  { name: "planavimas", path: "/lt/", scene: 2, step: 3, text: "Rašyti komentarą", tab: "Planavimas", results: ["planned", "comments", "comment"] },
+  { name: "vykdymas", path: "/lt/", scene: 3, step: 3, text: "Užsakymas #R27010020", tab: "Vykdymas", results: ["chat", "answer", "cmr"] },
+  { name: "nuskaitymas", path: "/lt/ai/uzsakymu-nuskaitymas/", scene: 0, step: 3, text: "Patvirtinti kaip kliento užsakymą" },
+  { name: "AI pokalbis", path: "/lt/ai/mcp/", scene: 0, step: 3, text: "FR57" },
+];
+for (const view of scenes) {
+  test(`judantis vaizdas „${view.name}“ parodo visą eigą ir telpa į turinio plotį`, async ({ browser, page }) => {
+    await page.goto("/lt/");
+    const context = await browser.newContext({ reducedMotion: "no-preference" });
+    const moving = await context.newPage();
+    for (const width of [390, 1440]) {
       await moving.setViewportSize({ width, height: 900 });
       await moving.goto(new URL(view.path, page.url()).href);
       if (view.tab) await moving.getByRole("tab", { name: view.tab }).click();
@@ -257,11 +258,11 @@ test("remonto, užsakymo, planavimo, nuskaitymo ir AI pokalbio vaizdai parodo vi
       if (width === 390) continue;
       await scene.getByRole("button").nth(view.step).click();
       await expect(scene.getByText(view.text).first()).toBeVisible();
-      if (view.result) await expect(scene.locator(`[data-part=${view.result}]`)).toHaveAttribute("data-on", "", { timeout: 8000 });
+      for (const part of view.results ?? []) await expect(scene.locator(`[data-part=${part}]`)).toHaveAttribute("data-on", "", { timeout: 9000 });
     }
-  }
-  await context.close();
-});
+    await context.close();
+  });
+}
 
 test("išskleisti meniu lygiuojasi į tuos pačius stulpelius ir telpa", async ({ page }) => {
   await page.goto("/lt/");

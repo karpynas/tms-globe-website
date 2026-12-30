@@ -1,4 +1,4 @@
-/* Bendros sistemos lango dalys: išskleisti sąrašai ir uždangos. */
+/* Bendros sistemos lango dalys: išskleisti sąrašai, uždangos ir šone atsidarantis langas. */
 .list {
   position: absolute;
   padding: 6px;
@@ -51,4 +51,45 @@
 }
 .shade {
   background: rgb(13 22 102 / 34%);
+}
+
+.side {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 320px;
+  padding: 14px 18px;
+  background: #fff;
+  box-shadow: -10px 0 40px rgb(13 22 102 / 22%);
+  font-size: 13px;
+  line-height: 18px;
+  opacity: 0;
+  transform: translateX(340px);
+  transition:
+    opacity 0.25s,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.side[data-on] {
+  transform: none;
+}
+.side > strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.side > p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  color: #666b93;
+}
+.side > p svg:not(:first-child) {
+  margin-left: 10px;
+}
+
+@media (max-width: 767px) {
+  .side {
+    width: 290px;
+  }
 }

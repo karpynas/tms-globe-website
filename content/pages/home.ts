@@ -86,12 +86,13 @@ export const home: HomeContent = {
           name: "plan",
           scene: {
             label:
-              "Transporto planavimas TMS Globe kalendoriuje: matomi užimti vilkikai ir suplanuotas remontas, pagal puspriekabės tipą atrenkami tinkami vilkikai, naujas užsakymas nutempiamas ant laisvo vilkiko ir atsiranda jo kalendoriuje. Demonstraciniai duomenys.",
+              "Transporto planavimas TMS Globe kalendoriuje: matomi užimti vilkikai ir suplanuotas remontas, pagal puspriekabės tipą atrenkami tinkami vilkikai, naujas užsakymas nutempiamas ant laisvo vilkiko ir atsiranda jo kalendoriuje, o prie dienos parašomas komentaras. Demonstraciniai duomenys.",
             steps: [
               { name: "Užimtumas ir remontai", text: "Kalendoriuje matote, kas užimtas ir kam suplanuotas remontas." },
               { name: "Puspriekabės tipas", text: "Atsirenkate vilkikus su tinkama puspriekabe." },
               { name: "Laisvas vilkikas", text: "Užsakymą nutempiate ant laisvo vilkiko." },
               { name: "Reisas kalendoriuje", text: "Pakrovimas ir iškrovimas iškart matomi vilkiko kalendoriuje." },
+              { name: "Komentarai", text: "Prie pasirinktos dienos parašote komentarą kolegoms." },
             ],
           },
         },
@@ -102,12 +103,18 @@ export const home: HomeContent = {
         text: "Perduodate užsakymą vairuotojui per susietą GPS sistemą ir sekate būsenas.",
         link: { label: "Integracijos", href: "/lt/integracijos/" },
         media: {
-          kind: "screen",
-          image: {
-            src: "/images/pervezimo-uzsakymai-fragmentas.webp",
-            alt: "TMS Globe pervežimo užsakymų sąrašas su būsenomis",
-            width: 860,
-            height: 470,
+          kind: "scene",
+          name: "drive",
+          scene: {
+            label:
+              "Reiso vykdymas TMS Globe sistemoje: užduotis išsiunčiama vairuotojui, jam pažymėjus pakrovimą ir iškrovimą keičiasi užsakymo būsena, vilkiko vieta matoma žemėlapyje, su vairuotoju susirašoma šone atidarytame pokalbyje, o gavus CMR užsakymas tampa baigtas. Demonstraciniai duomenys.",
+            steps: [
+              { name: "Užduotis vairuotojui", text: "Užduotį vairuotojui išsiunčiate iš užsakymų sąrašo." },
+              { name: "Pakrovimas", text: "Vairuotojas pažymi pakrovimą, ir užsakymo būsena pasikeičia." },
+              { name: "Vilkiko vieta", text: "Prie užsakymo matote maršrutą ir vilkiko vietą." },
+              { name: "Pokalbis su vairuotoju", text: "Vairuotojui parašote tiesiai iš sistemos." },
+              { name: "Iškrovimas ir CMR", text: "Iškrovus krovinį ir gavus CMR, užsakymo būsena tampa „Baigtas“." },
+            ],
           },
         },
       },
