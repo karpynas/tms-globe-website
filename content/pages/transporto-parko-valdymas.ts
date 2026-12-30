@@ -31,15 +31,14 @@ export const page: Page = {
       tone: "white",
       title: "Apžiūrų, draudimo ir patikrų datos",
       paragraphs: [
-        "Vilkiko ir puspriekabės kortelėje nurodote dokumentų ir patikrų datas. Prieš terminą atsakingam žmogui išsiunčiamas priminimas el. paštu.",
+        "Vilkiko ir puspriekabės kortelėje nurodote dokumentų ir patikrų datas. Artėjant terminui atsakingas žmogus gauna priminimą el. paštu.",
       ],
       points: [
         "Registracijos pažymėjimas, draudimas ir techninė apžiūra",
         "Saugumo patikra ir techninis aptarnavimas",
         "Vilkikams – tachografo kalibravimas, puspriekabėms – XL sertifikatas",
-        "Priminimai likus 30, 7 ir 1 dienai",
       ],
-      note: "Kas gaus priminimus, nustatome diegimo metu.",
+      note: "Kada ir kas gaus priminimus, nustatome diegimo metu.",
       media: {
         kind: "image",
         src: "/images/ekranas-vilkiko-datos.webp",
@@ -107,8 +106,8 @@ export const page: Page = {
           answer: "Taip. Vilkiko kortelėje nurodomas vežėjas, todėl savo ir partnerių transportą galima atskirti.",
         },
         {
-          question: "Ar TMS Globe pakeičia GPS sistemą?",
-          answer: "Ne. Vilkiko sekimas lieka jūsų GPS sistemoje. TMS Globe iš jos gauna vilkiko vietą, o su dalimi sistemų – ir ridą remonto metu.",
+          question: "Kaip TMS Globe veikia kartu su GPS sistema?",
+          answer: "Vilkikus toliau sekate savo GPS sistemoje. TMS Globe iš jos gauna vilkiko vietą, o su dalimi sistemų – ir ridą remonto metu.",
         },
       ],
       link: { label: "Susisiekti", href: "/lt/kontaktai/" },

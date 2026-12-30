@@ -124,12 +124,12 @@ export const page: Page = {
           answer: "Taip, jei jų krovinio rūšis ta pati. Svoris, paletės ir krovimo metrai susumuojami. Konteinerių užsakymai nejungiami.",
         },
         {
-          question: "Ar vieną užsakymą galima padalyti keliems vežėjams?",
-          answer: "Šiuo metu vienam kliento užsakymui kuriamas vienas pervežimo užsakymas. Jei krovinius perkraunate ar keičiate puspriekabes, demonstracijoje parodysime, kaip tai registruoti.",
+          question: "Kaip registruoti krovinį, kuris kelyje perkraunamas?",
+          answer: "Vienam kliento užsakymui kuriamas vienas pervežimo užsakymas. Jei krovinį perkraunate ar keičiate puspriekabes, demonstracijoje parodysime, kaip tai registruoti.",
         },
         {
-          question: "Ar užsakymus galima įkelti iš Excel failo?",
-          answer: "Ne. Užsakymą įvedate formoje, nukopijuojate ankstesnį arba nuskaitote iš gauto dokumento su AI.",
+          question: "Kaip sukuriamas naujas užsakymas?",
+          answer: "Užpildote formą, nukopijuojate ankstesnį užsakymą arba naudojate AI nuskaitymą iš kliento atsiųsto dokumento. Kaip perkelti jau turimus užsakymus, aptariame prieš diegimą.",
         },
       ],
       link: { label: "Susisiekti", href: "/lt/kontaktai/" },

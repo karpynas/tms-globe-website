@@ -2,8 +2,8 @@ import type { Page } from "../types";
 
 export const page: Page = {
   path: "/lt/ai/mcp/",
-  title: "AI analitika: TMS duomenys ChatGPT ir Claude | TMS Globe",
-  description: "Klauskite apie transporto užsakymus, išlaidas ir terminus ChatGPT ar Claude pokalbyje. Duomenys tik skaitomi, pagal darbuotojo teises.",
+  title: "AI analitika transporto įmonės duomenims | TMS Globe",
+  description: "Analizuokite savo transporto įmonės duomenis su ChatGPT ar Claude: reisų pelningumas, užimtumas, klientai ir sąnaudos. Duomenys tik skaitomi, per MCP jungtį.",
   sections: [
     {
       type: "hero",
@@ -13,10 +13,13 @@ export const page: Page = {
         { label: "AI analitika" },
       ],
       badge: "Įjungiama pagal poreikį",
-      title: "AI analitika: TMS duomenys ChatGPT ar Claude pokalbyje",
+      title: "AI analitika jūsų transporto įmonės duomenims",
       size: 48,
-      lead: "Klauskite apie savo užsakymus, išlaidas ir remontus įprasta kalba, nekeldami duomenų į atskiras lenteles.",
-      actions: [{ label: "Aptarti prijungimą", dialog: "needs", variant: "primary" }],
+      lead: "Klauskite AI asistento apie reisus, klientus ir sąnaudas įprasta kalba. Atsakymas remiasi jūsų TMS Globe duomenimis.",
+      actions: [
+        { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
+        { label: "Nemokama konsultacija", dialog: "consultation", variant: "secondary" },
+      ],
       media: {
         kind: "chatScene",
         scene: {
@@ -37,19 +40,38 @@ export const page: Page = {
       title: "Ko galite paklausti",
       groups: [
         {
-          title: "Užsakymai ir pajamos",
+          title: "Reisų pelningumas",
+          items: [
+            "„Kurių klientų užsakymai pelningiausi pagal planuotas sąnaudas?“",
+            "„Kurios kryptys davė daugiausia pajamų už kilometrą?“",
+          ],
+        },
+        {
+          title: "Transporto užimtumas",
+          items: [
+            "„Kiek užsakymų šį mėnesį įvykdė kiekvienas vilkikas?“",
+            "„Iš kurių regionų vilkikai dažniausiai važiuoja tušti?“",
+          ],
+        },
+        {
+          title: "Klientai ir užsakymai",
           items: [
             "„Kurie klientai šį ketvirtį davė daugiausia pajamų?“",
-            "„Kiek užsakymų įvykdėme šį mėnesį ir kiek praėjusį?“",
             "„Kurie baigti užsakymai dar be sąskaitos?“",
           ],
         },
         {
-          title: "Vilkikai ir išlaidos",
+          title: "Sąnaudos",
           items: [
             "„Kurių vilkikų remontas šiemet kainavo daugiausia?“",
             "„Kaip pasiskirstė šio mėnesio išlaidos pagal rūšis?“",
-            "„Kiek tuščių kilometrų suplanuota kiekvienam vilkikui?“",
+          ],
+        },
+        {
+          title: "Veiklos rezultatai",
+          items: [
+            "„Kiek užsakymų įvykdėme šį mėnesį ir kiek praėjusį?“",
+            "„Kaip per tris mėnesius keitėsi pajamos ir išlaidos?“",
           ],
         },
         {
@@ -57,7 +79,6 @@ export const page: Page = {
           items: [
             "„Kurių vairuotojų dokumentai baigiasi per 60 dienų?“",
             "„Kurių vilkikų techninė apžiūra artėja?“",
-            "„Kurias sąskaitas turime apmokėti šią savaitę?“",
           ],
         },
       ],
@@ -99,7 +120,7 @@ export const page: Page = {
       items: [
         {
           title: "Jūs klausiate",
-          text: "Savo AI įrankyje: Claude, Claude Code, ChatGPT arba Codex.",
+          text: "Savo AI asistento, pavyzdžiui, ChatGPT arba Claude, pokalbyje.",
         },
         {
           title: "TMS Globe patikrina teises",
@@ -185,7 +206,10 @@ export const page: Page = {
       type: "cta",
       title: "Kokio atsakymo šiandien ieškote ilgiausiai?",
       lead: "Parašykite, kokį AI įrankį naudojate ir ko norėtumėte paklausti. Parodysime, ar tam pakanka jūsų TMS duomenų.",
-      actions: [{ label: "Aptarti prijungimą", dialog: "needs", variant: "primary" }],
+      actions: [
+        { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
+        { label: "Nemokama konsultacija", dialog: "consultation", variant: "secondary" },
+      ],
     },
   ],
 };

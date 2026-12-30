@@ -1,6 +1,6 @@
 import type {
   ColumnsSection, CtaSection, FaqSection, FlowSection, QuestionsSection, QuoteSection, RelatedSection,
-  RowsSection, SplitSection, StatusesSection, StepsSection, TableSection, TeamSection,
+  RowsSection, SplitSection, StatusesSection, StepsSection, TableSection,
 } from "@/content/types";
 import { Fragment } from "react";
 import { Actions } from "@/components/ui/Button";
@@ -196,33 +196,6 @@ export function Quote({ section }: { section: QuoteSection }) {
         </figcaption>
       </figure>
       <TextLink link={section.link} />
-    </Section>
-  );
-}
-
-export function Team({ section }: { section: TeamSection }) {
-  return (
-    <Section tone={section.tone}>
-      <div className={styles.teamHeading}>
-        <h2>{section.title}</h2>
-        {section.lead && <p>{section.lead}</p>}
-      </div>
-      <ul className={styles.team}>
-        {section.people.map((person) => (
-          <li key={person.name}>
-            {person.image ? (
-              <Picture image={person.image} />
-            ) : (
-              <span className={styles.initials} aria-hidden="true">{person.initials}</span>
-            )}
-            <div>
-              <h3>{person.name}</h3>
-              <p className={styles.role}>{person.role}</p>
-              <p>{person.text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
     </Section>
   );
 }

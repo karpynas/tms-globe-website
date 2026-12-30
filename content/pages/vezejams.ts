@@ -70,7 +70,7 @@ export const page: Page = {
       items: [
         {
           title: "Apžiūros ir draudimas",
-          text: "Apie artėjančią datą sistema primena el. paštu likus 30, 7 ir 1 dienai.",
+          text: "Datas laikote vilkiko kortelėje, o atsakingas žmogus gauna priminimą.",
           link: {
             label: "Transporto parko valdymas",
             href: "/lt/tms-sistema/transporto-parko-valdymas/",
@@ -83,12 +83,12 @@ export const page: Page = {
         },
         {
           title: "Vairuotojo dokumentai",
-          text: "Priminimai apie besibaigiančius dokumentus ateina likus 60, 30 ir 7 dienoms.",
+          text: "Priminimas ateina iš anksto, todėl dokumentą spėjate atnaujinti iki reiso.",
           link: { label: "Vairuotojų valdymas", href: "/lt/tms-sistema/vairuotoju-valdymas/" },
         },
         {
           title: "Komandiruotės",
-          text: "Įsakymą parengiate PDF formatu, o išvykos dienos lieka prie vairuotojo ir vilkiko.",
+          text: "Įsakymai ir išvykos dienos susieti su vairuotoju ir vilkiku.",
         },
       ],
     },
@@ -118,15 +118,15 @@ export const page: Page = {
       items: [
         {
           question: "Turime GPS sistemą. Kam dar reikia TMS?",
-          answer: "GPS rodo, kur yra vilkikas. TMS valdo tai, dėl ko jis važiuoja: užsakymą, planą, remontus, sąskaitas ir reiso rezultatą. Veikia integracijos su LocTracker, Fleethand, Linqo ir Wialon.",
+          answer: "GPS sistema parodo vilkiko vietą ir judėjimą. TMS Globe skirta pačiam pervežimui valdyti: užsakymams, reisų planui, dokumentams, sąskaitoms ir išlaidoms. Sujungus abi sistemas, vilkiko vieta matoma planavimo kalendoriuje.",
         },
         {
-          question: "Turime vos kelis vilkikus. Ar verta?",
-          answer: "Verta, jei informacija jau išsiskaidžiusi per lenteles ir laiškus. Pradėti galima nuo planavimo ir išlaidų.",
+          question: "Nuo ko pradėti, jei turime tik kelis vilkikus?",
+          answer: "Galite pradėti nuo užsakymų, planavimo ir išlaidų, o kitus modulius įjungti tada, kai jų prireiks.",
         },
         {
-          question: "Ar sistema padės rasti krovinių?",
-          answer: "Krovinių biržos ji nepakeičia. Ji padeda suplanuoti ir įvykdyti tai, ką jau turite.",
+          question: "Ar dalį krovinių galima perduoti kitiems vežėjams?",
+          answer: "Taip. Kliento užsakymą priskiriate savo vilkikui arba perduodate samdomam vežėjui. Abu pervežimus matote toje pačioje sistemoje.",
         },
       ],
       link: { label: "Susisiekti", href: "/lt/kontaktai/" },

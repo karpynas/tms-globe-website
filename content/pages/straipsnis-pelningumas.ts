@@ -15,7 +15,7 @@ export const page: Page = {
       title: "Kaip įvertinti reiso pelningumą?",
       lead: "Iš visų reiso pajamų atimkite kurą, kelių mokesčius, vairuotojo sąnaudas, remontų dalį ir reiso dienoms tenkančias pastovias išlaidas. Vertinkite visą ratą, įskaitant tuščius kilometrus ir laukimo dienas.",
       meta: "Praktiniai patarimai · 2 min. skaitymo",
-      author: { initials: "AJ", name: "Andrius Juknevičius", role: "Transporto procesai ir konsultavimas" },
+      author: { initials: "TG", name: "TMS Globe komanda", role: "Transporto valdymas ir automatizavimas" },
     },
     {
       type: "article",

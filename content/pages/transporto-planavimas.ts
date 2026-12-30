@@ -109,8 +109,8 @@ export const page: Page = {
       title: "Dažni klausimai",
       items: [
         {
-          question: "Ar sistema pati parenka vilkiką arba optimizuoja maršrutą?",
-          answer: "Ne. Kalendorius parodo užimtumą ir vilkiko duomenis, o sprendimą priima vadybininkas.",
+          question: "Kaip parenkamas vilkikas naujam užsakymui?",
+          answer: "Vilkiką parenka vadybininkas. Kalendoriuje jis mato, kur ir kada vilkikas atsilaisvina, ar nesuplanuotas remontas ir kas vairuoja. Priskyrus užsakymą, apskaičiuojamas maršrutas ir preliminarūs kelių mokesčiai.",
         },
         {
           question: "Ar kalendoriuje matysiu samdomų vežėjų vilkikus?",

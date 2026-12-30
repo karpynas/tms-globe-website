@@ -124,11 +124,11 @@ export const page: Page = {
       title: "Dažni klausimai",
       items: [
         {
-          question: "Ar apmokėjimai iš Rivilės grįžta į TMS Globe?",
-          answer: "Taip. Iš Rivilės į TMS Globe perduodamas sąskaitos apmokėjimo požymis.",
+          question: "Ar TMS Globe matysiu, kad klientas apmokėjo sąskaitą?",
+          answer: "Taip, jei naudojate Rivilės integraciją. Iš Rivilės į TMS Globe perduodamas sąskaitos apmokėjimo požymis.",
         },
         {
-          question: "Ar yra integracija su krovinių biržomis?",
+          question: "Kaip prijungti krovinių biržą?",
           answer: "Tai individualus sprendimas. Pasakykite, kokią biržą naudojate, ir patikrinsime, ar ji leidžia keistis duomenimis.",
         },
         {

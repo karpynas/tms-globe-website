@@ -10,15 +10,15 @@ import { Picture } from "@/components/ui/Picture";
 import { TextLink } from "@/components/ui/TextLink";
 import styles from "./knowledge.module.css";
 
-type Props = { section: KnowledgeSection; articles: SearchItem[]; videos: SearchItem[] };
+type Props = { section: KnowledgeSection; articles: SearchItem[]; videos: SearchItem[]; demos: SearchItem[] };
 
-const groups = ["news", "articles", "market"] as const;
+const groups = ["news", "articles", "demos", "market"] as const;
 type Filter = "all" | (typeof groups)[number];
 
-export function Knowledge({ section, articles, videos }: Props) {
+export function Knowledge({ section, articles, videos, demos }: Props) {
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
-  const { news, market, promo } = section;
+  const { news, market } = section;
   const term = query.trim();
 
   const found = useMemo(
@@ -106,6 +106,18 @@ export function Knowledge({ section, articles, videos }: Props) {
                 </li>
               ))}
             </ul>
+            <ul className={styles.dated}>
+              {news.dated.map((item) => (
+                <li key={item.date}>
+                  <time dateTime={item.date}>{item.date}</time>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                  <TextLink link={item.link} />
+                </li>
+              ))}
+            </ul>
           </section>
           <section className={styles.group} hidden={!show("articles")}>
             <GroupHead title={section.articles.title} lead={section.articles.lead} />
@@ -123,6 +135,24 @@ export function Knowledge({ section, articles, videos }: Props) {
                 </li>
               ))}
             </ul>
+          </section>
+          <section className={styles.group} hidden={!show("demos")}>
+            <GroupHead title={section.demos.title} lead={section.demos.lead} />
+            <ul className={styles.articles}>
+              {demos.map((item) => (
+                <li key={item.title}>
+                  <Link href={item.href} data-lift>
+                    {item.image && <Picture image={item.image} sizes="(max-width: 767px) 100vw, 420px" />}
+                    <div className={styles.articleText}>
+                      <p className={styles.meta}>{item.meta}</p>
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <TextLink link={section.demos.link} />
           </section>
           <section className={`${styles.group} ${styles.marketGroup}`} hidden={!show("market")}>
             <GroupHead title={market.title} lead={market.lead} />
@@ -147,13 +177,6 @@ export function Knowledge({ section, articles, videos }: Props) {
         </>
       )}
 
-      <aside className={styles.promo}>
-        <div>
-          <h2>{promo.title}</h2>
-          <p>{promo.text}</p>
-        </div>
-        <TextLink link={promo.link} />
-      </aside>
     </div>
   );
 }

@@ -35,7 +35,7 @@ test("procesų skirtukai valdomi pele ir klaviatūra", async ({ page }) => {
 const openers = {
   demo: ["/lt/", "Užsisakyti demonstraciją"],
   trial: ["/lt/", "Išbandyti 30 dienų nemokamai"],
-  needs: ["/lt/ai/", "Aptarti panaudojimą"],
+  needs: ["/lt/integracijos/", "Aptarti integraciją"],
   consultation: ["/lt/paslaugos/", "Registruotis nemokamai konsultacijai"],
   offer: ["/lt/kainodara/", "Gauti pasiūlymą"],
 } as const;
@@ -187,7 +187,7 @@ test("žinių centro filtrai ir paieška", async ({ page }) => {
   await page.getByRole("searchbox").fill("xyzxyz");
   await expect(page.getByRole("heading", { name: /nieko neradome/ })).toBeVisible();
   await page.getByRole("button", { name: "Išvalyti" }).click();
-  await expect(page.getByRole("heading", { name: "Praktiniai patarimai" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Praktiniai straipsniai" })).toBeVisible();
 });
 
 test("klausimai išskleidžiami", async ({ page }) => {
@@ -232,6 +232,8 @@ test("vidiniuose puslapiuose sekcijos pasirodo slenkant, pagrindiniame matomos i
   await page.goto("http://localhost:3310/lt/tms-sistema/");
   const waiting = page.locator("[data-reveal=wait]");
   await expect(waiting.first()).toBeAttached();
+  // Greitai slenkant neturi likti tuščių sekcijų: laukiančios sekcijos turinys jau matomas.
+  expect(await waiting.evaluateAll((items) => items.every((item) => getComputedStyle(item.firstElementChild!).opacity === "1"))).toBe(true);
   for (let i = 0; i < 14; i++) {
     await page.mouse.wheel(0, 700);
     await page.waitForTimeout(120);

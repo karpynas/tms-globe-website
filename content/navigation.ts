@@ -42,7 +42,7 @@ const services = [
 ];
 const pricing = { label: "Kainodara", href: "/lt/kainodara/" };
 const company = [
-  { label: "Įmonė ir komanda", href: "/lt/apie-mus/", text: "Žmonės, su kuriais dirbsite" },
+  { label: "Apie TMS Globe", href: "/lt/apie-mus/", text: "Kas mes ir kuo padedame" },
   { label: "Žinių centras", href: "/lt/ziniu-centras/", text: "Straipsniai transporto įmonėms" },
   { label: "Sistemos demonstracijos", href: "/lt/demonstracijos/", text: "Trumpi vaizdo įrašai" },
   { label: "Kontaktai", href: "/lt/kontaktai/", text: "Telefonas ir el. paštas" },

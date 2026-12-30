@@ -15,7 +15,7 @@ export const page: Page = {
       title: "Kaip skaitmenizuoti mažą transporto įmonę: nuo Excel iki TMS",
       lead: "Pradėkite nuo užsakymų ir planavimo, o ne nuo visų funkcijų iš karto. Transporto parką, remontus ir išlaidas prijunkite, kai pirmoji dalis jau veikia kasdien.",
       meta: "Praktiniai patarimai · 2 min. skaitymo",
-      author: { initials: "AJ", name: "Andrius Juknevičius", role: "Transporto procesai ir konsultavimas" },
+      author: { initials: "TG", name: "TMS Globe komanda", role: "Transporto valdymas ir automatizavimas" },
     },
     {
       type: "article",

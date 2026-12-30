@@ -4,14 +4,14 @@ import type { Page } from "../types";
 export const page: Page = {
   path: "/lt/sprendimai/ekspeditoriams/",
   title: "TMS ekspeditoriams – ekspedijavimo programa | TMS Globe",
-  description: "Ekspedijavimo programa darbui su samdomais vežėjais: kliento užsakymas, vežėjo sutartis, CMR, abi kainos ir užsakymo marža.",
+  description: "Ekspedijavimo programa darbui su samdomais vežėjais: klientų užsakymai, vežėjų sutartys, CMR, atsiskaitymai ir kiekvieno užsakymo marža.",
   sections: [
     {
       type: "hero",
       breadcrumbs: [{ label: "Pradžia", href: "/lt/" }, { label: "Ekspeditoriams" }],
       title: "TMS ekspeditoriams: nuo kliento užsakymo iki maržos",
       size: 48,
-      lead: "Klientų užsakymai, samdomi vežėjai, sutartys, CMR ir abi kainos – vienoje ekspedijavimo programoje.",
+      lead: "Valdykite klientų užsakymus, samdomus vežėjus ir dokumentus, o kiekvieno užsakymo pelningumą matykite vienoje sistemoje.",
       actions: [
         { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
         { label: "Išbandyti nemokamai", dialog: "trial", variant: "secondary" },
@@ -60,7 +60,7 @@ export const page: Page = {
       reverse: true,
       title: "Sutartis, CMR ir atsiskaitymai",
       paragraphs: [
-        "Vežėjo sutartis parengiama iš užsakymo duomenų lietuvių, anglų, lenkų arba rusų kalba ir išsiunčiama iš sistemos. Gautas CMR prisegamas prie pervežimo, o klientui išrašoma sąskaita.",
+        "Vežėjo sutartis parengiama iš užsakymo duomenų ir išsiunčiama iš sistemos. Gautas CMR prisegamas prie pervežimo, o klientui išrašoma sąskaita.",
       ],
       link: { label: "Sąskaitos ir pirkimai", href: "/lt/tms-sistema/finansai-ir-pelningumas/" },
       media: processScene("documents"),
@@ -74,7 +74,7 @@ export const page: Page = {
         {
           icon: "purchases",
           title: "CMR draudimas",
-          text: "Įrašote galiojimo datą, o prieš jai pasibaigiant gaunate priminimą el. paštu.",
+          text: "Vežėjo kortelėje matote, iki kada galioja jo draudimas, ir gaunate priminimą.",
         },
         {
           icon: "user",
@@ -129,12 +129,12 @@ export const page: Page = {
           answer: "Vežėjo kaina padalijama užsakymams pagal pakrautus kilometrus, todėl kiekvieno kliento rezultatą matote atskirai.",
         },
         {
-          question: "Ar vežėjas gali pats prisijungti ir įkelti CMR?",
-          answer: "Ne. Vežėjas dokumentus atsiunčia jums įprastu būdu, o vadybininkas juos prisega prie pervežimo.",
+          question: "Kaip gaunami vežėjo CMR ir sąskaita?",
+          answer: "Vežėjas dokumentus atsiunčia jums įprastu būdu, o vadybininkas juos prisega prie pervežimo. Sąskaitos sumą galima palyginti su sutarta kaina.",
         },
         {
-          question: "Ar vežėją galima rasti tiesiai iš sistemos, per krovinių biržą?",
-          answer: "Šiuo metu ne. Jei dirbate su konkrečia birža, patikriname, ar ji leidžia keistis duomenimis, ir pasiūlome individualų sprendimą.",
+          question: "Kaip parinkti vežėją naujam kroviniui?",
+          answer: "Vežėją pasirenkate iš savo kontaktų, kur saugomi jo rekvizitai ir CMR draudimo data. Jei vežėjų ieškote krovinių biržoje, ryšį su ja vertiname individualiai.",
         },
       ],
       link: { label: "Susisiekti", href: "/lt/kontaktai/" },

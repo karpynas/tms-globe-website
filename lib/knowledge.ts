@@ -35,4 +35,8 @@ export function videoSearchItems(): SearchItem[] {
   }));
 }
 
+/** Žinių centre rodomi įrašai: tie patys pavadinimai ir trukmės kaip demonstracijų puslapyje. */
+export const pickVideos = (ids: string[]) =>
+  videoSearchItems().filter((video) => ids.some((id) => video.image?.src === videoPoster(id)));
+
 export { pages, sectionOf };

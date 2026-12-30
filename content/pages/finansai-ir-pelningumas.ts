@@ -112,12 +112,7 @@ export const page: Page = {
           title: "Finvalda ir B1",
           text: "Perduodamų duomenų apimtį suderiname prieš prijungdami.",
         },
-        {
-          logos: [{ src: "/images/logo-agnum.webp", alt: "Agnum", width: 107, height: 32 }],
-          title: "Agnum",
-          text: "Sąskaitas eksportuojate failu. Tai nėra tiesioginė integracija.",
-        },
-        { title: "Kitos programos", text: "Sąskaitų ir pirkimų duomenis galima eksportuoti." },
+        { title: "Kitos programos", text: "Sąskaitų ir pirkimų duomenis eksportuojate failu ir įkeliate į savo apskaitos programą." },
       ],
     },
     {
@@ -125,16 +120,16 @@ export const page: Page = {
       title: "Dažni klausimai",
       items: [
         {
-          question: "Ar pelną matysiu sistemos ekrane?",
-          answer: "Kaina ir sąnaudos matomos prie užsakymo, o pelno skaičiavimas pateikiamas Excel ataskaitose. Jos atsiunčiamos el. paštu.",
+          question: "Kur matomas užsakymo ir reiso pelnas?",
+          answer: "Kliento kaina ir planuotos sąnaudos matomos prie užsakymo. Pelnas suskaičiuojamas pagrindinėje ir reiso ataskaitose – Excel failuose, kuriuos gaunate el. paštu.",
         },
         {
           question: "Kokiomis kalbomis išrašomos sąskaitos?",
           answer: "Standartiniai PDF šablonai yra lietuvių ir anglų kalbomis. Dėl kitų kalbų ar savo šablono susitariama diegimo metu.",
         },
         {
-          question: "Ar galima importuoti kuro sąskaitas?",
-          answer: "Taip, Excel arba CSV failu. Kadangi tiekėjų failai skiriasi, importo šabloną jūsų tiekėjui parengiame mes.",
+          question: "Kaip į sistemą įkeliamos kuro ir kelių mokesčių išlaidos?",
+          answer: "Importuojate tiekėjo Excel arba CSV failą. Kadangi tiekėjų failai skiriasi, importo šabloną jūsų tiekėjui parengiame mes.",
         },
       ],
       link: { label: "Susisiekti", href: "/lt/kontaktai/" },

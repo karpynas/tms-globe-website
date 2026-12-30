@@ -118,7 +118,7 @@ export type ProcessMapSection = {
   id?: string;
   lanes: string[];
   /** lane – srities numeris nuo 0. Kiti požymiai – apie ryšį su kitu žingsniu: wait – laukiama, returns – darbas grįžta patikslinti,
-      mark – paaiškinimo numeris nuo 1. */
+      mark – paaiškinimo numeris nuo 1. */
   steps: { lane: number; text: string; wait?: boolean; returns?: boolean; mark?: number }[];
   findings: { title: string; text: string }[];
   note: string;
@@ -131,7 +131,7 @@ export type CycleSection = {
   note: string;
 } & Heading & Toned;
 /** groups – kas jau veikia ir kas kuriama individualiai; desk – vienos situacijos pavyzdys: done – kas įvyksta savaime,
-    options – siūlomi sprendimai, pirmasis pažymėtas. */
+    options – siūlomi sprendimai, pirmasis pažymėtas. */
 export type AssistSection = {
   type: "assist";
   id?: string;
@@ -152,10 +152,6 @@ export type QuestionsSection = {
   type: "questions";
   groups: { title: string; items: string[] }[];
   note: string;
-} & Heading & Toned;
-export type TeamSection = {
-  type: "team";
-  people: { name: string; role: string; text: string; image?: ImageRef; initials?: string }[];
 } & Heading & Toned;
 export type FaqSection = {
   type: "faq";
@@ -201,19 +197,24 @@ export type ArticleSection = {
 
 export type KnowledgeSection = {
   type: "knowledge";
-  news: Heading & { items: { icon: IconName; title: string; text: string; tag: string; href: string }[] };
+  /** items – naujausios galimybės, dated – ankstesnės naujienos su pirmine paskelbimo data (MMMM-MM-DD). */
+  news: Heading & {
+    items: { icon: IconName; title: string; text: string; tag: string; href: string }[];
+    dated: { date: string; title: string; text: string; link: LinkRef }[];
+  };
   articles: Heading & { items: { image: ImageRef; meta: string; title: string; text: string; href: string }[] };
   market: Heading & {
     items: { date: string; title: string; text: string; todoTitle: string; todo: string; source: LinkRef }[];
     note: string;
   };
-  promo: { title: string; text: string; link: LinkRef };
+  /** picks – rodomų vaizdo įrašų numeriai iš demonstracijų puslapio. */
+  demos: Heading & { picks: string[]; link: LinkRef };
 };
 
 export type Section =
   | HeroSection | SplitSection | TableSection | CardsSection | ColumnsSection | StepsSection | StatusesSection
   | RowsSection | MediaSection | VideoPickerSection | QuoteSection | FlowSection | QuestionsSection | ProcessMapSection | CycleSection | AssistSection
-  | TeamSection | FaqSection | RelatedSection | CtaSection | DemoListSection | ArticleHeroSection | ArticleSection
+  | FaqSection | RelatedSection | CtaSection | DemoListSection | ArticleHeroSection | ArticleSection
   | KnowledgeSection;
 
 export type PageMeta = { path: string; title: string; description: string };

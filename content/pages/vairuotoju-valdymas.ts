@@ -41,10 +41,10 @@ export const page: Page = {
         "Likęs dienos ir savaitės vairavimo laikas",
         "Laikas, iki kurio turi prasidėti kasdienis poilsis",
       ],
-      note: "Šiuos duomenis perduoda prijungta GPS sistema. Kokius iš jų matysite, priklauso nuo jos tiekėjo.",
+      note: "Darbo ir poilsio laiko duomenys bei žinutės priklauso nuo prijungtos GPS sistemos.",
       extra: {
-        title: "Pokalbis su vairuotoju",
-        text: "Pasikeitus laikui ar adresui, vairuotojui parašote tiesiai iš valdymo centro.",
+        title: "Žinutės vairuotojui",
+        text: "Pasikeitus laikui ar adresui, vairuotojui parašote tiesiai iš planavimo kalendoriaus.",
       },
       media: {
         kind: "image",
@@ -103,7 +103,7 @@ export const page: Page = {
       reverse: true,
       title: "Vairuotojo dokumentų galiojimas",
       paragraphs: [
-        "Vairuotojo kortelėje nurodote dokumentų galiojimo datas, o sistema apie jų pabaigą primena el. paštu likus 60, 30 ir 7 dienoms.",
+        "Vairuotojo kortelėje nurodote dokumentų galiojimo datas, o sistema apie artėjančią jų pabaigą iš anksto primena el. paštu.",
       ],
       points: [
         "Pasas ar tapatybės kortelė, leidimas gyventi, Jungtinės Karalystės viza",
@@ -111,7 +111,7 @@ export const page: Page = {
         "A1, IMI deklaracija, vairuotojo liudijimas, Europos sveikatos draudimo kortelė",
         "Medicininė pažyma ir darbų saugos mokymai",
       ],
-      note: "Kas gaus priminimus, nustatome diegimo metu.",
+      note: "Kada ir kas gaus priminimus, nustatome diegimo metu.",
       extra: {
         title: "Darbo istorija ir failai",
         text: "Prie vairuotojo matote darbo, atostogų, ligos ir neatvykimų datas, darbo dokumentus ir tachografo bylas.",
@@ -132,16 +132,16 @@ export const page: Page = {
       title: "Dažni klausimai",
       items: [
         {
-          question: "Ar yra programėlė vairuotojui?",
-          answer: "Ne. Suplanuotas reisas siunčiamas į vairuotojo naudojamą GPS įrenginį, jei prijungta palaikoma sistema.",
+          question: "Kaip vairuotojui pranešti apie pasikeitusį reisą?",
+          answer: "Vairuotojui parašote iš planavimo kalendoriaus, o pats reisas perduodamas į jo GPS įrenginį. Kurios galimybės veiks jūsų įmonėje, priklauso nuo prijungtos GPS sistemos.",
         },
         {
           question: "Kokia GPS sistema tinka dienpinigiams skaičiuoti?",
           answer: "Tokia, kuri perduoda vilkiko buvimo šalis. Ar jūsų sistema tinka, patikriname prieš įjungdami.",
         },
         {
-          question: "Ar komandiruotės įsakymą galima pasirašyti elektroniškai sistemoje?",
-          answer: "Ne. Sistema parengia PDF dokumentą, kurį pasirašote įprastu būdu.",
+          question: "Kaip pasirašomas komandiruotės įsakymas?",
+          answer: "Sistema parengia PDF dokumentą su vietomis vadovo ir vairuotojo parašams. Jį pasirašote savo įmonėje įprastu būdu.",
         },
       ],
       link: { label: "Susisiekti", href: "/lt/kontaktai/" },

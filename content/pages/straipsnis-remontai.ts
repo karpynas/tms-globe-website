@@ -15,7 +15,7 @@ export const page: Page = {
       title: "Kaip organizuoti vilkikų remontus ir techninę priežiūrą?",
       lead: "Visus gedimus registruokite vienoje vietoje, atskirkite skubius darbus nuo planinių, servisą derinkite su reisais, o baigtą remontą susiekite su sąskaita.",
       meta: "Praktiniai patarimai · 2 min. skaitymo",
-      author: { initials: "AJ", name: "Andrius Juknevičius", role: "Transporto procesai ir konsultavimas" },
+      author: { initials: "TG", name: "TMS Globe komanda", role: "Transporto valdymas ir automatizavimas" },
     },
     {
       type: "article",

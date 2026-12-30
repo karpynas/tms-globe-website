@@ -46,7 +46,7 @@ export const page: Page = {
       tone: "gray",
       title: "TMS Globe moduliai ir jų ryšiai",
       lead: "Kiekvienas modulis turi savo užduotį, o jame suvesti duomenys naudojami kituose.",
-      columns: ["Modulis", "Ką joje tvarkote", "Kur duomenys naudojami toliau"],
+      columns: ["Modulis", "Kas tvarkoma", "Kur duomenys naudojami toliau"],
       rows: [
         {
           title: "Užsakymai",
@@ -114,7 +114,7 @@ export const page: Page = {
         {
           icon: "invoices",
           title: "Buhalterija",
-          text: "Išrašo sąskaitas, suveda pirkimus, perduoda duomenis apskaitai.",
+          text: "Išrašo sąskaitas, suveda pirkimus ir perduoda duomenis į apskaitos programą.",
         },
         {
           icon: "user",
@@ -137,16 +137,16 @@ export const page: Page = {
           answer: "Taip. Klientus, adresus ir transporto parko sąrašą iš Excel failų įkeliame diegimo metu.",
         },
         {
-          question: "Ar TMS sistema reikalinga mažai įmonei?",
-          answer: "Skaičiuokite ne vilkikus, o pasikartojantį darbą. Jei tą patį užsakymą perrašote kelis kartus arba sunku pasakyti, ar reisas uždirbo, sistema jau gali būti naudinga.",
+          question: "Ar TMS sistema naudinga nedidelei transporto įmonei?",
+          answer: "Taip, jei užsakymai, reisai ir išlaidos dabar vedami atskirose lentelėse. Duomenis įvedate vieną kartą, visi mato tą pačią informaciją, o pradėti galite nuo kelių svarbiausių modulių.",
         },
         {
-          question: "Ar TMS Globe turi programėlę vairuotojams?",
-          answer: "Ne. Suplanuoti reisai perduodami į palaikomą GPS sistemą, kurią vairuotojas jau naudoja.",
+          question: "Kaip vairuotojas gauna suplanuotą reisą?",
+          answer: "Reisą iš TMS Globe išsiunčiate į GPS įrenginį, kurį vairuotojas jau naudoja. Tam turi būti prijungta palaikoma GPS sistema, o atskiros TMS Globe programėlės vairuotojui diegti nereikia.",
         },
         {
-          question: "Ar sistemoje naudojamas AI?",
-          answer: "Taip, užsakymams iš dokumentų nuskaityti ir klausimams apie savo TMS duomenis užduoti. Prieiga suderinama atskirai.",
+          question: "Kaip TMS Globe naudojamas AI?",
+          answer: "AI perkelia užsakymo duomenis iš gauto dokumento ir padeda analizuoti įmonės duomenis. Šias galimybes įjungiame įmonėms, kurioms jų reikia.",
         },
       ],
       link: { label: "Susisiekti", href: "/lt/kontaktai/" },

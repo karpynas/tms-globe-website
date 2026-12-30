@@ -95,12 +95,12 @@ export const page: Page = {
       title: "Dažni klausimai",
       items: [
         {
-          question: "Ar palaikomas elektroninis važtaraštis (eCMR)?",
-          answer: "Ne. Šiuo metu prie užsakymo saugomos CMR kopijos. Jei jums reikia eCMR, aptarkime poreikį.",
+          question: "Kaip saugomi CMR važtaraščiai?",
+          answer: "CMR kopija prisegama prie užsakymo, todėl ją randate kartu su kitais reiso dokumentais. Elektroninių važtaraščių (eCMR) sistema šiuo metu neišrašo.",
         },
         {
-          question: "Ar tai CRM sistema?",
-          answer: "Ne. Tai transporto darbui reikalingi klientai, vežėjai ir adresai. Pardavimo etapų ar skambučių istorijos sistema netvarko.",
+          question: "Kokią informaciją apie klientus ir vežėjus galima saugoti?",
+          answer: "Rekvizitus, kontaktus, adresus, atsiskaitymo sąlygas ir dokumentus, kurių reikia užsakymams ir sąskaitoms. Pardavimo procesui valdyti ši dalis neskirta.",
         },
         {
           question: "Ar galima perkelti turimus kontaktus?",

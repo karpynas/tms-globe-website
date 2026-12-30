@@ -16,7 +16,7 @@ export const page: Page = {
       type: "knowledge",
       news: {
         title: "Produkto naujienos",
-        lead: "Kas naujo TMS Globe sistemoje.",
+        lead: "Naujausios sistemos galimybės ir ankstesnių naujienų paskelbimo datos.",
         items: [
           {
             icon: "mail",
@@ -27,15 +27,41 @@ export const page: Page = {
           },
           {
             icon: "message",
-            title: "AI analitika (MCP)",
+            title: "AI analitika",
             text: "Klausiate savo AI asistento, o atsakymas remiasi jūsų TMS Globe duomenimis. Prieiga skirta tik skaityti.",
             tag: "Įjungiama pagal poreikį",
             href: "/lt/ai/mcp/",
           },
         ],
+        dated: [
+          {
+            date: "2024-10-25",
+            title: "TMS Globe tapo Transporto inovacijų asociacijos nariu",
+            text: "Asociacija vienija įmones, kurios diegia naujoves transporto sektoriuje.",
+            link: { label: "Apie TMS Globe", href: "/lt/apie-mus/" },
+          },
+          {
+            date: "2024-09-02",
+            title: "Reiso ataskaita",
+            text: "Vienoje ataskaitoje matomos faktinės komandiruotės pajamos, išlaidos ir rezultatas.",
+            link: { label: "Finansai ir pelningumas", href: "/lt/tms-sistema/finansai-ir-pelningumas/" },
+          },
+          {
+            date: "2024-07-03",
+            title: "Remontų modulis",
+            text: "Remontų istorija, kainos ir tiekėjų sąskaitos vienoje vietoje, o suplanuoti darbai matomi kalendoriuje.",
+            link: { label: "Remontų valdymas", href: "/lt/tms-sistema/remontu-valdymas/" },
+          },
+          {
+            date: "2024-07-01",
+            title: "Pirkimų modulis",
+            text: "Išlaidas galima suvesti arba importuoti iš kuro ir kelių mokesčių tiekėjų failų.",
+            link: { label: "Pirkimai ir išlaidos", href: "/lt/tms-sistema/finansai-ir-pelningumas/" },
+          },
+        ],
       },
       articles: {
-        title: "Praktiniai patarimai",
+        title: "Praktiniai straipsniai",
         lead: "Atsakymai į kasdienius transporto įmonės klausimus.",
         items: [
           {
@@ -113,10 +139,11 @@ export const page: Page = {
         ],
         note: "Informacija bendro pobūdžio. Prieš priimdami sprendimą pasitikrinkite oficialiame šaltinyje.",
       },
-      promo: {
-        title: "Norite pamatyti sistemą?",
-        text: "Vaizdo įrašai sugrupuoti pagal funkcijas.",
-        link: { label: "Sistemos demonstracijos", href: "/lt/demonstracijos/" },
+      demos: {
+        title: "Sistemos demonstracijos",
+        lead: "Vaizdo įrašai, kuriuose parodyta, kaip dirbama su sistema.",
+        picks: ["DmivoFwXxbo", "I5gseu8ZKXQ", "r8T7qfr2Vo4"],
+        link: { label: "Visos demonstracijos pagal funkcijas", href: "/lt/demonstracijos/" },
       },
     },
     {

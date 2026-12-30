@@ -15,8 +15,11 @@ export const page: Page = {
       badge: "Įjungiama pagal poreikį",
       title: "AI transporto užsakymų nuskaitymas iš dokumento",
       size: 48,
-      lead: "Iš gauto užsakymo dokumento atpažįstami adresai, datos ir krovinys. Vadybininkas patikrina ir patvirtina.",
-      actions: [{ label: "Aptarti nuskaitymą", dialog: "needs", variant: "primary" }],
+      lead: "Mažiau rankinio suvedimo: AI iš gauto dokumento perkelia adresus, datas ir krovinio duomenis, o vadybininkas juos patikrina ir patvirtina.",
+      actions: [
+        { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
+        { label: "Nemokama konsultacija", dialog: "consultation", variant: "secondary" },
+      ],
       media: {
         kind: "scanScene",
         scene: {
@@ -37,18 +40,18 @@ export const page: Page = {
       title: "Nuo kliento dokumento iki užsakymo sistemoje",
       lead: "Kiekvienas klientas užsakymą siunčia savo formatu. Nuskaitymas pakeičia perrašymą, bet ne vadybininko sprendimą.",
       items: [
-        { title: "Gaunate dokumentą", text: "Klientas užsakymą atsiunčia taip, kaip jam įprasta." },
+        { title: "Gaunamas dokumentas", text: "Klientas atsiunčia užsakymą el. paštu, o jūs laišką persiunčiate į TMS Globe." },
         {
-          title: "AI užpildo laukus",
+          title: "AI išskiria duomenis",
           text: "Adresai, datos ir krovinio duomenys perkeliami į užsakymo formą.",
         },
         {
           title: "Vadybininkas tikrina",
-          text: "Laukus palygina su dokumentu, pataiso ir papildo, ko trūksta.",
+          text: "Užpildytus laukus mato šalia gauto dokumento, juos pataiso ir papildo.",
         },
         {
           title: "Sukuriamas užsakymas",
-          text: "Tik po patvirtinimo. Toliau jį planuojate kaip bet kurį kitą.",
+          text: "Patvirtinti duomenys tampa kliento užsakymu, kurį galima planuoti.",
         },
       ],
     },
@@ -88,7 +91,7 @@ export const page: Page = {
       items: [
         {
           title: "Daug skirtingų klientų",
-          text: "Kuo daugiau skirtingų formatų ir vienkartinių krovinių, tuo daugiau perrašymo sutaupote.",
+          text: "Didžiausia nauda ten, kur užsakymai ateina skirtingais formatais ir kasdien perrašomi rankomis.",
         },
         {
           title: "Pasikartojantys užsakymai",
@@ -148,8 +151,11 @@ export const page: Page = {
     {
       type: "cta",
       title: "Turite daug užsakymų el. paštu?",
-      lead: "Papasakokite, kiek jų gaunate ir kokiu formatu. Įvertinsime, ar nuskaitymas jums tiks.",
-      actions: [{ label: "Aptarti nuskaitymą", dialog: "needs", variant: "primary" }],
+      lead: "Parodysime, kaip gautas dokumentas tampa užsakymu, ir įvertinsime, ar nuskaitymas jums tiks.",
+      actions: [
+        { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
+        { label: "Nemokama konsultacija", dialog: "consultation", variant: "secondary" },
+      ],
     },
   ],
 };

@@ -105,16 +105,12 @@ export const page: Page = {
       title: "Dažni klausimai",
       items: [
         {
-          question: "Ar vairuotojas gali pats pranešti apie gedimą sistemoje?",
-          answer: "Šiuo metu ne. Vairuotojas praneša įprastu būdu, o poreikį įveda biuro darbuotojas.",
+          question: "Kaip užregistruojamas vairuotojo praneštas gedimas?",
+          answer: "Vairuotojas praneša įprastu būdu, o darbuotojas gedimą įrašo prie vilkiko ar puspriekabės ir nurodo jo svarbą. Įrašas lieka tarp aktyvių darbų, kol remontas užbaigiamas.",
         },
         {
-          question: "Ar sistema primins apie techninį aptarnavimą?",
-          answer: "Taip, pagal vilkiko ar puspriekabės kortelėje nurodytą datą.",
-        },
-        {
-          question: "Ar sistema prognozuoja gedimus?",
-          answer: "Ne. Ji padeda nepamesti užfiksuotų darbų, juos suplanuoti ir išsaugoti istoriją.",
+          question: "Kaip sistemoje planuojama transporto techninė priežiūra?",
+          answer: "Vilkiko ar puspriekabės kortelėje nurodote kito aptarnavimo datą, ir sistema apie ją iš anksto primena el. paštu. Suplanuotas servisas matomas reisų kalendoriuje.",
         },
       ],
       link: { label: "Susisiekti", href: "/lt/kontaktai/" },
