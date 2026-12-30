@@ -5,14 +5,11 @@ import { LogoStrip } from "./LogoStrip";
 import styles from "./integrations.module.css";
 
 export function Integrations() {
-  const { title, lead, link, listLabel, items } = home.integrations;
+  const { title, link, listLabel, items } = home.integrations;
   return (
     <section data-tone="white" data-still className={styles.section}>
       <div className={styles.heading}>
-        <div>
-          <h2>{title}</h2>
-          <p>{lead}</p>
-        </div>
+        <h2>{title}</h2>
         <TextLink link={link} />
       </div>
       <LogoStrip label={listLabel} className={styles.strip}>

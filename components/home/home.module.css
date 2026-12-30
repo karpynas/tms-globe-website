@@ -61,20 +61,15 @@
   position: relative;
   display: grid;
   gap: 24px;
-}
-.heroText > p:first-child {
-  margin-bottom: -4px;
-  color: var(--blue-light);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
+  /* Antraštės viršus sulygiuotas su sistemos ekranu. */
+  padding-top: 18px;
 }
 .hero h1 {
   font-size: var(--h1);
   line-height: 1.04;
   letter-spacing: -0.016em;
 }
-.heroText > p:nth-child(3) {
+.heroText > p {
   max-width: 480px;
   font-size: var(--lead);
   line-height: var(--lead-lh);
@@ -223,19 +218,9 @@
 .ai article > a {
   margin-top: auto;
 }
-.aiTitle {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-}
-.section .aiTitle h3 {
+.section .ai h3 {
   font-size: 24px;
   line-height: 32px;
-}
-.aiTitle span {
-  align-self: center;
 }
 /* Paslaugos, atsiliepimai ir naujienos: ta pati ramybė – antraštė kairėje, sąrašas dešinėje. */
 .split {
@@ -467,6 +452,9 @@
   .hero h1 {
     max-width: 560px;
   }
+  .heroText {
+    padding-top: 0;
+  }
   .heroScene {
     margin-top: 0;
   }
@@ -506,15 +494,12 @@
     gap: 18px;
     padding: 0 20px 28px;
   }
-  .heroText > p:first-child {
-    margin: 0;
-  }
   .hero h1 {
     font-size: 42px;
     line-height: 1.06;
     letter-spacing: -0.016em;
   }
-  .heroText > p:nth-child(3) {
+  .heroText > p {
     font-size: 16px;
     line-height: 26px;
   }
@@ -578,7 +563,7 @@
     gap: 12px;
     padding: 18px 16px 10px;
   }
-  .section .aiTitle h3 {
+  .section .ai h3 {
     font-size: 22px;
     line-height: 28px;
   }

@@ -8,7 +8,6 @@ export const homeMeta = {
 
 export const home: HomeContent = {
   hero: {
-    eyebrow: "Vežėjams ir ekspeditoriams",
     title: "Transporto valdymas vienoje sistemoje.",
     lead: "TMS sistema, AI sprendimai ir specialistų pagalba efektyvesniam transporto verslui.",
     actions: [
@@ -197,7 +196,6 @@ export const home: HomeContent = {
   },
   integrations: {
     title: "Sujunkite sistemas, kurias jau naudojate",
-    lead: "GPS, apskaitos sistemos, krovinių biržos ir duomenų importas. Dalis integracijų jau veikia, kitų, įskaitant krovinių biržas, galimybes vertiname individualiai.",
     link: { label: "Visos integracijos", href: "/lt/integracijos/" },
     listLabel: "Sistemos ir jų prijungimo būdas",
     // Būsenos turi sutapti su integracijų puslapiu. Matomos tik užvedus pelę ir ekrano skaitytuvams.
@@ -222,7 +220,6 @@ export const home: HomeContent = {
     link: { label: "AI galimybės", href: "/lt/ai/" },
     order: {
       title: "AI užsakymų nuskaitymas",
-      status: "Įjungiama pagal poreikį",
       text: "Iš gauto dokumento perkelia adresus, datas ir krovinį. Užsakymą patvirtina vadybininkas.",
       link: { label: "Plačiau", href: "/lt/ai/uzsakymu-nuskaitymas/" },
       window: {
@@ -257,7 +254,6 @@ export const home: HomeContent = {
     },
     analytics: {
       title: "AI analitika",
-      status: "Įjungiama pagal poreikį",
       text: "Klausiate savo AI asistento, o jis atsako iš jūsų TMS duomenų. Duomenys tik skaitomi.",
       link: { label: "Plačiau", href: "/lt/ai/mcp/" },
       window: {

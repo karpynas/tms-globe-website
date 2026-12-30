@@ -45,7 +45,6 @@ export function RequestForm({ content, testMode }: { content: FormContent; testM
         </span>
         <h3>{content.success.title}</h3>
         <p>{content.success.text}</p>
-        {testMode && <TestNotice />}
         <button type="button" className={styles.again} onClick={() => setStatus("idle")}>
           {content.success.again}
         </button>
@@ -107,11 +106,6 @@ export function RequestForm({ content, testMode }: { content: FormContent; testM
       <p className={styles.privacy}>
         {content.privacy} <SmartLink href={externalLinks.privacy}>Privatumo politika</SmartLink>
       </p>
-      {testMode && <TestNotice />}
     </form>
   );
 }
-
-const TestNotice = () => (
-  <p className={styles.test}>Bandomoji svetainė: įvesti duomenys niekur nesiunčiami ir nesaugomi.</p>
-);

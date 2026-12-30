@@ -70,7 +70,6 @@ for (const id of Object.keys(openers) as (keyof typeof openers)[]) {
     await fill({ contact: "testas@example.com", email: "testas@example.com", phone: "+370 600 00000" });
     await dialog(page).getByRole("button", { name: content.submit }).click();
     await expect(dialog(page).getByRole("heading", { name: content.success.title })).toBeVisible();
-    await expect(dialog(page)).toContainText("niekur nesiunčiami");
     expect(posts).toEqual([]);
 
     await dialog(page).getByRole("button", { name: content.success.again }).click();

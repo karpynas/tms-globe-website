@@ -3,7 +3,7 @@
 }
 .heading {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 48px;
 }
@@ -12,14 +12,9 @@
   line-height: var(--h3-lh);
   letter-spacing: -0.005em;
 }
-.heading p {
-  margin-top: 8px;
-  color: var(--muted);
-}
 .heading > a {
   flex: none;
-  align-self: flex-end;
-  padding: 1px 0;
+  align-self: center;
 }
 .strip {
   --logo-gap: 72px;

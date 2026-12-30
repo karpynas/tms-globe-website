@@ -139,8 +139,7 @@
 .submit {
   justify-self: start;
 }
-.privacy,
-.test {
+.privacy {
   color: var(--muted);
   font-size: 14px;
   line-height: 20px;

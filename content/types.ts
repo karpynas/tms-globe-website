@@ -201,7 +201,7 @@ export type ProcessMedia =
   | { kind: "orderScene"; scene: SceneText };
 
 export type HomeContent = {
-  hero: { eyebrow: string; title: string; lead: string; actions: ButtonAction[]; scene: SceneText; association: string };
+  hero: { title: string; lead: string; actions: ButtonAction[]; scene: SceneText; association: string };
   clients: { title: string };
   audience: Heading & { items: (Card & { icon: IconName })[] };
   process: Heading & {
@@ -210,7 +210,7 @@ export type HomeContent = {
     moreTitle: string;
     more: LinkRef[];
   };
-  integrations: Heading & { lead: string; link: LinkRef; listLabel: string; items: Integration[] };
+  integrations: Heading & { link: LinkRef; listLabel: string; items: Integration[] };
   ai: Heading & {
     link: LinkRef;
     order: AiCard & { window: OrderWindowText };
@@ -221,7 +221,7 @@ export type HomeContent = {
   news: Heading & { link: LinkRef; items: { tag: string; title: string; href: string }[] };
   start: Heading & { actions: ButtonAction[]; needs: string; pricingLink: LinkRef };
 };
-type AiCard = { title: string; status: string; text: string; link: LinkRef };
+type AiCard = { title: string; text: string; link: LinkRef };
 
 /** Pagrindinio puslapio AI kortelių langai. */
 export type OrderWindowText = {

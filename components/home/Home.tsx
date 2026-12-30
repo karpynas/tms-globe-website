@@ -6,7 +6,6 @@ import type { LinkRef, Tone } from "@/content/types";
 import { DialogButton } from "@/components/dialogs/DialogProvider";
 import { Actions } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { Chip } from "@/components/ui/Text";
 import { TextLink } from "@/components/ui/TextLink";
 import { SystemScene } from "@/components/scene/SystemScene";
 import { ChatWindow, OrderWindow } from "./AiWindows";
@@ -51,7 +50,6 @@ function HomeHero() {
         <img src="/images/hero-kelias.webp" alt="" width={1536} height={799} fetchPriority="high" />
       </picture>
       <div className={styles.heroText}>
-        <p>{hero.eyebrow}</p>
         <h1>{hero.title}</h1>
         <p>{hero.lead}</p>
         <Actions actions={hero.actions} />
@@ -124,19 +122,13 @@ export function Home() {
       <HomeSection tone="blue" title={ai.title} link={ai.link} gap={28} className={styles.aiSection}>
         <div className={styles.ai}>
           <article data-lift="whole">
-            <div className={styles.aiTitle}>
-              <h3>{ai.order.title}</h3>
-              <Chip>{ai.order.status}</Chip>
-            </div>
+            <h3>{ai.order.title}</h3>
             <p>{ai.order.text}</p>
             <OrderWindow text={ai.order.window} />
             <TextLink link={ai.order.link} />
           </article>
           <article data-lift="whole">
-            <div className={styles.aiTitle}>
-              <h3>{ai.analytics.title}</h3>
-              <Chip>{ai.analytics.status}</Chip>
-            </div>
+            <h3>{ai.analytics.title}</h3>
             <p>{ai.analytics.text}</p>
             <ChatWindow text={ai.analytics.window} />
             <TextLink link={ai.analytics.link} />
