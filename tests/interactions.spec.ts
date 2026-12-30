@@ -188,10 +188,11 @@ test("vidiniuose puslapiuose sekcijos pasirodo slenkant, pagrindiniame matomos i
   await page.goto("http://localhost:3310/lt/");
   await page.waitForLoadState("networkidle");
   await expect(page.locator("[data-reveal]")).toHaveCount(0);
-  // „Kam skirta“ kortelės atidaro savo puslapį paspaudus bet kur kortelėje.
-  const cards = page.locator("main li[data-lift]");
-  await cards.filter({ hasText: "Ekspeditoriams" }).first().click({ position: { x: 40, y: 100 } });
-  await expect(page).toHaveURL(/\/lt\/sprendimai\/ekspeditoriams\/$/);
+  // „Kam skirta“ kortelės – be nuorodų ir vienodo aukščio.
+  const cards = page.locator("main section").filter({ has: page.getByRole("heading", { name: "Kam skirta TMS Globe" }) }).last().getByRole("listitem");
+  await expect(cards).toHaveCount(3);
+  await expect(cards.getByRole("link")).toHaveCount(0);
+  expect(new Set(await cards.evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().height)))).size).toBe(1);
   await context.close();
 });
 

@@ -97,13 +97,12 @@ export function Home() {
       <HomeSection tone="blue" title={audience.title} lead={audience.lead} gap={32} className={styles.audienceSection}>
         <ul className={styles.audience}>
           {audience.items.map((item) => (
-            <li key={item.title} data-lift="whole">
+            <li key={item.title}>
               <div>
                 <Icon name={item.icon} size={24} />
                 <h3>{item.title}</h3>
               </div>
               <p>{item.text}</p>
-              {item.link && <TextLink link={item.link} />}
             </li>
           ))}
         </ul>
