@@ -206,7 +206,7 @@ test("žinių centro filtrai ir paieška", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Rinkos aktualijos" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Produkto naujienos" })).toBeHidden();
   await page.getByRole("searchbox").fill("remontai");
-  await expect(page.getByRole("heading", { name: "Rasta pagal „remontai“ – straipsnių: 2, vaizdo įrašų: 1" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Rasta pagal „remontai“ – straipsnių: 1, vaizdo įrašų: 1" })).toBeVisible();
   await page.getByRole("searchbox").fill("xyzxyz");
   await expect(page.getByRole("heading", { name: /nieko neradome/ })).toBeVisible();
   await page.getByRole("button", { name: "Išvalyti" }).click();

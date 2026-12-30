@@ -1,3 +1,4 @@
+import { Caption } from "@/components/media/Caption";
 import type {
   ColumnsSection, CtaSection, FaqSection, FlowSection, QuestionsSection, QuoteSection, RelatedSection,
   RowsSection, SplitSection, StatusesSection, StepsSection, TableSection, TeamSection,
@@ -106,7 +107,7 @@ export function Steps({ section }: { section: StepsSection }) {
       {section.image && (
         <figure className={styles.screen}>
           <Picture image={section.image} />
-          {section.image.caption && <figcaption>{section.image.caption}</figcaption>}
+          <Caption text={section.image.caption} src={section.image.src} />
         </figure>
       )}
       {section.note && <p className={styles.note}>{section.note}</p>}

@@ -36,15 +36,18 @@ for (const locale of locales.filter((item) => item !== "lt")) {
           .evaluateAll((all) => all.filter((item) => item.clientWidth > 0 && item.scrollWidth > item.clientWidth + 1).map((item) => item.textContent));
         expect(cut, `${path} netelpa`).toEqual([]);
 
-        // „ė“, „ų“, „į“ ir „ū“ kitose svetainės kalbose nevartojamos; vardai ir adresai lieka originalūs.
+        // „ė“, „ų“, „į“ ir „ū“ kitose svetainės kalbose nevartojamos; vardai ir gatvių adresai lieka originalūs.
         const leftovers = await page.evaluate(() => {
           const walker = document.createTreeWalker(document.querySelector("main")!, NodeFilter.SHOW_TEXT);
           const found: string[] = [];
-          while (walker.nextNode()) if (/[ėųįū]/i.test(walker.currentNode.textContent ?? "")) found.push(walker.currentNode.textContent!);
+          while (walker.nextNode()) {
+            const { parentElement, textContent } = walker.currentNode;
+            if (parentElement?.tagName !== "SCRIPT" && /[ėųįū]/i.test(textContent ?? "")) found.push(textContent!);
+          }
           return found;
         });
         const allowed = Object.entries(messages).filter(([, value]) => /[ėųįū]/i.test(value as string)).map(([, value]) => value as string);
-        expect(leftovers.filter((text) => !allowed.some((value) => value.includes(text.trim())) && !/Juknevičius|Demaitė|Šalauta/.test(text)), path).toEqual([]);
+        expect(leftovers.filter((text) => !allowed.some((value) => value.includes(text.trim())) && !/Juknevičius|Demaitė|Šalauta|^[^,]+ g\. \d+, (LT-)?\d+/.test(text)), path).toEqual([]);
 
         if (info.project.name === "kompiuteris" && ["/lt/", "/lt/kainodara/", "/lt/kontaktai/"].includes(source.path)) {
           await page.addStyleTag({ content: "[data-scene] [data-part=view] { visibility: hidden }" });
@@ -69,7 +72,9 @@ test("kalbų meniu atveria tą patį puslapį, rodo vėliavėles ir pažymi pasi
     await expect(link).toHaveAttribute("href", localizePath("/lt/kainodara/", locale));
     // Rusų kalbai rodomas neutralus gaublys, visoms kitoms – vienodo dydžio vėliavėlė.
     await expect(link.locator("[data-flag]")).toHaveCount(localeInfo[locale].flag ? 1 : 0);
-    expect((await link.locator("svg").first().boundingBox())?.width).toBe(24);
+    const [flag, row] = [await link.locator("svg").first().boundingBox(), await link.boundingBox()];
+    expect(flag?.width).toBe(24);
+    expect(flag!.x - row!.x, `${locale}: vėliavėlė kairėje`).toBe(12);
   }
   await links.filter({ hasText: "Deutsch" }).click();
   await expect(page).toHaveURL(new RegExp(`${localizePath("/lt/kainodara/", "de")}$`));

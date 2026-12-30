@@ -190,7 +190,8 @@
   outline: 1px solid rgb(13 22 102 / 0.14);
   outline-offset: -1px;
 }
-.languageList svg:last-child {
+/* Pasirinktos kalbos varnelė. */
+.languageList svg ~ svg {
   margin-left: auto;
 }
 

@@ -10,6 +10,7 @@ import { AiFlow } from "./AiFlow";
 import { Calculator } from "./Calculator";
 import { IntegrationMap } from "./examples";
 import { Video } from "./Video";
+import { Caption } from "./Caption";
 import styles from "./media.module.css";
 
 type Props = { media: Media; eager?: boolean };
@@ -39,7 +40,7 @@ export function MediaBlock({ media, eager }: Props) {
       return (
         <figure className={styles.figure}>
           <FigureBody media={media} eager={eager} />
-          {media.caption && <figcaption>{media.caption}</figcaption>}
+          <Caption text={media.caption} src={media.kind === "image" ? media.src : undefined} />
         </figure>
       );
   }

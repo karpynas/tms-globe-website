@@ -1,3 +1,4 @@
+import { Caption } from "@/components/media/Caption";
 import type { ArticleBlock, ArticleSection, LegalSection } from "@/content/types";
 import { knowledgeTexts } from "@/content/special";
 import { T } from "@/lib/i18n/client";
@@ -71,7 +72,7 @@ function Block({ block }: { block: ArticleBlock }) {
       return (
         <figure className={styles.figure}>
           <Picture image={block.image} />
-          {block.caption && <figcaption>{block.caption}</figcaption>}
+          <Caption text={block.caption} src={block.image.src} />
         </figure>
       );
     case "video":
