@@ -2,11 +2,11 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { allPages } from "../lib/pages";
 
-test("yra 28 puslapiai su unikaliais SEO pavadinimais ir aprašymais", () => {
-  expect(allPages).toHaveLength(28);
-  expect(new Set(allPages.map((page) => page.path)).size).toBe(28);
-  expect(new Set(allPages.map((page) => page.title)).size).toBe(28);
-  expect(new Set(allPages.map((page) => page.description)).size).toBe(28);
+test("yra 29 puslapiai su unikaliais SEO pavadinimais ir aprašymais", () => {
+  expect(allPages).toHaveLength(29);
+  expect(new Set(allPages.map((page) => page.path)).size).toBe(29);
+  expect(new Set(allPages.map((page) => page.title)).size).toBe(29);
+  expect(new Set(allPages.map((page) => page.description)).size).toBe(29);
 });
 
 for (const { path, title, description } of allPages) {

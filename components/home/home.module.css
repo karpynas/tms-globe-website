@@ -618,3 +618,10 @@
     line-height: 22px;
   }
 }
+
+/* Rusų ir ukrainiečių mygtukų tekstai ilgesni: kompiuteryje abu telpa vienoje eilutėje. */
+@media (min-width: 1200px) {
+  html:is(:lang(ru), :lang(uk)) .heroText button {
+    padding-inline: 12px;
+  }
+}

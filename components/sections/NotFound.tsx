@@ -9,7 +9,6 @@ export function NotFound() {
   const { t, path } = useI18n();
   return (
     <section className={styles.hero} data-tone="dark" data-layout="plain">
-      <title>{t("Puslapis nerastas | TMS Globe")}</title>
       <Breadcrumbs items={[{ label: t("Pradžia"), href: path("/lt/") }, { label: t("Puslapis nerastas") }]} />
       <div className={styles.content}>
         <div className={styles.text}>

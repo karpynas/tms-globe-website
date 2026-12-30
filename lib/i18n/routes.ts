@@ -253,8 +253,6 @@ export const segments: Record<Exclude<Locale, "lt">, Record<string, string>> = {
 };
 
 /** /lt/ai/mcp/#saugumas → /en/ai/mcp/#saugumas. Išorinės ir vidinės „#“ nuorodos nekeičiamos. */
-
-
 export function localizePath(path: string, locale: Locale): string {
   if (locale === "lt" || !path.startsWith("/lt/")) return path;
   const [pathname, hash] = path.split("#");

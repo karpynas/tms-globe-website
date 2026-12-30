@@ -12,11 +12,11 @@ Bandomoji ir oficiali versija naudoja tą patį kodą. Skiriasi tik aplinkos kin
 
 ## Ko dar reikia prieš perjungiant
 
-- [ ] Formų siuntimas. Dabar formos veikia tik bandomuoju režimu; oficialiame režime be siuntimo jos parodo klaidą ir kontaktus. Vieta kode – `lib/forms.ts`, funkcija `submitForm`.
-- [ ] Privatumo politikos ir slapukų puslapiai su patvirtintu tekstu.
-- [ ] TMS sistemos prisijungimo perkėlimas, žr. `peradresavimo-planas.md`.
-- [ ] Sprendimas dėl kitų kalbų ir „Kita kalba“ lango teksto (jame minimas prototipas).
-- [ ] Patvirtinti tarifai `lib/pricing.ts`.
+- [ ] Formų siuntimas, žr. `integracija.md`. Dabar formos veikia tik bandomuoju režimu; oficialiame režime be siuntimo jos parodo klaidą ir kontaktus.
+- [ ] Privatumo politikos ir slapukų tekstas: perkeltas iš tmsglobe.com, jį turi patvirtinti įmonė.
+- [ ] TMS sistemos prisijungimo adresas, žr. `peradresavimo-planas.md`.
+- [ ] Gimtakalbių peržiūra: vertimai atlikti pagal `vertimu-zodynas.md`, bet jų dar neskaitė transporto specialistai.
+- [ ] Patvirtinti minimali mėnesio kaina ir PVM taikymas `lib/pricing.ts`.
 - [ ] Lankytojų statistikos įrankis ir jo įjungimas tik gavus sutikimą.
 - [ ] „Vercel“ planas komercinei svetainei: nemokamas „Hobby“ planas skirtas nekomerciniam naudojimui.
 - [ ] Domenas prijungiamas paskutinis.

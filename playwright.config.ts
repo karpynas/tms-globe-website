@@ -10,8 +10,8 @@ export default defineConfig({
   use: { baseURL: "http://localhost:3310", locale: "lt-LT", trace: "off", contextOptions: { reducedMotion: "reduce" } },
   projects: [
     { name: "kompiuteris", testIgnore: "mobile.spec.ts", use: { viewport: { width: 1440, height: 900 } } },
-    { name: "telefonas", testMatch: ["pages.spec.ts", "mobile.spec.ts"], use: { viewport: { width: 390, height: 844 }, hasTouch: true } },
-    { name: "plansete", testMatch: "pages.spec.ts", use: { viewport: { width: 820, height: 1180 } } },
+    { name: "telefonas", testMatch: ["pages.spec.ts", "languages.spec.ts", "mobile.spec.ts"], use: { viewport: { width: 390, height: 844 }, hasTouch: true } },
+    { name: "plansete", testMatch: ["pages.spec.ts", "languages.spec.ts"], use: { viewport: { width: 820, height: 1180 } } },
   ],
   webServer: [
     { command: "npx next start -p 3310", url: "http://localhost:3310/lt/", reuseExistingServer: false },

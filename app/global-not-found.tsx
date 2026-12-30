@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { NotFound } from "@/components/sections/NotFound";
-import { defaultLocale } from "@/lib/i18n/config";
+import { LOCALE_HEADER, localeOf } from "@/lib/i18n/config";
+import { getI18n } from "@/lib/i18n/server";
 import { siteMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { ...siteMetadata, title: "Puslapis nerastas | TMS Globe" };
+/** Kalbą pagal adresą nurodo proxy.ts: /de/nera/ rodomas vokiškai, adresas be kalbos – lietuviškai. */
+const currentLocale = async () => localeOf((await headers()).get(LOCALE_HEADER) ?? "");
 
-/** Adresai be žinomos kalbos dalies, pavyzdžiui, /nera/. */
-export default function GlobalNotFound() {
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = getI18n(await currentLocale());
+  return { ...siteMetadata, title: t("Puslapis nerastas | TMS Globe"), robots: { index: false } };
+}
+
+export default async function GlobalNotFound() {
   return (
-    <SiteShell locale={defaultLocale}>
+    <SiteShell locale={await currentLocale()}>
       <NotFound />
     </SiteShell>
   );

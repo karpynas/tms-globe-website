@@ -2,10 +2,11 @@
 
 import { useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { type FieldName, type FormContent, testResult } from "@/content/forms";
+import { type FieldName, type FormContent, type FormField, testResult } from "@/content/forms";
 import type { DialogId } from "@/content/types";
 import { privacyPath } from "@/content/navigation";
 import { useI18n } from "@/lib/i18n/client";
+import { defaultLocale, type Locale } from "@/lib/i18n/config";
 import { track } from "@/lib/integrations/analytics";
 import { type RequestResult, sendRequest } from "@/lib/integrations/requests";
 import { validateForm, type FormErrors, type FormValues } from "@/lib/forms";
@@ -13,6 +14,12 @@ import { buttonClass } from "@/components/ui/buttonClass";
 import { Icon } from "@/components/ui/Icon";
 import { SmartLink } from "@/components/ui/SmartLink";
 import styles from "./dialogs.module.css";
+
+/** Šalys lietuviškai surašytos abėcėlės tvarka, kitomis kalbomis rikiuojamos iš naujo; „Kita šalis“ lieka gale. */
+const optionsOf = ({ name, options = [] }: FormField, locale: Locale) =>
+  name === "country" && locale !== defaultLocale
+    ? [...options.slice(0, -1).sort((a, b) => a.localeCompare(b, locale)), ...options.slice(-1)]
+    : options;
 
 type Props = { dialog: DialogId; content: FormContent; testMode: boolean };
 
@@ -95,7 +102,7 @@ export function RequestForm({ dialog, content, testMode }: Props) {
               {field.type === "select" ? (
                 <select {...common} defaultValue="">
                   <option value="">{field.placeholder}</option>
-                  {field.options?.map((option) => <option key={option}>{option}</option>)}
+                  {optionsOf(field, locale).map((option) => <option key={option}>{option}</option>)}
                 </select>
               ) : (
                 <input {...common} type={field.type ?? "text"} placeholder={field.placeholder} maxLength={300} />

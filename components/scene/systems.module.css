@@ -327,3 +327,20 @@
     height: 58px;
   }
 }
+
+/* Kitomis kalbomis pavadinimai ilgesni. */
+@media (min-width: 768px) {
+  html:not(:lang(lt)) .system {
+    gap: 6px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 767px) {
+  html:not(:lang(lt)) .system {
+    font-size: 9.5px;
+    line-height: 10px;
+    text-align: center;
+    white-space: normal;
+  }
+}

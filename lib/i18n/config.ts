@@ -35,3 +35,6 @@ export const localeOf = (path: string): Locale => {
   const first = path.split("/")[1];
   return isLocale(first) ? first : defaultLocale;
 };
+
+/** Užklausos antraštė, kuria proxy.ts perduoda adresą 404 puslapiui. */
+export const LOCALE_HEADER = "x-tms-kalba";

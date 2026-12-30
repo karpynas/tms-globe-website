@@ -271,3 +271,24 @@ button {
 html.menu-open {
   overflow: hidden;
 }
+
+/* Kitos kalbos: ilgi žodžiai siauruose ekranuose keliami, o ne išstumia turinį. Lietuviškas išdėstymas nesikeičia. */
+html:not(:lang(lt)) main :is(h1, h2, h3, p, li, dt, dd, td, th) {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  html:not(:lang(lt)) main :is(h1, h2, h3, p, li, dt, dd, td, th) {
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 4;
+  }
+}
+@media (min-width: 768px) {
+  /* Minkštieji brūkšneliai vokiškose antraštėse skirti tik telefonui. */
+  html:lang(de) h1 {
+    hyphens: none;
+  }
+}
+/* Kirilicos šriftas platesnis už „Outfit“. */
+html:is(:lang(ru), :lang(uk)) {
+  letter-spacing: -0.015em;
+}

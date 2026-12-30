@@ -1,6 +1,6 @@
 # TMS Globe svetainė
 
-Vieša TMS Globe svetainė: „Next.js“ (App Router), „TypeScript“, CSS moduliai. Visi 28 puslapiai sugeneruojami iš anksto.
+Vieša TMS Globe svetainė: „Next.js“ (App Router), „TypeScript“, CSS moduliai. 29 puslapiai 9 kalbomis (lt, en, de, pl, fr, es, it, ru, uk) sugeneruojami iš anksto.
 
 ## Paleidimas
 
@@ -15,6 +15,7 @@ npm run build && npm start
 ```
 npm run typecheck
 npm run lint
+npm run i18n       # ar netrūksta vertimų
 npm test           # naršyklės testai; pirma reikia npm run build
 ```
 
@@ -28,9 +29,13 @@ npm test           # naršyklės testai; pirma reikia npm run build
 | `components/sections/` | Bendros sekcijos (lentelės, kortelės, žingsniai ir kt.) |
 | `components/home/` | Pagrindinio puslapio blokai |
 | `app/globals.css` | Dizaino parametrai: spalvos, dydžiai, tarpai |
-| `lib/pricing.ts` | Skaičiuoklės tarifai (preliminarūs) |
+| `lib/pricing.ts` | Tarifai, minimali kaina ir kainos formulė (viena vieta visoms kalboms) |
+| `content/translations/` | Vertimai: po vieną failą kalbai |
+| `lib/i18n/` | Kalbų sąrašas, adresai kiekviena kalba, vertimo funkcijos |
+| `lib/integrations/` | Užklausų perdavimas ir analitikos įvykiai |
+| `components/scene/` | Judantys sistemos vaizdai |
 | `lib/redirects.ts` | Senų adresų peradresavimas |
-| `docs/` | Peradresavimo planas, oficialaus paleidimo sąrašas, senos svetainės tekstai |
+| `docs/` | Integracijos aprašas, vertimų žodynas, peradresavimo planas, oficialaus paleidimo sąrašas, senos svetainės tekstai |
 
 ## Naujas straipsnis ar puslapis
 
@@ -38,7 +43,20 @@ npm test           # naršyklės testai; pirma reikia npm run build
 2. Įtraukite jį į `lib/pages.ts`.
 3. Straipsnį pridėkite ir į sąrašą `content/pages/ziniu-centras.ts`.
 
+4. Adresą kitomis kalbomis įrašykite `lib/i18n/routes.ts`, o trūkstamus vertimus parodys `npm run i18n`.
+
 Adresas, SEO duomenys, svetainės medis ir struktūrizuoti duomenys sukuriami automatiškai.
+
+## Kalbos
+
+Tekstai rašomi lietuviškai. Lietuviškas tekstas yra ir vertimo raktas: `content/translations/de.json` jam priskiria vokišką tekstą. Puslapių kopijų kitomis kalbomis nėra.
+
+- Pakeitus lietuvišką tekstą, senas vertimas nebetinka: `npm run i18n` parodys, ką reikia išversti, `npm run i18n -- --clean` pašalins nebenaudojamus.
+- Neišverstas tekstas rodomas lietuviškai, o testas `tests/i18n.spec.ts` apie tai praneša.
+- Komponentuose tekstas žymimas `t("…")`, turinio failuose verčiamas automatiškai.
+- Kainos tekstuose rašomos `{truck}`, `{order}`, `{minimum}`: reikšmės imamos iš `lib/pricing.ts`.
+- Nauja kalba: įrašas `lib/i18n/config.ts`, adresai `lib/i18n/routes.ts`, naujas vertimų failas ir jo importas `lib/i18n/server.ts`.
+- Terminai – `docs/vertimu-zodynas.md`.
 
 ## Režimai
 

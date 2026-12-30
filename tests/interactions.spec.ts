@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { forms } from "../content/forms";
+import { forms, testResult } from "../content/forms";
 
 const dialog = (page: Page) => page.getByRole("dialog");
 
@@ -69,7 +69,8 @@ for (const id of Object.keys(openers) as (keyof typeof openers)[]) {
     page.on("request", (request) => request.method() !== "GET" && posts.push(request.url()));
     await fill({ contact: "testas@example.com", email: "testas@example.com", phone: "+370 600 00000" });
     await dialog(page).getByRole("button", { name: content.submit }).click();
-    await expect(dialog(page).getByRole("heading", { name: content.success.title })).toBeVisible();
+    await expect(dialog(page).getByRole("heading", { name: testResult.title })).toBeVisible();
+    await expect(dialog(page)).toContainText("užklausa neišsiųsta");
     expect(posts).toEqual([]);
 
     await dialog(page).getByRole("button", { name: content.success.again }).click();
@@ -103,16 +104,28 @@ test("paslaugų puslapiai kviečia į nemokamą konsultaciją ir nežada rezervu
   await expect(page.getByRole("heading", { name: "Automatizuota vadybininko diena" })).toBeInViewport();
 });
 
-test("slapukų ir kalbos langai", async ({ page, context }) => {
+test("slapukų langas", async ({ page, context }) => {
   await page.goto("/lt/");
   await page.getByRole("button", { name: "Slapukų nustatymai" }).click();
   await expect(dialog(page)).toContainText("Visada įjungti");
   await dialog(page).getByRole("button").click();
   await expect(dialog(page)).toHaveCount(0);
-  await page.getByRole("button", { name: "Kalba: LT, lietuvių" }).first().click();
-  await page.getByRole("button", { name: /Deutsch/ }).click();
-  await expect(dialog(page)).toContainText("Kita kalba");
   expect(await context.cookies()).toEqual([]);
+});
+
+test("pirmo ekrano ir paslaugų mygtukai atidaro tinkamas formas", async ({ page }) => {
+  await page.goto("/lt/");
+  const hero = page.locator("main > section").first();
+  await expect(hero.locator("[data-variant], button").filter({ hasText: "demonstraciją" })).toHaveCount(0);
+  for (const [scope, button, id] of [
+    [hero, "Išbandyti 30 dienų nemokamai", "trial"],
+    [hero, "Nemokama konsultacija", "consultation"],
+    [page.getByRole("banner"), "Užsisakyti demonstraciją", "demo"],
+  ] as const) {
+    await scope.getByRole("button", { name: button }).first().click();
+    await expect(dialog(page).getByRole("heading", { name: forms[id].title })).toBeVisible();
+    await page.keyboard.press("Escape");
+  }
 });
 
 test("skaičiuoklė: abi veiklos, minimali kaina, tuščia ir netinkama reikšmė", async ({ page }) => {
@@ -193,7 +206,7 @@ test("žinių centro filtrai ir paieška", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Rinkos aktualijos" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Produkto naujienos" })).toBeHidden();
   await page.getByRole("searchbox").fill("remontai");
-  await expect(page.getByRole("heading", { name: "Rasta pagal „remontai“: 2 straipsniai ir 1 vaizdo įrašas" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Rasta pagal „remontai“ – straipsnių: 2, vaizdo įrašų: 1" })).toBeVisible();
   await page.getByRole("searchbox").fill("xyzxyz");
   await expect(page.getByRole("heading", { name: /nieko neradome/ })).toBeVisible();
   await page.getByRole("button", { name: "Išvalyti" }).click();
