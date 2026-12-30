@@ -26,8 +26,8 @@ export function Motion() {
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Slepiamos tik dar nematomos sekcijos, todėl jau rodomas turinys nemirkteli.
-    const waiting = [...document.querySelectorAll<HTMLElement>("main > section")].filter(
+    // Slepiamos tik dar nematomos sekcijos, todėl jau rodomas turinys nemirkteli. data-still – sekcija rodoma be efekto.
+    const waiting = [...document.querySelectorAll<HTMLElement>("main > section:not([data-still])")].filter(
       (section) => section.getBoundingClientRect().top > innerHeight,
     );
     const observer = new IntersectionObserver(

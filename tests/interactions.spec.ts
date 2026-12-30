@@ -185,9 +185,13 @@ test("slenkant sekcijos pasirodo, paspausti galima visą kortelę", async ({ bro
     await page.waitForTimeout(120);
   }
   await expect(waiting).toHaveCount(0);
-  const card = page.locator("main li[data-lift]").nth(1);
-  await card.click({ position: { x: 40, y: 60 } });
+  const cards = page.locator("main li[data-lift]");
+  await cards.filter({ has: page.getByRole("button") }).nth(1).click({ position: { x: 40, y: 60 } });
   await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  // „Kam skirta“ kortelės atidaro savo puslapį paspaudus bet kur kortelėje.
+  await cards.filter({ hasText: "Ekspeditoriams" }).first().click({ position: { x: 40, y: 100 } });
+  await expect(page).toHaveURL(/\/lt\/sprendimai\/ekspeditoriams\/$/);
   await context.close();
 });
 
@@ -297,4 +301,19 @@ test("integracijų juosta slenka, sustoja nuo pelės ir klaviatūros ir gerbia �
   const still = page.getByRole("group", { name: "Sistemos ir jų prijungimo būdas" });
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(await still.evaluate((element) => getComputedStyle(element.firstElementChild!).animationName)).toBe("none");
+});
+
+test("klientų juosta matoma tik paslinkus ir iškart yra vietoje", async ({ browser, page }) => {
+  await page.goto("/lt/");
+  for (const [width, height] of [[1280, 720], [1440, 900], [1920, 950], [1920, 1200], [1000, 760], [390, 844]]) {
+    const context = await browser.newContext({ reducedMotion: "no-preference", viewport: { width, height } });
+    const view = await context.newPage();
+    await view.goto(page.url());
+    const clients = view.getByRole("region", { name: "TMS Globe naudoja" });
+    const top = await clients.evaluate((element) => element.getBoundingClientRect().top);
+    expect(top, `${width}×${height}`).toBeGreaterThanOrEqual(height);
+    await expect(view.locator("[data-reveal=wait]").first()).toBeAttached();
+    expect(await clients.getAttribute("data-reveal")).toBeNull();
+    await context.close();
+  }
 });

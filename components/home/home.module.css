@@ -40,7 +40,8 @@
   grid-template-columns: 540fr 680fr;
   gap: 92px;
   align-items: start;
-  height: clamp(760px, 62.5vw, 900px);
+  /* Užima visą langą, kad klientų juosta matytųsi tik paslinkus; 80vw riboja aukštį stačiuose ekranuose. */
+  min-height: max(clamp(760px, 62.5vw, 900px), min(100svh, 80vw));
   padding: 156px var(--gutter) 0;
   overflow: clip;
 }
@@ -85,10 +86,12 @@
 }
 
 .association {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 32px;
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-top: 20px;
 }
 .association img {
   flex: none;
@@ -393,8 +396,7 @@
   .hero {
     grid-template-columns: 1fr 1fr;
     gap: 40px;
-    height: auto;
-    min-height: 720px;
+    min-height: max(720px, min(100svh, 80vw));
     padding-top: 128px;
   }
   .hero h1 {
@@ -446,13 +448,27 @@
   }
 }
 
+/* Siauruose ekranuose vaizdas pakeliamas, kad TIA eilutė būtų ramiame tamsiame fone, o ne ant vilkiko. */
+@media (max-width: 959px) {
+  .heroImage::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 130px;
+    background: linear-gradient(transparent, #040c35 62%);
+  }
+  .association {
+    bottom: 20px;
+  }
+}
+
 /* Planšetėje ekranas dedamas po tekstu, o apačioje paliekama vietos vilkikui. */
 @media (min-width: 768px) and (max-width: 959px) {
   .hero {
     grid-template-columns: 1fr;
     align-content: start;
     gap: 40px;
-    padding-bottom: 280px;
+    padding-bottom: 330px;
   }
   .hero h1 {
     max-width: 560px;
@@ -463,7 +479,7 @@
   .heroImage img {
     height: 720px;
     top: auto;
-    bottom: 0;
+    bottom: 50px;
   }
   .heroImage {
     background: #040c35;
@@ -516,12 +532,13 @@
   }
   .heroImage img {
     top: auto;
+    bottom: 44px;
     height: 293px;
   }
 
   .association {
+    bottom: 16px;
     gap: 10px;
-    margin-top: 16px;
   }
   .association img {
     width: 104px;

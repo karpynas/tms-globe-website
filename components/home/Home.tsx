@@ -56,10 +56,10 @@ function HomeHero() {
       </div>
       <div className={styles.heroScene}>
         <SystemScene scene={hero.scene} />
-        <div className={styles.association}>
-          <Image src="/images/logo-tia.webp" alt="Transporto inovacijų asociacija" width={132} height={28} quality={85} />
-          <p>{hero.association}</p>
-        </div>
+      </div>
+      <div className={styles.association}>
+        <Image src="/images/logo-tia.webp" alt="Transporto inovacijų asociacija" width={132} height={28} quality={85} />
+        <p>{hero.association}</p>
       </div>
     </section>
   );
@@ -68,7 +68,7 @@ function HomeHero() {
 function Clients() {
   const { clients } = home;
   return (
-    <section className={styles.clients} data-tone="white" aria-label={clients.title}>
+    <section className={styles.clients} data-tone="white" data-still aria-label={clients.title}>
       <p>{clients.title}</p>
       <ul className={styles.logos}>
         {homeClients.map((client) => (
