@@ -108,12 +108,12 @@ export const page: Page = {
         },
         {
           icon: "fleet",
-          title: "Parko vadovas",
+          title: "Technikos specialistas",
           text: "Planuoja servisus, prižiūri apžiūrų ir draudimų datas.",
         },
         {
           icon: "invoices",
-          title: "Finansų specialistas",
+          title: "Buhalterija",
           text: "Išrašo sąskaitas, suveda pirkimus, perduoda duomenis apskaitai.",
         },
         {
