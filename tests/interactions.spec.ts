@@ -233,13 +233,14 @@ test("pirmo ekrano vaizdas: žingsniai, sustabdymas ir ramus režimas", async ({
   await context.close();
 });
 
-test("remonto, užsakymo, nuskaitymo ir AI pokalbio vaizdai parodo visą eigą ir telpa į turinio plotį", async ({ browser, page }) => {
+test("remonto, užsakymo, planavimo, nuskaitymo ir AI pokalbio vaizdai parodo visą eigą ir telpa į turinio plotį", async ({ browser, page }) => {
   await page.goto("/lt/");
   const context = await browser.newContext({ reducedMotion: "no-preference" });
   const moving = await context.newPage();
   const views = [
     { path: "/lt/tms-sistema/remontu-valdymas/", scene: 0, step: 4, text: "Sukurti naują pirkimą" },
-    { path: "/lt/", scene: 1, step: 3, text: "108.69 EUR" },
+    { path: "/lt/", scene: 1, step: 3, text: "108.69 EUR", tab: "Užsakymas", result: "tolls" },
+    { path: "/lt/", scene: 2, step: 2, text: "Priskirti vilkikui DEM103 / SEM103", tab: "Planavimas", result: "planned" },
     { path: "/lt/ai/uzsakymu-nuskaitymas/", scene: 0, step: 3, text: "Patvirtinti kaip kliento užsakymą" },
     { path: "/lt/ai/mcp/", scene: 0, step: 3, text: "FR57" },
   ];
@@ -247,6 +248,7 @@ test("remonto, užsakymo, nuskaitymo ir AI pokalbio vaizdai parodo visą eigą i
     for (const width of [1440, 390]) {
       await moving.setViewportSize({ width, height: 900 });
       await moving.goto(new URL(view.path, page.url()).href);
+      if (view.tab) await moving.getByRole("tab", { name: view.tab }).click();
       const scene = moving.locator("[data-scene]").nth(view.scene);
       await scene.scrollIntoViewIfNeeded();
       const box = (await scene.boundingBox())!;
@@ -255,7 +257,7 @@ test("remonto, užsakymo, nuskaitymo ir AI pokalbio vaizdai parodo visą eigą i
       if (width === 390) continue;
       await scene.getByRole("button").nth(view.step).click();
       await expect(scene.getByText(view.text).first()).toBeVisible();
-      if (view.scene) await expect(scene.locator("[data-part=tolls]")).toHaveAttribute("data-on", "", { timeout: 8000 });
+      if (view.result) await expect(scene.locator(`[data-part=${view.result}]`)).toHaveAttribute("data-on", "", { timeout: 8000 });
     }
   }
   await context.close();

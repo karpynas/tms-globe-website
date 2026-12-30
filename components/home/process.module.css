@@ -86,7 +86,7 @@
   object-fit: cover;
   object-position: left top;
 }
-.media[data-kind="orderScene"] {
+.media[data-kind="scene"] {
   display: block;
   place-items: normal;
   aspect-ratio: auto;
@@ -213,7 +213,7 @@
     border-width: 1px 0 0;
     border-radius: 0;
   }
-  .media[data-kind="orderScene"] {
+  .media[data-kind="scene"] {
     padding: 0 12px 12px;
   }
   .media[data-kind="inset"] {

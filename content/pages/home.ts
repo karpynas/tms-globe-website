@@ -62,7 +62,8 @@ export const home: HomeContent = {
         text: "Įvedate adresus ir krovinį, o sistema parodo maršrutą, atstumą ir preliminarius kelių mokesčius.",
         link: { label: "Užsakymų valdymas", href: "/lt/tms-sistema/uzsakymu-valdymas/" },
         media: {
-          kind: "orderScene",
+          kind: "scene",
+          name: "order",
           scene: {
             label:
               "Užsakymo įvedimas TMS Globe sistemoje: parenkamas klientas, krovinys ir adresai, žemėlapyje nubrėžiamas maršrutas, o pervežimo užsakyme parodomi preliminarūs kelių mokesčiai. Demonstraciniai duomenys.",
@@ -81,12 +82,17 @@ export const home: HomeContent = {
         text: "Priskiriate užsakymą vilkikui. Tame pačiame kalendoriuje matote užimtumą ir remontus.",
         link: { label: "Transporto planavimas", href: "/lt/tms-sistema/transporto-planavimas/" },
         media: {
-          kind: "screen",
-          image: {
-            src: "/images/planavimo-kalendorius-nauji-uzsakymai-fragmentas.webp",
-            alt: "TMS Globe planavimo kalendorius su naujų užsakymų sąrašu",
-            width: 860,
-            height: 470,
+          kind: "scene",
+          name: "plan",
+          scene: {
+            label:
+              "Transporto planavimas TMS Globe kalendoriuje: matomi užimti vilkikai ir suplanuotas remontas, pagal puspriekabės tipą atrenkami tinkami vilkikai, naujas užsakymas nutempiamas ant laisvo vilkiko ir atsiranda jo kalendoriuje. Demonstraciniai duomenys.",
+            steps: [
+              { name: "Užimtumas ir remontai", text: "Kalendoriuje matote, kas užimtas ir kam suplanuotas remontas." },
+              { name: "Puspriekabės tipas", text: "Atsirenkate vilkikus su tinkama puspriekabe." },
+              { name: "Laisvas vilkikas", text: "Užsakymą nutempiate ant laisvo vilkiko." },
+              { name: "Reisas kalendoriuje", text: "Pakrovimas ir iškrovimas iškart matomi vilkiko kalendoriuje." },
+            ],
           },
         },
       },

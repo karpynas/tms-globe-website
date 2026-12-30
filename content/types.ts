@@ -198,7 +198,7 @@ export type ProcessMedia =
   | { kind: "screen" | "inset" | "sheet"; image: ImageRef }
   | { kind: "documents"; image: ImageRef; title: string; items: { title: string; text: string }[] }
   | { kind: "report"; report: Report }
-  | { kind: "orderScene"; scene: SceneText };
+  | { kind: "scene"; name: "order" | "plan"; scene: SceneText };
 
 export type HomeContent = {
   hero: { title: string; lead: string; actions: ButtonAction[]; scene: SceneText; association: string };

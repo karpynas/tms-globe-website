@@ -1,0 +1,341 @@
+/* Spalvos ir dalys – iš tikro sistemos planavimo kalendoriaus. */
+.world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1156px;
+  height: 714px;
+  font-size: 12px;
+  line-height: 16px;
+  transform: scale(0.744);
+  transform-origin: 0 0;
+}
+.menu {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  gap: 30px;
+  height: 44px;
+  padding: 11px 20px;
+  color: #b9bfe6;
+  background: #0d1666;
+  font-size: 13px;
+  line-height: 20px;
+}
+.menu span:first-child {
+  color: #fff;
+  border-bottom: 2px solid #285aff;
+}
+.orders,
+.sheet {
+  position: absolute;
+  top: 54px;
+  left: 0;
+  width: 280px;
+  height: 660px;
+  background: #fff;
+  border-radius: 0 14px 14px 0;
+}
+.sheet {
+  left: 292px;
+  width: 864px;
+  border-radius: 14px 0 0 14px;
+}
+.orders > strong {
+  position: absolute;
+  top: 16px;
+  left: 22px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.orders > p {
+  position: absolute;
+  top: 60px;
+  right: 14px;
+  left: 22px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+}
+.orders > p span:last-child {
+  width: 104px;
+}
+.orders .order {
+  margin-top: -44px;
+}
+.order {
+  position: absolute;
+  left: 12px;
+  display: flex;
+  gap: 8px;
+  width: 262px;
+  height: 64px;
+  padding: 15px 10px;
+  background: #f3f3f7;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: opacity 0.3s;
+}
+.order span:first-child {
+  flex: 1;
+}
+.order span:nth-child(2) {
+  width: 82px;
+}
+.order svg {
+  align-self: center;
+}
+.world > .order {
+  top: 0;
+  left: 0;
+  background: #fff;
+  border: 2px solid #285aff;
+  opacity: 0;
+  transform-origin: 246px 32px;
+}
+.world > .order[data-on] {
+  opacity: 0.96;
+}
+
+.dates {
+  position: absolute;
+  top: 66px;
+  left: 304px;
+  width: 842px;
+  font-size: 14px;
+  line-height: 34px;
+  text-align: center;
+}
+.filter {
+  position: absolute;
+  top: 64px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 104px;
+  height: 36px;
+  color: #fff;
+  background: #285aff;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.filter i {
+  width: 18px;
+  margin-right: -26px;
+  color: #285aff;
+  background: #fff;
+  border-radius: 9px;
+  font-size: 11px;
+  font-style: normal;
+  line-height: 18px;
+  text-align: center;
+  opacity: 0;
+}
+.filter i[data-on] {
+  margin-right: 0;
+}
+.filters {
+  top: 106px;
+  right: 10px;
+  width: 196px;
+  font-size: 13px;
+}
+.types {
+  top: 158px;
+  right: 214px;
+  width: 172px;
+  font-size: 13px;
+}
+.types strong {
+  display: block;
+  padding: 6px 8px;
+  font-weight: 600;
+}
+
+.head,
+.truck,
+.day {
+  position: absolute;
+  width: 150px;
+  background: #f3f3f7;
+  border: 1px solid #9ea2c2;
+  border-radius: 6px;
+}
+.head {
+  top: 108px;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  line-height: 34px;
+}
+.row {
+  position: absolute;
+  left: 0;
+  width: 1156px;
+  height: 108px;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.truck {
+  left: 304px;
+  width: 210px;
+  height: 108px;
+  padding: 10px 12px;
+}
+.truck > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.truck b,
+.stop b {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #0d1666;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+  text-align: center;
+}
+.truck span {
+  margin-right: 6px;
+  color: #666b93;
+}
+.truck p {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid #d9dbe7;
+  font-weight: 500;
+}
+.day {
+  top: 0;
+  height: 108px;
+  padding: 9px 10px;
+  background: #fff;
+  white-space: nowrap;
+}
+.day[data-moving] {
+  background: #fff url("/images/vilkikas-kelyje.svg") no-repeat center;
+}
+.stop {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.stop > svg {
+  margin-left: -3px;
+}
+.stop b {
+  border-color: #9ea2c2;
+  font-size: 11px;
+}
+.stop b[data-status="done"] {
+  color: #fff;
+  background: #29c581;
+  border-color: #29c581;
+}
+.time {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+}
+.repair {
+  white-space: normal;
+}
+.repair em {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  margin: 2px 0 6px;
+  padding: 2px 9px 2px 6px;
+  color: #fff;
+  background: #285aff;
+  border-radius: 9px;
+  font-size: 11px;
+  font-style: normal;
+}
+.ring {
+  position: absolute;
+  top: -4px;
+  height: 116px;
+  border: 3px solid #285aff;
+  border-radius: 9px;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: 0.3s;
+}
+.ring[data-on] {
+  transform: none;
+}
+
+/* Kol užsakymas tempiamas, sistema užklojama visą vilkiko eilutę. */
+.assign {
+  position: absolute;
+  inset: -2px 8px -2px 302px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 370px;
+  background: rgb(243 243 247 / 92%);
+  border: 2px dashed #285aff;
+  border-radius: 8px;
+  font-size: 20px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.assign b {
+  font-weight: 600;
+}
+.planned {
+  opacity: 0;
+  transform-origin: 990px 54px;
+  transition: opacity 0.35s;
+}
+.planned[data-on] {
+  animation: land 0.5s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+@keyframes land {
+  from {
+    transform: scale(0.93);
+  }
+}
+.planned .day:first-child {
+  height: 176px;
+  background: #d4deff;
+  border-color: #94adff;
+}
+.confirm {
+  margin-top: 9px;
+  font-size: 11px;
+  text-align: center;
+  white-space: normal;
+}
+.confirm span {
+  display: block;
+  margin-bottom: 5px;
+  padding: 5px 6px;
+  color: #fff;
+  background: #285aff;
+  border-radius: 6px;
+  font-weight: 500;
+  line-height: 14px;
+}
+
+@media (max-width: 767px) {
+  .assign {
+    align-items: flex-end;
+    padding: 0 0 9px 20px;
+    font-size: 17px;
+  }
+}
