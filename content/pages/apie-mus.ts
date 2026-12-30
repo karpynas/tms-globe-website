@@ -38,7 +38,49 @@ export const page: Page = {
         },
         {
           title: "Transporto ir programavimo patirtis",
-          text: "Daugiau nei 10 metų kuriame programinę įrangą krovinių vežimo įmonėms ir pažįstame kasdienį jų darbą.",
+          text: "Daugiau nei 10 metų kuriame programinę įrangą krovinių vežimo įmonėms. TMS Globe sukūrėme 2023 m.",
+        },
+      ],
+    },
+    {
+      type: "team",
+      tone: "white",
+      title: "Komanda",
+      lead: "Su klientais bendrauja tie patys žmonės, kurie kuria ir diegia sistemą.",
+      people: [
+        {
+          name: "Mindaugas Banaitis",
+          role: "Vadovas, produkto kryptis",
+          text: "Atsako už produkto kryptį, sistemos vystymą ir diegimą klientams.",
+          image: {
+            src: "/images/mindaugas-banaitis.webp",
+            alt: "Mindaugas Banaitis",
+            width: 140,
+            height: 156,
+          },
+        },
+        {
+          name: "Andrius Juknevičius",
+          role: "Transporto procesai ir konsultavimas",
+          text: "Analizuoja transporto įmonių procesus, konsultuoja klientus ir padeda sutarti, ką keisti pirmiausia.",
+          initials: "AJ",
+        },
+        {
+          name: "Vadim Kravčiuk",
+          role: "Vyresnysis programuotojas",
+          text: "Kuria sistemos serverinę dalį.",
+          image: { src: "/images/vadim-kravciuk.webp", alt: "Vadim Kravčiuk", width: 140, height: 156 },
+        },
+        {
+          name: "Oleh Lytovchenko",
+          role: "UX ir sąsajų kūrimas",
+          text: "Rūpinasi, kad kasdieniai langai būtų aiškūs ir patogūs.",
+          image: {
+            src: "/images/oleh-lytovchenko.webp",
+            alt: "Oleh Lytovchenko",
+            width: 140,
+            height: 156,
+          },
         },
       ],
     },
@@ -64,17 +106,12 @@ export const page: Page = {
     {
       type: "rows",
       tone: "white",
-      title: "Narystė ir kontaktai",
+      title: "Narystė",
       items: [
         {
           logos: [{ src: "/images/logo-tia.webp", alt: "Transporto inovacijų asociacija", width: 170, height: 36 }],
           title: "Transporto inovacijų asociacija",
           text: "TMS Globe yra asociacijos narys nuo 2024 m.",
-        },
-        {
-          title: "Mindaugas Banaitis, vadovas",
-          text: "Atsako už produkto kryptį, sistemos vystymą ir diegimą klientams.",
-          link: { label: "Visi kontaktai", href: "/lt/kontaktai/" },
         },
       ],
     },

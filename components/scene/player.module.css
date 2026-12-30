@@ -54,6 +54,12 @@
   font-size: 15px;
   line-height: 20px;
 }
+.note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
 .steps {
   display: flex;
 }

@@ -13,8 +13,8 @@ export const page: Page = {
         { label: "Kaip įvertinti pelningumą" },
       ],
       title: "Kaip įvertinti reiso pelningumą?",
-      lead: "Iš visų reiso pajamų atimkite kurą, kelių mokesčius, vairuotojo sąnaudas, remontų dalį ir reiso dienoms tenkančias pastovias išlaidas. Vertinkite visą ratą, įskaitant tuščius kilometrus ir laukimo dienas.",
-      meta: "Praktiniai patarimai · 2 min. skaitymo",
+      lead: "Iš viso rato pajamų atimkite tiesiogines reiso sąnaudas ir reiso dienoms tenkančią pastoviųjų sąnaudų dalį. Tada įvertinkite, kiek vilkikas uždirbo per dieną, ir palyginkite planą su faktu.",
+      meta: "Praktiniai patarimai · 3 min. skaitymo",
       author: { initials: "TG", name: "TMS Globe komanda", role: "Transporto valdymas ir automatizavimas" },
     },
     {
@@ -25,91 +25,156 @@ export const page: Page = {
           blocks: [
             {
               type: "callout",
-              title: "Reiso rezultatas = pajamos − kintamos sąnaudos − pastovių sąnaudų dalis",
-              text: "Kintamos sąnaudos priklauso nuo reiso. Pastovias patiriate ir tada, kai vilkikas stovi, todėl jas padalykite dienoms.",
+              title: "Reiso rezultatas = pajamos − tiesioginės sąnaudos − pastoviųjų sąnaudų dalis",
+              text: "Tiesiogines sąnaudas sukelia pats reisas. Pastoviąsias patiriate ir tada, kai vilkikas stovi, todėl jas paskirstote dienoms."
             },
             {
               type: "paragraph",
-              text: "Skaičiuokite nuo išvykimo iki grįžimo, o ne pagal vieną krovinį. Kartais mažiau apmokamas krovinys atgal padaro pelningą visą reisą.",
-            },
-          ],
+              text: "Skaičiuokite visą ratą nuo išvykimo iki grįžimo, o ne vieną krovinį. Kartais mažiau apmokamas krovinys atgal padaro pelningą visą reisą."
+            }
+          ]
         },
         {
-          title: "Kokias sąnaudas įtraukti",
+          title: "Ką priskirti reisui, o ką – įmonei",
           blocks: [
             {
               type: "definitions",
               rows: [
-                ["Kuras", "Visas atstumas, įskaitant tuščius kilometrus."],
-                ["Kelių mokesčiai", "Mokami keliai, tuneliai ir keltai."],
-                ["Vairuotojas", "Atlyginimas ir dienpinigiai už visas reiso dienas."],
-                ["Remontai", "Vidutinė suma kilometrui, ne tik tada, kai kas nors sugenda."],
-                ["Pastovios išlaidos", "Lizingas, draudimas ir administravimas."],
-              ],
+                [
+                  "Reiso pajamos",
+                  "Visų to rato krovinių kaina, ne tik pagrindinio."
+                ],
+                [
+                  "Tiesioginės sąnaudos",
+                  "Kuras su tuščiais kilometrais, kelių mokesčiai, tuneliai, keltai, vairuotojo atlyginimas ir dienpinigiai, kilometrams tenkanti remontų dalis."
+                ],
+                [
+                  "Pastoviosios sąnaudos",
+                  "Lizingas, draudimas, administravimas. Metinę sumą padalykite iš vilkikų ir dienų, kurias jie realiai dirba."
+                ],
+                [
+                  "Įmonės rezultatas",
+                  "Visų reisų rezultatai, atėmus dienas, kai vilkikai stovėjo, ir kitas bendras išlaidas."
+                ]
+              ]
             },
             {
               type: "paragraph",
-              text: "Lietuvoje nuo 2027 m. sausio 1 d. kelių mokestis skaičiuojamas pagal nuvažiuotą atstumą, todėl jį verta vertinti kiekvienam reisui atskirai.",
+              text: "Lietuvoje nuo 2027 m. sausio 1 d. kelių mokestis skaičiuojamas pagal nuvažiuotą atstumą, todėl jį verta vertinti kiekvienam reisui atskirai."
             },
             {
               type: "link",
               label: "Oficiali informacija: viatoll.lt",
-              href: "https://viatoll.lt/duk/",
-            },
-          ],
+              href: "https://viatoll.lt/duk/"
+            }
+          ]
         },
         {
           title: "Skaičiavimo pavyzdys",
           blocks: [
             {
               type: "paragraph",
-              text: "Keturių dienų reisas, 2 000 km, du kroviniai. Skaičiai sąlyginiai: jie rodo tik skaičiavimo eigą, ne rinkos vidurkį.",
+              text: "Keturių dienų ratas, 2 000 km, du kroviniai. Skaičiai sąlyginiai: jie rodo tik skaičiavimo eigą, ne rinkos vidurkį."
             },
             {
               type: "calculation",
               rows: [
-                { label: "Pajamos už du krovinius", value: "2 400 €", strong: true },
-                { label: "Kuras", value: "−780 €" },
-                { label: "Kelių mokesčiai", value: "−310 €" },
-                { label: "Vairuotojo sąnaudos", value: "−520 €" },
-                { label: "Pastovios išlaidos už keturias dienas", value: "−330 €" },
-                { label: "Remontų dalis", value: "−90 €" },
-                { label: "Reiso rezultatas", value: "370 €", strong: true },
-              ],
+                {
+                  label: "Pajamos už du krovinius",
+                  value: "2 400 €",
+                  strong: true
+                },
+                {
+                  label: "Kuras",
+                  value: "−780 €"
+                },
+                {
+                  label: "Kelių mokesčiai",
+                  value: "−310 €"
+                },
+                {
+                  label: "Vairuotojo sąnaudos",
+                  value: "−520 €"
+                },
+                {
+                  label: "Remontų dalis",
+                  value: "−90 €"
+                },
+                {
+                  label: "Lieka po tiesioginių sąnaudų",
+                  value: "700 €",
+                  strong: true
+                },
+                {
+                  label: "Pastoviosios sąnaudos už keturias dienas",
+                  value: "−330 €"
+                },
+                {
+                  label: "Reiso rezultatas",
+                  value: "370 €",
+                  strong: true
+                }
+              ]
             },
             {
               type: "paragraph",
-              text: "Rezultatas sudaro apie 15 % pajamų. Vieno kilometro savikaina šiame reise yra apie 1,02 €, o uždarbis per dieną – apie 93 €.",
-            },
-          ],
+              text: "Rezultatas sudaro apie 15 % pajamų. Vieno kilometro savikaina šiame reise yra apie 1,02 €, o uždarbis per dieną – apie 93 €."
+            }
+          ]
         },
         {
-          title: "Kiek kainuoja papildoma diena",
+          title: "Kodėl svarbus uždarbis per dieną",
           blocks: [
             {
               type: "paragraph",
-              text: "Jei dėl vėluojančio iškrovimo vilkikas grįžtų diena vėliau, prisidėtų apie 213 € vairuotojo ir pastovių išlaidų. Rezultatas sumažėtų nuo 370 iki maždaug 157 €, nors frachto kaina liktų ta pati.",
+              text: "Jei dėl vėluojančio iškrovimo vilkikas grįžtų diena vėliau, prisidėtų apie 213 € vairuotojo ir pastoviųjų sąnaudų. Rezultatas sumažėtų nuo 370 iki maždaug 157 €, o uždarbis per dieną – nuo 93 iki maždaug 31 €, nors frachto kaina liktų ta pati."
             },
-          ],
+            {
+              type: "paragraph",
+              text: "Todėl lyginkite ne tik kilometro kainą. Trumpesnis ratas su mažesne suma gali būti geresnis, jei vilkikas anksčiau pasiima kitą krovinį."
+            }
+          ]
+        },
+        {
+          title: "Pelningas reisas – dar ne pelninga įmonė",
+          blocks: [
+            {
+              type: "paragraph",
+              text: "Pavyzdyje pastoviosios sąnaudos yra apie 83 € per dieną. Jei vilkikas per mėnesį stovi aštuonias darbo dienas, apie 660 € nepadengia joks reisas. Tokio skirtumo atskirų reisų rezultatai neparodo."
+            },
+            {
+              type: "paragraph",
+              text: "Kas mėnesį šalia reisų rezultatų pažiūrėkite, kiek dienų vilkikai dirbo ir kokios bendros išlaidos liko nepaskirstytos."
+            }
+          ]
         },
         {
           title: "Preliminarus ir faktinis rezultatas",
           blocks: [
             {
-              type: "paragraph",
-              text: "Prieš priimant užsakymą pakanka preliminaraus skaičiavimo. Reisui pasibaigus palyginkite jį su faktu: skirtumas parodys, kurią prielaidą reikia pataisyti.",
+              type: "definitions",
+              rows: [
+                [
+                  "Preliminarus",
+                  "Skaičiuojamas prieš priimant krovinį pagal atstumą ir jūsų įprastas sąnaudas. Padeda nuspręsti, ar imti užsakymą."
+                ],
+                [
+                  "Faktinis",
+                  "Skaičiuojamas gavus kuro, kelių ir remonto sąskaitas. Parodo, ar prielaidos pasitvirtino."
+                ]
+              ]
             },
             {
               type: "paragraph",
-              text: "TMS Globe preliminarią savikainą skaičiuoja pagal jūsų nustatytas kainas, o reiso ataskaitą sudaro iš faktinių pajamų ir išlaidų.",
+              text: "TMS Globe preliminarią užsakymo savikainą skaičiuoja pagal jūsų nustatytas kainas, o reiso ataskaitą sudaro iš suvestų faktinių pajamų ir išlaidų. Visos įmonės pelną skaičiuokite apskaitoje."
             },
             {
               type: "video",
               id: "r8T7qfr2Vo4",
               title: "Reiso ataskaita",
-              caption: "Vaizdo įrašas „Reiso ataskaita“ · 4 min. 54 s",
-            },
-          ],
+              caption: "Vaizdo įrašas „Reiso ataskaita“ · 4 min. 54 s"
+            }
+          ]
         },
         {
           title: "Dažniausios klaidos",
@@ -121,16 +186,16 @@ export const page: Page = {
                 "Neįtraukti tušti kilometrai.",
                 "Pamirštos laukimo dienos.",
                 "Remontai skaičiuojami tik tada, kai kas nors sugenda.",
-                "Lyginama tik kilometro kaina, bet ne uždarbis per dieną.",
-              ],
+                "Pastoviosios sąnaudos dalijamos iš visų kalendoriaus dienų, nors vilkikas dirba ne kasdien."
+              ]
             },
             {
               type: "callout",
               title: "Pradėkite nuo vieno reiso",
-              text: "Paimkite paskutinį baigtą reisą ir surašykite visas jo pajamas ir išlaidas. Palyginkite su tuo, ko tikėjotės prieš išvažiuojant.",
-            },
-          ],
-        },
+              text: "Paimkite paskutinį baigtą reisą ir surašykite visas jo pajamas ir išlaidas. Palyginkite su tuo, ko tikėjotės prieš išvažiuojant."
+            }
+          ]
+        }
       ],
       image: {
         src: "/images/specialistas-biure.webp",
@@ -146,11 +211,12 @@ export const page: Page = {
       },
       toc: [
         "Reiso pelningumo formulė",
-        "Kokias sąnaudas įtraukti",
+        "Ką priskirti reisui, o ką – įmonei",
         "Skaičiavimo pavyzdys",
-        "Kiek kainuoja papildoma diena",
+        "Kodėl svarbus uždarbis per dieną",
+        "Pelningas reisas – dar ne pelninga įmonė",
         "Preliminarus ir faktinis rezultatas",
-        "Dažniausios klaidos",
+        "Dažniausios klaidos"
       ],
     },
     {

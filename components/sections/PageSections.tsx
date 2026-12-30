@@ -3,7 +3,7 @@ import { articleSearchItems, pickVideos, videoSearchItems } from "@/lib/knowledg
 import { Article } from "./Article";
 import { Cards, MediaRow } from "./cards";
 import {
-  Columns, Cta, Faq, Flow, Questions, Quote, Related, Rows, Split, Statuses, Steps, Table,
+  Columns, Cta, Faq, Flow, Questions, Quote, Related, Rows, Split, Statuses, Steps, Table, Team,
 } from "./content";
 import { DemoList } from "./Demos";
 import { ArticleHero, Hero } from "./Hero";
@@ -41,6 +41,7 @@ function SectionView({ section }: { section: Section }) {
     case "assist": return <Assist section={section} />;
     case "cycle": return <CycleMap section={section} />;
     case "processMap": return <ProcessMap section={section} />;
+    case "team": return <Team section={section} />;
     case "faq": return <Faq section={section} />;
     case "related": return <Related section={section} />;
     case "cta": return <Cta section={section} />;

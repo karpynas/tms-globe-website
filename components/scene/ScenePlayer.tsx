@@ -106,7 +106,7 @@ export function ScenePlayer<Layout extends SceneLayout>({ scene, timing, wide, c
     };
   }, [timing, wide, compact, paint]);
 
-  return (
+  const player = (
     <div
       className={styles.frame}
       ref={frame}
@@ -150,5 +150,12 @@ export function ScenePlayer<Layout extends SceneLayout>({ scene, timing, wide, c
         </button>
       </div>
     </div>
+  );
+  if (!scene.note) return player;
+  return (
+    <>
+      {player}
+      <p className={styles.note}>{scene.note}</p>
+    </>
   );
 }

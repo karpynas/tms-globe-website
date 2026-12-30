@@ -137,40 +137,6 @@
   line-height: 20px;
 }
 
-.links {
-  display: grid;
-  gap: 14px;
-}
-.links a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 22px 28px;
-  border-radius: var(--radius);
-  transition: background-color 0.15s;
-}
-.links a:hover {
-  background: var(--blue-tint);
-}
-.links span {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 20px;
-}
-.links strong {
-  display: block;
-  margin-top: 4px;
-  color: var(--navy);
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 600;
-}
-.links svg {
-  flex: none;
-  color: var(--blue);
-}
-
 @media (max-width: 767px) {
   .figure {
     gap: 12px;

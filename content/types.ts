@@ -14,7 +14,19 @@ export type ImageRef = { src: string; alt: string; width: number; height: number
 export type VideoRef = { id: string; title: string; caption?: string };
 
 /** Judančio sistemos vaizdo aprašas ir žingsnių paaiškinimai. */
-export type SceneText = { label: string; steps: { name: string; text: string }[] };
+export type SceneText = { label: string; steps: { name: string; text: string }[]; note?: string };
+
+/** Galimos AI eigos schema: dokumentas, užsakymas, planas ir reiso rezultatas. */
+export type AiFlowText = {
+  label: string;
+  document: { title: string; lines: [string, string, string] };
+  order: { title: string; rows: [string, string, string]; check: string };
+  plan: { title: string; trip: string };
+  analysis: { title: string; rows: [string, string, string] };
+  note: string;
+  /** Judesio stabdymo mygtukas ekrano skaitytuvui. */
+  pause: string;
+};
 
 export type ProcessSceneName = "order" | "plan" | "drive" | "documents" | "invoice" | "profit";
 
@@ -25,7 +37,7 @@ export type Media =
   /** Nuotrauka su sistemos ekrano iškarpa kampe. */
   | ({ kind: "photoScreen"; screen: ImageRef; side?: "left" | "right"; caption?: string } & ImageRef)
   | { kind: "chain"; items: { icon: IconName; title: string; text: string }[]; caption?: string }
-  | { kind: "links"; items: (LinkRef & { text: string })[] }
+  | { kind: "aiFlow"; flow: AiFlowText }
   | { kind: "calculator" }
   | { kind: "integrationMap" }
   | { kind: "processScene"; name: ProcessSceneName; scene: SceneText }
@@ -153,6 +165,11 @@ export type QuestionsSection = {
   groups: { title: string; items: string[] }[];
   note: string;
 } & Heading & Toned;
+export type TeamSection = {
+  type: "team";
+  /** initials rodomi, kol nėra nuotraukos. */
+  people: { name: string; role: string; text: string; image?: ImageRef; initials?: string }[];
+} & Heading & Toned;
 export type FaqSection = {
   type: "faq";
   title: string;
@@ -216,7 +233,7 @@ export type KnowledgeSection = {
 export type Section =
   | HeroSection | SplitSection | TableSection | CardsSection | ColumnsSection | StepsSection | StatusesSection
   | RowsSection | MediaSection | VideoPickerSection | QuoteSection | FlowSection | QuestionsSection | ProcessMapSection | CycleSection | AssistSection
-  | FaqSection | RelatedSection | CtaSection | DemoListSection | ArticleHeroSection | ArticleSection
+  | TeamSection | FaqSection | RelatedSection | CtaSection | DemoListSection | ArticleHeroSection | ArticleSection
   | KnowledgeSection;
 
 export type PageMeta = { path: string; title: string; description: string };

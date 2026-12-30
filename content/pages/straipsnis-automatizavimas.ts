@@ -23,7 +23,7 @@ export const page: Page = {
       title: "Kuriuos transporto įmonės darbus automatizuoti pirmiausia?",
       lead: "Pradėkite nuo dažno, aiškias taisykles turinčio darbo, kurio klaidą lengva pastebėti. Rečiau pasitaikančius ir išimčių kupinus darbus palikite vėlesniam laikui.",
       published: "2026-12-30",
-      meta: "Praktiniai patarimai · 2 min. skaitymo",
+      meta: "Praktiniai patarimai · 3 min. skaitymo",
       author: {
         initials: "TG",
         name: "TMS Globe komanda",
@@ -39,11 +39,12 @@ export const page: Page = {
         height: 440,
       },
       toc: [
-        "Surašykite, kas kartojasi",
-        "Įvertinkite keturiais klausimais",
-        "Trys tipinės situacijos",
+        "Pirmiausia supraskite patį darbą",
+        "Įvertinkite penkiais klausimais",
+        "Taisyklė ar AI",
+        "Ar nauda atperka darbą",
         "Klaidos, kurių verta vengti",
-        "Kaip išmatuoti naudą",
+        "Kaip išmatuoti naudą"
       ],
       product: {
         tag: "Susijusi paslauga",
@@ -53,70 +54,109 @@ export const page: Page = {
       },
       sections: [
         {
-          title: "Surašykite, kas kartojasi",
+          title: "Pirmiausia supraskite patį darbą",
           blocks: [
             {
               type: "paragraph",
-              text: "Paprašykite vadybininko ir buhalterijos vieną savaitę žymėti darbus, kuriuos jie atlieka daugiau nei kartą per dieną. Dažniausiai sąraše atsiduria duomenų perrašymas, būsenos pranešimai klientams, trūkstamų dokumentų paieška ir tos pačios suvestinės.",
+              text: "Paprašykite vadybininko ir buhalterijos vieną savaitę žymėti darbus, kuriuos jie atlieka daugiau nei kartą per dieną. Dažniausiai sąraše atsiduria duomenų perrašymas, būsenos pranešimai klientams, trūkstamų dokumentų paieška ir tos pačios suvestinės."
             },
-          ],
+            {
+              type: "paragraph",
+              text: "Prie kiekvieno darbo užrašykite, kodėl jis atliekamas ir kas naudojasi rezultatu. Kartais paaiškėja, kad suvestinės niekas neskaito arba duomenis galima įrašyti teisingai iš karto. Tokio darbo automatizuoti nereikia – jo reikia atsisakyti."
+            }
+          ]
         },
         {
-          title: "Įvertinkite keturiais klausimais",
+          title: "Įvertinkite penkiais klausimais",
           blocks: [
             {
               type: "definitions",
               rows: [
                 [
-                  "Ar darbas dažnas?",
-                  "Kartojasi kasdien arba kelis kartus per savaitę.",
+                  "Kaip dažnai?",
+                  "Kasdien ar kartą per ketvirtį?"
                 ],
                 [
-                  "Ar taisyklės aiškios?",
-                  "Du darbuotojai jį atliktų vienodai.",
+                  "Kiek laiko?",
+                  "Minutės vienam kartui, padaugintos iš kartų per mėnesį."
+                ],
+                [
+                  "Kiek kainuoja klaida?",
+                  "Neteisinga pakrovimo data kainuoja daugiau nei rašybos klaida."
+                ],
+                [
+                  "Kiek išimčių?",
+                  "Jei kas trečias atvejis kitoks, pirmiausia susitarkite dėl tvarkos."
                 ],
                 [
                   "Ar duomenys pasiekiami?",
-                  "Jie jau yra sistemoje, o ne kieno nors telefone ar atmintyje.",
-                ],
-                [
-                  "Ar klaidą lengva pastebėti?",
-                  "Rezultatą žmogus gali greitai patikrinti.",
-                ],
-              ],
+                  "Jie yra sistemoje, o ne kieno nors telefone ar atmintyje."
+                ]
+              ]
             },
             {
               type: "paragraph",
-              text: "Jei į visus keturis klausimus atsakote teigiamai, turite gerą kandidatą. Jei stringa trečiasis, pirmiausia sutvarkykite duomenis.",
-            },
-          ],
+              text: "Geriausias pirmas kandidatas – dažnas darbas su mažai išimčių, kurio rezultatą žmogus gali greitai patikrinti."
+            }
+          ]
         },
         {
-          title: "Trys tipinės situacijos",
+          title: "Taisyklė ar AI",
           blocks: [
             {
               type: "definitions",
               rows: [
                 [
-                  "Užsakymo suvedimas",
-                  "Tinka, kai užsakymų daug ir jie ateina skirtingais formatais. Rezultatą patvirtina vadybininkas.",
+                  "Pakanka taisyklės",
+                  "Kai sąlyga aiški: reisas baigtas, bet CMR nėra; draudimas baigiasi po mėnesio. Rezultatas visada vienodas ir lengvai patikrinamas."
                 ],
                 [
-                  "Trūkstami dokumentai",
-                  "Taisyklė paprasta: reisas baigtas, bet CMR dar nėra. Darbuotojui pakanka parodyti sąrašą.",
+                  "Praverčia AI",
+                  "Kai informacija kaskart pateikiama kitaip: skirtingi klientų užsakymai, laisvos formos laiškai. AI gali suklysti, todėl rezultatą tikrina žmogus."
                 ],
                 [
-                  "Kainos klientui nustatymas",
-                  "Automatizuoti galima duomenų surinkimą, pavyzdžiui, atstumą ir ankstesnes kainas. Galutinę kainą geriau palikti žmogui.",
-                ],
-              ],
+                  "Lieka žmogui",
+                  "Kai reikia derybų ar atsakomybės: galutinė kaina, nestandartinis krovinys, ginčas dėl prastovos."
+                ]
+              ]
             },
             {
               type: "link",
               label: "Kokias sritis galima automatizuoti",
-              href: "/lt/ai/",
+              href: "/lt/ai/"
+            }
+          ]
+        },
+        {
+          title: "Ar nauda atperka darbą",
+          blocks: [
+            {
+              type: "paragraph",
+              text: "Pavyzdys su sąlyginiais skaičiais: per dieną suvedama 20 užsakymų, vienam reikia 6 minučių. Mėnesyje 21 darbo diena."
             },
-          ],
+            {
+              type: "calculation",
+              rows: [
+                {
+                  label: "Dabar: 20 × 6 min. × 21 diena",
+                  value: "42 val."
+                },
+                {
+                  label: "Lieka patikrai: 20 × 2 min. × 21 diena",
+                  value: "−14 val."
+                },
+                {
+                  label: "Atsilaisvina per mėnesį",
+                  value: "28 val.",
+                  strong: true
+                }
+              ]
+            },
+            {
+              type: "paragraph",
+              text: "Šias valandas palyginkite su diegimo ir naudojimo kaina. Pridėkite tai, kiek kainuoja klaidos, kurių nebeliktų, ir atimkite laiką išimtims tvarkyti."
+            }
+          ]
         },
         {
           title: "Klaidos, kurių verta vengti",
@@ -125,23 +165,23 @@ export const page: Page = {
               type: "list",
               marker: "dash",
               items: [
-                "Automatizuoti darbą, kurio apskritai nebereikia.",
-                "Pradėti nuo sudėtingiausio proceso.",
+                "Automatizuoti netvarkingą procesą: klaidos tik greičiau pasklinda.",
+                "Pradėti nuo sudėtingiausio darbo.",
                 "Nepaskirti žmogaus, kuris tikrins rezultatą.",
-                "Vienu metu keisti kelis darbus, todėl neaišku, kas padėjo.",
-              ],
-            },
-          ],
+                "Vienu metu keisti kelis darbus, todėl neaišku, kas padėjo."
+              ]
+            }
+          ]
         },
         {
           title: "Kaip išmatuoti naudą",
           blocks: [
             {
               type: "paragraph",
-              text: "Prieš pradėdami savaitę fiksuokite, kiek kartų darbas atliekamas ir kiek užtrunka. Po mėnesio išmatuokite dar kartą. Tada sprendimą plėsti priimsite pagal savo įmonės, o ne kitų pateiktus skaičius.",
-            },
-          ],
-        },
+              text: "Prieš pradėdami savaitę fiksuokite, kiek kartų darbas atliekamas, kiek užtrunka ir kiek klaidų taisoma. Po mėnesio išmatuokite dar kartą. Tada sprendimą plėsti priimsite pagal savo įmonės, o ne kitų pateiktus skaičius."
+            }
+          ]
+        }
       ],
     },
     {

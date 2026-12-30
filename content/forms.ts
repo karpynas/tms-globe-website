@@ -111,7 +111,7 @@ export const forms: Record<DialogId, FormContent> = {
       nameField,
       companyField,
       contactField,
-      { name: "message", label: "Ką norėtumėte aptarti?", placeholder: "Pvz., rankinis darbas, nauja TMS, AI" },
+      { name: "message", label: "Ką norėtumėte aptarti?", placeholder: "Pvz., procesai, sistemos diegimas, AI" },
     ],
     submit: "Registruotis konsultacijai",
     errorSummary: requestErrors,

@@ -12,7 +12,7 @@ export const home: HomeContent = {
     lead: "TMS sistema, AI sprendimai ir specialistų pagalba efektyvesniam transporto verslui.",
     actions: [
       { label: "Išbandyti 30 dienų nemokamai", dialog: "trial", variant: "primary" },
-      { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "secondary" },
+      { label: "Nemokama konsultacija", dialog: "consultation", variant: "secondary" },
     ],
     scene: {
       label:

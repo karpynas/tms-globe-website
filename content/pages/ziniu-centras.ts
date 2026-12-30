@@ -35,6 +35,12 @@ export const page: Page = {
         ],
         dated: [
           {
+            date: "2025-10-09",
+            title: "TMS Globe „Transporto inovacijų forume 2025“",
+            text: "Spalio 15–16 d. kvietėme susitikti LITEXPO parodų centre Vilniuje, stende Nr. 07.",
+            link: { label: "Susipažinkite su sistema", href: "/lt/demonstracijos/" },
+          },
+          {
             date: "2024-10-25",
             title: "TMS Globe tapo Transporto inovacijų asociacijos nariu",
             text: "Asociacija vienija įmones, kurios diegia naujoves transporto sektoriuje.",
@@ -66,16 +72,16 @@ export const page: Page = {
         items: [
           {
             image: { src: "/images/komanda-aptaria-procesus.webp", alt: "Darbo eigos schema ant stalo, už lango stovi vilkikai", width: 419, height: 230 },
-            meta: "Automatizavimas · 2 min.",
+            meta: "Automatizavimas · 3 min.",
             title: "Kuriuos transporto įmonės darbus automatizuoti pirmiausia?",
-            text: "Keturi klausimai, tipinės situacijos ir naudos matavimas.",
+            text: "Penki klausimai, taisyklės ir AI skirtumas bei naudos skaičiavimas.",
             href: "/lt/ziniu-centras/kuriuos-darbus-automatizuoti-pirmiausia/",
           },
           {
             image: { src: "/images/vilkikas-naktiniame-kelyje.webp", alt: "Vilkikas su puspriekabe naktį važiuoja greitkeliu", width: 419, height: 230 },
-            meta: "Planavimas · 2 min.",
+            meta: "Planavimas · 3 min.",
             title: "Transporto planavimas: kaip sumažinti tuščius kilometrus ir prastovas?",
-            text: "Kaip planuoti visą ratą ir suderinti reisus su remontais.",
+            text: "Kaip vertinti visą ratą, laukimą ir kitą krovinį.",
             href: "/lt/ziniu-centras/transporto-planavimas-tusti-kilometrai/",
           },
           {
@@ -85,9 +91,9 @@ export const page: Page = {
               width: 419,
               height: 230,
             },
-            meta: "Skaitmenizavimas · 2 min.",
+            meta: "Skaitmenizavimas · 3 min.",
             title: "Kaip skaitmenizuoti mažą transporto įmonę: nuo Excel iki TMS",
-            text: "Nuo ko pradėti, kokia tvarka pereiti ir kokių klaidų vengti.",
+            text: "Procesas, atsakomybės, duomenys ir diegimo sėkmės ženklai.",
             href: "/lt/ziniu-centras/kaip-skaitmenizuoti-transporto-imone/",
           },
           {
@@ -97,9 +103,9 @@ export const page: Page = {
               width: 419,
               height: 230,
             },
-            meta: "Transporto parkas · 2 min.",
+            meta: "Transporto parkas · 3 min.",
             title: "Kaip organizuoti vilkikų remontus ir techninę priežiūrą?",
-            text: "Registravimas, planavimas, atsakomybės ir išlaidos.",
+            text: "Saugumas, planavimas, prastovos, istorija ir sąnaudos.",
             href: "/lt/ziniu-centras/kaip-organizuoti-vilkiku-remontus/",
           },
           {
@@ -109,9 +115,9 @@ export const page: Page = {
               width: 419,
               height: 230,
             },
-            meta: "Pelningumas · 2 min.",
+            meta: "Pelningumas · 3 min.",
             title: "Kaip įvertinti reiso pelningumą?",
-            text: "Formulė, sąnaudos ir skaičiavimo pavyzdys.",
+            text: "Formulė, pavyzdys, uždarbis per dieną ir visos įmonės vaizdas.",
             href: "/lt/ziniu-centras/kaip-ivertinti-reiso-pelninguma/",
           },
         ],

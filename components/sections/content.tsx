@@ -1,6 +1,6 @@
 import type {
   ColumnsSection, CtaSection, FaqSection, FlowSection, QuestionsSection, QuoteSection, RelatedSection,
-  RowsSection, SplitSection, StatusesSection, StepsSection, TableSection,
+  RowsSection, SplitSection, StatusesSection, StepsSection, TableSection, TeamSection,
 } from "@/content/types";
 import { Fragment } from "react";
 import { Actions } from "@/components/ui/Button";
@@ -162,6 +162,30 @@ export function Questions({ section }: { section: QuestionsSection }) {
         ))}
       </div>
       <p className={styles.note}>{section.note}</p>
+    </Section>
+  );
+}
+
+export function Team({ section }: { section: TeamSection }) {
+  return (
+    <Section tone={section.tone}>
+      <SectionHeading title={section.title} lead={section.lead} />
+      <ul className={styles.team}>
+        {section.people.map((person) => (
+          <li key={person.name}>
+            {person.image ? (
+              <Picture image={person.image} />
+            ) : (
+              <span className={styles.initials} aria-hidden="true">{person.initials}</span>
+            )}
+            <div>
+              <h3>{person.name}</h3>
+              <p className={styles.role}>{person.role}</p>
+              <p>{person.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }

@@ -1,12 +1,12 @@
 import type { Media } from "@/content/types";
 import { Icon } from "@/components/ui/Icon";
 import { Picture } from "@/components/ui/Picture";
-import { SmartLink } from "@/components/ui/SmartLink";
 import { ChatScene } from "@/components/scene/ChatScene";
 import { processScenes } from "@/components/scene/processScenes";
 import { RepairScene } from "@/components/scene/RepairScene";
 import { ScanScene } from "@/components/scene/ScanScene";
 import { SystemsScene } from "@/components/scene/SystemsScene";
+import { AiFlow } from "./AiFlow";
 import { Calculator } from "./Calculator";
 import { IntegrationMap } from "./examples";
 import { Video } from "./Video";
@@ -33,22 +33,8 @@ export function MediaBlock({ media, eager }: Props) {
       return <ScanScene scene={media.scene} />;
     case "systemsScene":
       return <SystemsScene scene={media.scene} />;
-    case "links":
-      return (
-        <ul className={styles.links}>
-          {media.items.map((item) => (
-            <li key={item.href}>
-              <SmartLink href={item.href} data-tone="white" data-lift>
-                <span>
-                  {item.label}
-                  <strong>{item.text}</strong>
-                </span>
-                <Icon name="arrow" size={24} />
-              </SmartLink>
-            </li>
-          ))}
-        </ul>
-      );
+    case "aiFlow":
+      return <AiFlow flow={media.flow} />;
     default:
       return (
         <figure className={styles.figure}>

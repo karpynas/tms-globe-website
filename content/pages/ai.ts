@@ -16,40 +16,92 @@ export const page: Page = {
         { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "secondary" },
       ],
       media: {
-        kind: "links",
-        items: [
-          {
-            label: "Užsakymai iš klientų laiškų ir dokumentų",
-            href: "/lt/ai/uzsakymu-nuskaitymas/",
-            text: "AI užsakymų nuskaitymas",
-          },
-          {
-            label: "Klausimai apie savo įmonės duomenis",
-            href: "/lt/ai/mcp/",
-            text: "AI analitika",
-          },
-          {
-            label: "Darbas, kurį dabar kartojate rankomis",
-            href: "#automatizavimas",
-            text: "Individualus automatizavimas",
-          },
-        ],
+        kind: "aiFlow",
+        flow: {
+          label:
+            "Galimos eigos pavyzdys: duomenys iš kliento dokumento perkeliami į užsakymą, darbuotojas juos patikrina, reisas įtraukiamas į planą, o jo pajamos ir sąnaudos matomos analizėje.",
+          document: { title: "Kliento dokumentas", lines: ["Vilnius – Hamburgas", "01-11, 08:00", "13 t, 13,6 LDM"] },
+          order: { title: "Užsakymas", rows: ["Maršrutas", "Pakrovimas", "Krovinys"], check: "Patikrina darbuotojas" },
+          plan: { title: "Reisų planas", trip: "Vilnius – Hamburgas" },
+          analysis: { title: "Reiso rezultatas", rows: ["Pajamos", "Sąnaudos", "Skirtumas"] },
+          note: "Galimos eigos pavyzdys. Ką automatizuoti jūsų įmonėje, sutariame individualiai.",
+          pause: "Sustabdyti judesį",
+        },
       },
     },
     {
-      type: "cards",
+      type: "table",
+      id: "automatizavimas",
+      widths: [500, 748],
       tone: "white",
-      title: "Dvi AI galimybės TMS Globe sistemoje",
+      title: "Kur AI gali padėti transporto įmonei",
+      lead: "Šiose srityse sprendimus pritaikome individualiai, taip pat ir įmonėms, kurios naudoja kitą TMS ar kelias atskiras programas.",
+      columns: ["Kryptis", "Ką galima palengvinti"],
+      rows: [
+        {
+          title: "Transporto užsakymų ir dokumentų automatizavimas",
+          cells: ["Duomenys iš laiškų ir dokumentų perkeliami be perrašymo, o trūkstama informacija pastebima iškart."],
+        },
+        {
+          title: "Krovinių pasirinkimo ir kainų vertinimas",
+          cells: ["Siūloma kaina palyginama su ankstesniais reisais ir numatomomis sąnaudomis, kol krovinys dar nepriimtas."],
+        },
+        {
+          title: "Reisų planavimas ir transporto panaudojimas",
+          cells: ["Viename vaizde matyti laisvi vilkikai, tušti kilometrai ir tai, kaip krovinys dera su kitu pakrovimu."],
+        },
+        {
+          title: "Vairuotojų bei transporto parko valdymas",
+          cells: ["Dokumentų galiojimas, darbo laikas, remontai ir priežiūra tikrinami iš anksto, o ne prieš pat reisą."],
+        },
+        {
+          title: "Pasikartojančių administracinių užduočių automatizavimas",
+          cells: ["Būsenų atnaujinimas, atsakymų klientams juodraščiai ir nuolatinės suvestinės parengiami be rankinio darbo."],
+        },
+        {
+          title: "Duomenų analizė ir pagalba priimant sprendimus",
+          cells: ["Klientai, kryptys ir sąnaudos palyginami pagal laikotarpius, kad sprendimas remtųsi skaičiais."],
+        },
+      ],
+    },
+    {
+      type: "steps",
+      tone: "dark",
+      title: "Individualių AI sprendimų analizė, kūrimas ir diegimas",
+      lead: "Ne kiekvienam darbui reikia AI. Kartais pakanka paprastos taisyklės arba tvarkingesnio proceso, todėl pradedame nuo analizės.",
+      items: [
+        {
+          title: "Analizuojame darbą",
+          text: "Išsiaiškiname, kas kartojasi, kiek tai užima laiko ir kokiomis programomis naudojatės.",
+        },
+        {
+          title: "Įvertiname galimybes",
+          text: "Patikriname, kokie duomenys pasiekiami, kur reikia AI ir ar nauda atperka darbą.",
+        },
+        {
+          title: "Kuriame ir bandome",
+          text: "Pradedame nuo vieno darbo ir jūsų pavyzdžių. Rezultatą tikrina jūsų darbuotojai.",
+        },
+        {
+          title: "Įdiegiame",
+          text: "Įtraukiame sprendimą į kasdienę eigą, apmokome žmones ir pagal pastabas tobuliname.",
+        },
+      ],
+      link: { label: "Diegimas ir individualūs sprendimai", href: "/lt/paslaugos/diegimas/" },
+    },
+    {
+      type: "cards",
+      tone: "gray",
+      title: "AI funkcijos TMS Globe sistemoje",
       size: "large",
-      lead: "Jas įjungiame įmonėms, kurioms jų reikia.",
+      lead: "Šios dvi funkcijos jau sukurtos. Jas įjungiame TMS Globe naudotojams, kuriems jų reikia.",
       items: [
         {
           tag: "Užsakymams suvesti",
           title: "AI užsakymų nuskaitymas",
           text: "Iš kliento atsiųsto dokumento į užsakymo formą perkeliami adresai, datos ir krovinys.",
           points: [
-            "Tinka, kai klientai užsakymus siunčia skirtingais formatais",
-            "Vadybininkas tikrina, o ne perrašo",
+            "Klientai siunčia savo įprastus dokumentus",
             "Be patvirtinimo užsakymas nesukuriamas",
           ],
           link: { label: "Kaip vyksta nuskaitymas", href: "/lt/ai/uzsakymu-nuskaitymas/" },
@@ -59,7 +111,6 @@ export const page: Page = {
           title: "AI analitika",
           text: "Savo AI asistento klausiate apie klientus, reisus, išlaidas ir remontus.",
           points: [
-            "Tinka klausimams, kuriems nėra paruoštos ataskaitos",
             "Atsakymas remiasi jūsų įmonės TMS duomenimis",
             "Duomenys tik skaitomi, nieko pakeisti negalima",
           ],
@@ -69,122 +120,27 @@ export const page: Page = {
       columns: 2,
     },
     {
-      type: "table",
-      id: "automatizavimas",
-      widths: [300, 548, 400],
-      tone: "gray",
-      title: "Ką dar galima automatizuoti",
-      lead: "Šiose srityse sprendimus kuriame individualiai. Jų apimtis priklauso nuo jūsų procesų ir turimų duomenų.",
-      columns: ["Sritis", "Koks darbas palengvinamas", "Praktinė nauda"],
-      rows: [
-        {
-          title: "Užsakymai ir dokumentai",
-          cells: [
-            "Duomenų perkėlimas iš laiškų ir dokumentų, trūkstamos informacijos patikra",
-            "Mažiau rankinio suvedimo",
-          ],
-        },
-        {
-          title: "Kainos ir kroviniai",
-          cells: [
-            "Pasiūlytos kainos palyginimas su ankstesniais reisais ir numatomomis sąnaudomis",
-            "Lengviau nuspręsti, kurį krovinį priimti",
-          ],
-        },
-        {
-          title: "Reisai ir užimtumas",
-          cells: [
-            "Laisvų vilkikų, tuščių kilometrų ir numatomo reiso rezultato vertinimas",
-            "Mažiau prastovų ir tuščių kilometrų",
-          ],
-        },
-        {
-          title: "Vairuotojai ir transporto parkas",
-          cells: [
-            "Dokumentų datų, darbo laiko, remontų ir priežiūros stebėjimas",
-            "Apie problemą sužinote prieš reisą",
-          ],
-        },
-        {
-          title: "Vadybininko užduotys",
-          cells: [
-            "Būsenų atnaujinimas, atsakymai klientams, pasikartojančios suvestinės",
-            "Daugiau laiko klientams ir vežėjams",
-          ],
-        },
-        {
-          title: "Veiklos analizė",
-          cells: [
-            "Klientų, krypčių ir sąnaudų palyginimas pagal laikotarpius",
-            "Sprendimai remiasi duomenimis",
-          ],
-        },
-      ],
-    },
-    {
-      type: "steps",
-      tone: "dark",
-      title: "Nuo ko pradedame",
-      lead: "Individualų sprendimą galime aptarti ir tada, kai naudojate kitą TMS.",
-      items: [
-        {
-          title: "Parodote darbą",
-          text: "Papasakojate, kas kartojasi kasdien ir kokiomis programomis naudojatės.",
-        },
-        {
-          title: "Įvertiname",
-          text: "Patikriname, kokie duomenys pasiekiami ir ar užduočiai apskritai reikia AI.",
-        },
-        {
-          title: "Suderiname apimtį",
-          text: "Sutariame, ką sprendimas atliks, kas tikrins rezultatą ir kiek tai kainuos.",
-        },
-        {
-          title: "Išbandome",
-          text: "Pradedame nuo vieno darbo ir jūsų pavyzdžių, tada plečiame.",
-        },
-      ],
-      link: { label: "Diegimas ir individualūs sprendimai", href: "/lt/paslaugos/diegimas/" },
-    },
-    {
       type: "faq",
       title: "Dažni klausimai",
       items: [
         {
           question: "Ar galite padėti, jei naudojame ne TMS Globe?",
-          answer: "Taip, individualų automatizavimo sprendimą galime aptarti ir su kitos TMS naudotojais. Pirmiausia įvertiname, kokius duomenis jūsų sistema leidžia pasiekti.",
+          answer: "Taip. Individualius sprendimus aptariame ir su įmonėmis, kurios naudoja kitą sistemą. Pirmiausia įvertiname, kokius duomenis ji leidžia pasiekti, todėl konkretaus sprendimo iš anksto nežadame.",
         },
         {
           question: "Ar AI sprendimus priima už darbuotoją?",
           answer: "Ne. AI parengia duomenis arba atsakymą, o sprendimą priima žmogus. Pavyzdžiui, nuskaitytą užsakymą patvirtina vadybininkas.",
         },
         {
-          question: "Kiek kainuoja AI galimybės?",
-          answer: "AI naudojimas turi atskirų sąnaudų, todėl sąlygas suderiname atskirai nuo sistemos kainos.",
+          question: "Kuo AI skiriasi nuo įprasto automatizavimo?",
+          answer: "Įprastas automatizavimas veikia pagal aiškią taisyklę, pavyzdžiui, primena apie artėjantį terminą. AI naudingas ten, kur taisyklės nepakanka: skirtingiems dokumentams skaityti ar laisvai užduotiems klausimams atsakyti.",
+        },
+        {
+          question: "Kiek tai kainuoja?",
+          answer: "Pirmoji konsultacija nemokama. Analizės, kūrimo ir AI funkcijų kainą suderiname pagal apimtį, prieš pradėdami darbą.",
         },
       ],
       link: { label: "Susisiekti", href: "/lt/kontaktai/" },
-    },
-    {
-      type: "related",
-      title: "Susiję puslapiai",
-      items: [
-        {
-          title: "Užsakymų valdymas",
-          text: "Kur patenka nuskaitytas užsakymas",
-          href: "/lt/tms-sistema/uzsakymu-valdymas/",
-        },
-        {
-          title: "Finansai ir pelningumas",
-          text: "Kokias ataskaitas sistema parengia pati",
-          href: "/lt/tms-sistema/finansai-ir-pelningumas/",
-        },
-        {
-          title: "Procesų analizė",
-          text: "Kaip randame darbą, kurį verta automatizuoti",
-          href: "/lt/paslaugos/procesu-analize/",
-        },
-      ],
     },
     {
       type: "cta",

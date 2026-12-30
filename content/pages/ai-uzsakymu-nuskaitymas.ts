@@ -31,80 +31,62 @@ export const page: Page = {
             { name: "Patikra", text: "Vadybininkas patikrina ir papildo, ko trūksta." },
             { name: "Patvirtinimas", text: "Patvirtinate, ir užsakymas sukurtas." },
           ],
+          note: "Demonstraciniai duomenys",
         },
       },
     },
     {
       type: "steps",
       tone: "white",
-      title: "Nuo kliento dokumento iki užsakymo sistemoje",
-      lead: "Kiekvienas klientas užsakymą siunčia savo formatu. Nuskaitymas pakeičia perrašymą, bet ne vadybininko sprendimą.",
+      title: "Nuo gauto dokumento iki patvirtinto užsakymo",
       items: [
-        { title: "Gaunamas dokumentas", text: "Klientas atsiunčia užsakymą el. paštu, o jūs laišką persiunčiate į TMS Globe." },
+        { title: "Persiunčiate laišką", text: "Klientas dokumentą siunčia kaip įprasta, o jūs laišką persiunčiate į TMS Globe." },
+        { title: "AI užpildo laukus", text: "Adresai, datos, svoris ir krovimo metrai perkeliami į užsakymo formą." },
         {
-          title: "AI išskiria duomenis",
-          text: "Adresai, datos ir krovinio duomenys perkeliami į užsakymo formą.",
+          title: "Vadybininkas patikrina",
+          text: "Laukus mato šalia dokumento, pataiso netikslumus ir įrašo, ko trūksta.",
         },
-        {
-          title: "Vadybininkas tikrina",
-          text: "Užpildytus laukus mato šalia gauto dokumento, juos pataiso ir papildo.",
-        },
-        {
-          title: "Sukuriamas užsakymas",
-          text: "Patvirtinti duomenys tampa kliento užsakymu, kurį galima planuoti.",
-        },
+        { title: "Vadybininkas patvirtina", text: "Tik tada sukuriamas kliento užsakymas, kurį galima planuoti." },
       ],
     },
     {
       type: "table",
       widths: [330, 430, 488],
       tone: "gray",
-      title: "Pavyzdys: ko nereikia perrašyti ir ką verta patikrinti",
+      title: "Ką verta patikrinti prieš patvirtinant",
       columns: ["Dokumente parašyta", "Perkeliama į užsakymą", "Ką patikrina vadybininkas"],
       rows: [
         {
           title: "„Vilnius, 01.11, 8–10 val.“",
-          cells: [
-            "Pakrovimas sausio 11 d., 08:00–10:00",
-            "Ar data suprasta teisingai: sausio 11-oji, ne lapkričio 1-oji",
-          ],
+          cells: ["Pakrovimas sausio 11 d., 08:00–10:00", "Ar data suprasta teisingai: sausio 11-oji, ne lapkričio 1-oji"],
         },
         {
-          title: "„Hamburgas, 01.13, 7–12 val.“",
-          cells: ["Iškrovimas sausio 13 d., 07:00–12:00", "Ar tai tas kliento sandėlis, į kurį vežate"],
+          title: "„13 t, 13,6 LDM“",
+          cells: ["Svoris 13 t, krovimo metrai 13,6", "Ar krovinys telpa į numatytą puspriekabę"],
         },
         {
-          title: "„13 t, 13,6 krovimo metro“",
-          cells: ["Svoris ir krovimo metrai", "Ar krovinys telpa į numatytą puspriekabę"],
-        },
-        {
-          title: "Kaina dokumente nenurodyta",
-          cells: ["Nėra ką perkelti", "Įrašo su klientu sutartą kainą"],
+          title: "Kaina nenurodyta",
+          cells: ["Laukas lieka tuščias", "Įrašo su klientu sutartą kainą"],
         },
       ],
-      note: "Jei klientas neatpažįstamas, jį pasirenka vadybininkas.",
+      note: "Pavyzdyje – demonstraciniai duomenys.",
     },
     {
-      type: "rows",
+      type: "columns",
       tone: "dark",
-      title: "Kada nuskaitymas jums padės",
+      title: "Kada nuskaitymas naudingas",
       items: [
         {
           title: "Daug skirtingų klientų",
           text: "Didžiausia nauda ten, kur užsakymai ateina skirtingais formatais ir kasdien perrašomi rankomis.",
         },
         {
-          title: "Pasikartojantys užsakymai",
+          title: "Mažai vienodų reisų",
           text: "Jei maršrutas ir krovinys tie patys, greičiau nukopijuoti ankstesnį užsakymą. AI tam nereikia.",
-          link: { label: "Užsakymų valdymas", href: "/lt/tms-sistema/uzsakymu-valdymas/" },
         },
         {
-          title: "Jūsų dokumentai",
-          text: "Atsiųskite kelis tipinius pavyzdžius. Patikriname, ar jų formatas tinka.",
-        },
-        {
-          title: "Prieiga",
-          text: "Nuskaitymą įjungiame įmonėms, kurioms jo reikia. Sąlygas suderiname iš anksto.",
+          title: "Patikrinti dokumentai",
+          text: "Prieš įjungdami peržiūrime kelis jūsų dokumentų pavyzdžius ir suderiname sąlygas.",
         },
       ],
     },
@@ -115,10 +97,6 @@ export const page: Page = {
         {
           question: "Ką daryti, jei AI suklydo?",
           answer: "Vadybininkas pataiso lauką prieš patvirtindamas užsakymą. Kol jis nepatvirtino, užsakymo sistemoje nėra.",
-        },
-        {
-          question: "Kada galėsime naudotis?",
-          answer: "Kai patikrinsime jūsų dokumentų pavyzdžius ir suderinsime sąlygas, įjungsime funkciją jūsų įmonei.",
         },
         {
           question: "Ar reikia keisti, kaip klientai siunčia užsakymus?",
