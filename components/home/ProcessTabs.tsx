@@ -1,50 +1,18 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import type { HomeContent, ProcessMedia } from "@/content/types";
-import { ReportCard } from "@/components/media/ReportCard";
+import type { HomeContent } from "@/content/types";
+import { DocumentScene } from "@/components/scene/DocumentScene";
 import { DriveScene } from "@/components/scene/DriveScene";
+import { InvoiceScene } from "@/components/scene/InvoiceScene";
 import { OrderScene } from "@/components/scene/OrderScene";
 import { PlanScene } from "@/components/scene/PlanScene";
+import { ProfitScene } from "@/components/scene/ProfitScene";
 import { Icon } from "@/components/ui/Icon";
-import { Picture } from "@/components/ui/Picture";
 import { TextLink } from "@/components/ui/TextLink";
 import styles from "./process.module.css";
 
-const scenes = { order: OrderScene, plan: PlanScene, drive: DriveScene };
-
-function StepMedia({ media }: { media: ProcessMedia }) {
-  switch (media.kind) {
-    case "scene": {
-      const Scene = scenes[media.name];
-      return <Scene scene={media.scene} />;
-    }
-    case "report":
-      return <ReportCard report={media.report} />;
-    case "documents":
-      return (
-        <>
-          <Picture image={media.image} />
-          <div className={styles.files}>
-            <p>{media.title}</p>
-            <ul>
-              {media.items.map((item) => (
-                <li key={item.title}>
-                  <Icon name="purchases" size={24} />
-                  <div>
-                    <strong>{item.title}</strong>
-                    {item.text}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </>
-      );
-    default:
-      return <Picture image={media.image} />;
-  }
-}
+const scenes = { order: OrderScene, plan: PlanScene, drive: DriveScene, documents: DocumentScene, invoice: InvoiceScene, profit: ProfitScene };
 
 /** Darbo eigos skirtukai: valdomi pele ir rodyklių klavišais. */
 export function ProcessTabs({ steps }: { steps: HomeContent["process"]["steps"] }) {
@@ -88,25 +56,28 @@ export function ProcessTabs({ steps }: { steps: HomeContent["process"]["steps"] 
           </button>
         ))}
       </div>
-      {steps.map((step, index) => (
-        <div
-          key={step.title}
-          className={styles.panel}
-          role="tabpanel"
-          id={`${id}-panel-${index}`}
-          aria-labelledby={`${id}-tab-${index}`}
-          hidden={active !== index}
-        >
-          <div className={styles.text}>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-            <TextLink link={step.link} />
+      {steps.map((step, index) => {
+        const Scene = scenes[step.media.name];
+        return (
+          <div
+            key={step.title}
+            className={styles.panel}
+            role="tabpanel"
+            id={`${id}-panel-${index}`}
+            aria-labelledby={`${id}-tab-${index}`}
+            hidden={active !== index}
+          >
+            <div className={styles.text}>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+              <TextLink link={step.link} />
+            </div>
+            <div className={styles.media}>
+              <Scene scene={step.media.scene} />
+            </div>
           </div>
-          <div className={styles.media} data-kind={step.media.kind}>
-            <StepMedia media={step.media} />
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

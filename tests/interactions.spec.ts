@@ -238,6 +238,9 @@ const scenes = [
   { name: "užsakymas", path: "/lt/", scene: 1, step: 3, text: "108.69 EUR", tab: "Užsakymas", results: ["tolls"] },
   { name: "planavimas", path: "/lt/", scene: 2, step: 3, text: "Rašyti komentarą", tab: "Planavimas", results: ["planned", "comments", "comment"] },
   { name: "vykdymas", path: "/lt/", scene: 3, step: 3, text: "Užsakymas #R27010020", tab: "Vykdymas", results: ["chat", "answer", "cmr"] },
+  { name: "dokumentai", path: "/lt/", scene: 4, step: 2, text: "Eksporto deklaracija", tab: "Dokumentai", results: ["target", "files", "file2"] },
+  { name: "sąskaita", path: "/lt/", scene: 5, step: 3, text: "Mokėjimo terminas", tab: "Sąskaita", results: ["sent", "mail", "attachment1"] },
+  { name: "pelningumas", path: "/lt/", scene: 6, step: 2, text: "Kelių ir kitos išlaidos", tab: "Pelningumas", results: ["incomeRow", "result"] },
   { name: "nuskaitymas", path: "/lt/ai/uzsakymu-nuskaitymas/", scene: 0, step: 3, text: "Patvirtinti kaip kliento užsakymą" },
   { name: "AI pokalbis", path: "/lt/ai/mcp/", scene: 0, step: 3, text: "FR57" },
 ];

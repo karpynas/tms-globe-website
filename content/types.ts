@@ -194,19 +194,13 @@ export type Section =
 export type PageMeta = { path: string; title: string; description: string };
 export type Page = PageMeta & { sections: Section[] };
 
-export type ProcessMedia =
-  | { kind: "screen" | "inset" | "sheet"; image: ImageRef }
-  | { kind: "documents"; image: ImageRef; title: string; items: { title: string; text: string }[] }
-  | { kind: "report"; report: Report }
-  | { kind: "scene"; name: "order" | "plan" | "drive"; scene: SceneText };
-
 export type HomeContent = {
   hero: { title: string; lead: string; actions: ButtonAction[]; scene: SceneText; association: string };
   clients: { title: string };
   audience: Heading & { items: (Card & { icon: IconName })[] };
   process: Heading & {
     link: LinkRef;
-    steps: { icon: IconName; title: string; text: string; link: LinkRef; media: ProcessMedia }[];
+    steps: { icon: IconName; title: string; text: string; link: LinkRef; media: { name: "order" | "plan" | "drive" | "documents" | "invoice" | "profit"; scene: SceneText } }[];
     moreTitle: string;
     more: LinkRef[];
   };

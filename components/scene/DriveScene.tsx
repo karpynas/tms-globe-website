@@ -2,28 +2,16 @@
 
 import type { SceneText } from "@/content/types";
 import styles from "./drive.module.css";
+import list from "./list.module.css";
 import { RouteMap } from "./RouteMap";
 import { type PaintArgs, ScenePlayer } from "./ScenePlayer";
 import { Shape } from "./Shape";
+import { Check, setStatus, Status, System, SystemList, transportHeads, transportOrders, TwoLines } from "./SystemList";
 import { type Frame, type SceneLayout, valuesAt } from "./timeline";
 import ui from "./ui.module.css";
 
 /* Demonstraciniai duomenys: tęsiamas „Planavimo“ skirtuko reisas.
    Būsenų seka – kaip sistemoje: pakrovus „Pakrautas“, iškrovus „Iškrautas“, gavus CMR „Baigtas“. */
-const orders = [
-  { code: "R27010020", from: "3542 Utrecht, Nyderlandai", load: ["2027-01-14", "FIX 08:00"], to: "30419 Hannover, Vokietija", unload: ["2027-01-15", "FIX 08:00"], status: "new", truck: "DEM103/SEM103" },
-  { code: "R27010012", from: "52367 Kaunas, Lietuva", load: ["2027-01-13", "08:00 - 12:00"], to: "85748 München, Vokietija", unload: ["2027-01-15", "10:00 - 14:00"], status: "loaded", truck: "DEM101/SEM101" },
-  { code: "R27010011", from: "02241 Vilnius, Lietuva", load: ["2027-01-12", "10:00 - 14:00"], to: "198 00 Praha, Čekija", unload: ["2027-01-14", "10:00 - 14:00"], status: "unloaded", truck: "DEM104/SEM104" },
-  { code: "R27010010", from: "02241 Vilnius, Lietuva", load: ["2027-01-11", "08:00 - 12:00"], to: "3011 Rotterdam, Nyderlandai", unload: ["2027-01-13", "10:00 - 14:00"], status: "completed", truck: "DEM103/SEM103" },
-  { code: "R27010009", from: "198 00 Praha, Čekija", load: ["2027-01-10", "10:00 - 14:00"], to: "02241 Vilnius, Lietuva", unload: ["2027-01-12", "08:00 - 12:00"], status: "completed", truck: "DEM102/SEM102" },
-];
-const statuses: Record<string, string> = {
-  new: "Naujas",
-  approved: "Patvirtintas",
-  loaded: "Pakrautas",
-  unloaded: "Iškrautas",
-  completed: "Baigtas",
-};
 const stopStatuses: Record<string, string> = { planned: "Suplanuotas", progress: "Vykdomas", arrived: "Atvyko", completed: "Baigtas" };
 const stops = [
   { title: "Pasikrovimas", address: "Industrieweg 12, 3542 Utrecht", date: "2027-01-14, FIX 08:00" },
@@ -56,22 +44,22 @@ const typed = (text: string, time: number, from: number, to: number) =>
 
 function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
   const within = (from: number, to: number) => time > from && time < to;
-  const status = (part: string, key: string, texts: Record<string, string>) => {
+  const stopStatus = (part: string, key: string) => {
     parts[part].dataset.status = key;
-    parts[part].textContent = texts[key];
+    parts[part].textContent = stopStatuses[key];
   };
 
   show("check", time > 2.2);
   show("row", time > 2.2);
   show("send", time > 2.4);
-  status("listStatus", time > 3.7 ? "approved" : "new", statuses);
+  setStatus(parts.listStatus, time > 3.7 ? "approved" : "new");
 
   show("wash", time > 4.9);
   show("card", time > 4.9);
   const order = time > 24.8 ? "completed" : time > 23.2 ? "unloaded" : time > 8.5 ? "loaded" : "approved";
-  status("order", order, statuses);
-  status("stop0", time > 8.3 ? "completed" : time > 6.9 ? "arrived" : "progress", stopStatuses);
-  status("stop1", time > 23 ? "completed" : time > 22.2 ? "arrived" : time > 9.9 ? "progress" : "planned", stopStatuses);
+  setStatus(parts.order, order);
+  stopStatus("stop0", time > 8.3 ? "completed" : time > 6.9 ? "arrived" : "progress");
+  stopStatus("stop1", time > 23 ? "completed" : time > 22.2 ? "arrived" : time > 9.9 ? "progress" : "planned");
 
   // Vairuotojo įrenginys: pasikrovimas, o kelionės gale – išsikrovimas.
   const unloading = time > 12;
@@ -116,44 +104,36 @@ function Pin({ x, y, name }: { x: number; y: number; name: "pin" | "pinDown" }) 
 
 function List() {
   return (
-    <div className={styles.world} data-part="world">
-      <div className={styles.menu}>
-        {["Pagrindinis", "Užsakymai", "Pervežimai", "Finansai", "Vairuotojų veikla", "Remontai", "Ataskaitos", "Nustatymai"].map((item) => (
-          <span key={item}>{item}</span>
-        ))}
-      </div>
-      <div className={styles.search}>Ieškoti</div>
-      <div className={styles.button} style={{ left: 214, width: 84 }}>Filtras</div>
-      <div className={`${styles.button} ${styles.send}`} data-part="send" style={{ left: 310, width: 214 }}>Išsiųsti užduotį vairuotojui</div>
-      <div className={styles.table}>
-        <div className={styles.heads}>
-          {["", "Vidinis kodas", "Pakrovimo vieta", "Pakrovimo data", "Iškrovimo vieta", "Iškrovimo data", "Būsena", "Vilkikas"].map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
-        {orders.map((order, i) => (
-          <div key={order.code} className={styles.row} data-part={i ? undefined : "row"}>
-            <i data-part={i ? undefined : "check"}><Shape name="check" size={11} color="#fff" /></i>
-            <span>{order.code}</span>
-            <span>{order.from}</span>
-            <span>{order.load[0]}<br />{order.load[1]}</span>
-            <span>{order.to}</span>
-            <span>{order.unload[0]}<br />{order.unload[1]}</span>
-            <b className={styles.status} data-status={order.status} data-part={i ? undefined : "listStatus"}>{statuses[order.status]}</b>
-            <span>{order.truck}</span>
-          </div>
-        ))}
-      </div>
-    </div>
+    <System page="Pervežimai">
+      <SystemList
+        action={{ label: "Išsiųsti užduotį vairuotojui", width: 214, part: "send" }}
+        columns="20px 86px 172px 104px 180px 104px 98px 120px"
+        heads={[...transportHeads, "Vilkikas"]}
+        rows={transportOrders.map((order, i) => ({
+          key: order.code,
+          part: i ? undefined : "row",
+          cells: [
+            <Check key="check" part={i ? undefined : "check"} />,
+            order.code,
+            order.from,
+            <span key="load"><TwoLines lines={order.load} /></span>,
+            order.to,
+            <span key="unload"><TwoLines lines={order.unload} /></span>,
+            <Status key="status" name={order.status} part={i ? undefined : "listStatus"} />,
+            order.truck,
+          ],
+        }))}
+      />
+    </System>
   );
 }
 
 function OrderCard() {
   return (
-    <div className={styles.card} data-part="card">
+    <div className={`${ui.window} ${styles.card}`} data-part="card">
       <p>
         <strong>Užsakymas #R27010020</strong>
-        <b className={styles.status} data-status="approved" data-part="order">Patvirtintas</b>
+        <Status name="approved" part="order" />
         <span>DEM103 / SEM103</span>
         <i data-part="chatIcon"><Shape name="chat" size={16} /></i>
       </p>
@@ -172,7 +152,7 @@ function OrderCard() {
         {stops.map((stop, i) => (
           <div key={stop.title}>
             <span>{stop.title}</span>
-            <b className={styles.status} data-status="planned" data-part={`stop${i}`}>Suplanuotas</b>
+            <b className={list.status} data-status="planned" data-part={`stop${i}`}>Suplanuotas</b>
             <strong>{stop.address}</strong>
             {stop.date}
           </div>

@@ -1,173 +1,4 @@
-/* Spalvos ir dalys – iš sistemos pervežimo užsakymų sąrašo ir užsakymo lango. */
-.world {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 980px;
-  height: 720px;
-  font-size: 13px;
-  line-height: 18px;
-  transform: scale(0.878);
-  transform-origin: 0 0;
-}
-.menu {
-  position: absolute;
-  inset: 0 0 auto;
-  display: flex;
-  gap: 30px;
-  height: 44px;
-  padding: 11px 20px;
-  color: #b9bfe6;
-  background: #0d1666;
-  line-height: 20px;
-}
-.menu span:nth-child(3) {
-  color: #fff;
-  border-bottom: 2px solid #285aff;
-}
-.search,
-.button {
-  position: absolute;
-  top: 58px;
-  height: 36px;
-  color: #fff;
-  background: #285aff;
-  border-radius: 6px;
-  font-weight: 500;
-  line-height: 36px;
-  text-align: center;
-}
-.search {
-  left: 14px;
-  width: 190px;
-  padding-left: 14px;
-  color: #666b93;
-  background: #fff;
-  font-weight: 400;
-  text-align: left;
-}
-.send {
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.table {
-  position: absolute;
-  top: 106px;
-  left: 0;
-  width: 980px;
-  height: 640px;
-  background: #fff;
-  border-radius: 14px 14px 0 0;
-}
-.heads,
-.row {
-  display: grid;
-  grid-template-columns: 20px 86px 172px 104px 180px 104px 98px 120px;
-  align-items: center;
-  gap: 9px;
-  height: 42px;
-  padding: 0 20px;
-  font-weight: 500;
-}
-.row {
-  height: 60px;
-  font-weight: 400;
-  transition: background-color 0.3s;
-}
-.row:nth-child(even) {
-  background: #f3f3f7;
-}
-.row[data-on] {
-  background: #e9eeff;
-}
-.row > i {
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  background: #fff;
-  border: 1.5px solid #9ea2c2;
-  border-radius: 4px;
-}
-.row > i svg {
-  opacity: 0;
-}
-.row > i[data-on] {
-  background: #285aff;
-  border-color: #285aff;
-}
-.row > i[data-on] svg {
-  opacity: 1;
-}
-
-.status {
-  display: inline-block;
-  width: 98px;
-  color: #fff;
-  background: #929292;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 26px;
-  text-align: center;
-  transition: background-color 0.35s;
-}
-.status[data-status="approved"],
-.status[data-status="progress"] {
-  background: #5b83f5;
-}
-.status[data-status="loaded"] {
-  color: #0d1666;
-  background: #ead252;
-}
-.status[data-status="arrived"],
-.status[data-status="unloaded"] {
-  background: #d98a2f;
-}
-.status[data-status="completed"] {
-  background: #29c581;
-}
-
-.card {
-  position: absolute;
-  top: 16px;
-  left: 30px;
-  width: 800px;
-  height: 388px;
-  padding: 14px 22px;
-  background: #fff;
-  border: 1px solid #d9dbe7;
-  border-radius: 14px;
-  box-shadow: 0 16px 44px rgb(13 22 102 / 18%);
-  font-size: 13px;
-  opacity: 0;
-  transform: translateY(40px);
-  transition:
-    opacity 0.35s,
-    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.card[data-on] {
-  transform: none;
-}
-.card > p {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 28px;
-  margin-bottom: 10px;
-}
-.card > p strong {
-  font-size: 18px;
-  font-weight: 600;
-}
-.card > p > span {
-  margin-left: auto;
-  padding: 3px 12px;
-  border: 1px solid #0d1666;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 500;
-}
+/* Užsakymo langas, vairuotojo planšetė ir pokalbis. */
 .card > p i {
   display: grid;
   place-items: center;
@@ -215,7 +46,7 @@
   font-size: 14px;
   font-weight: 500;
 }
-.stops .status {
+.stops b {
   line-height: 24px;
 }
 .cmr {
@@ -373,31 +204,8 @@
 }
 
 @media (max-width: 767px) {
-  .card {
-    top: 8px;
-    left: 8px;
-    width: 304px;
-    height: 304px;
-    padding: 10px 12px;
-    font-size: 12px;
-  }
-  .card > p {
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .card > p strong {
-    flex: 1;
-    font-size: 14px;
-    white-space: nowrap;
-  }
-  .card > p .status {
-    width: 84px;
-  }
   .card > p i {
     margin: 0;
-  }
-  .card > p > span {
-    display: none;
   }
   .map {
     --map: 330px;
@@ -414,7 +222,7 @@
     margin-top: 2px;
     font-size: 13px;
   }
-  .stops .status {
+  .stops b {
     line-height: 20px;
   }
   .cmr {

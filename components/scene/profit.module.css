@@ -1,0 +1,278 @@
+/* Vilkiko ataskaitos forma ir ataskaita su pajamų bei išlaidų juostomis. */
+.form {
+  position: absolute;
+  top: 62px;
+  left: 20px;
+  display: grid;
+  grid-template-columns: 76px 240px 130px;
+  gap: 10px 14px;
+  align-items: center;
+  width: 720px;
+  padding: 16px 24px 22px;
+  background: #fff;
+  border-radius: 14px;
+}
+.form > strong {
+  grid-column: 1 / -1;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.form > span {
+  grid-column: 1;
+  color: #666b93;
+}
+.form > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 12px;
+  background: #f3f3f7;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  transition: border-color 0.2s;
+}
+.form > div[data-on] {
+  border-color: #285aff;
+}
+.form > div span:not([data-value]) {
+  color: #9ea2c2;
+}
+.form > div[data-select]::after {
+  width: 6px;
+  height: 6px;
+  margin-top: -4px;
+  border: solid #0d1666;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  content: "";
+}
+.save {
+  color: #fff;
+  background: #285aff;
+  border-radius: 6px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 36px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.trucks {
+  top: 248px;
+  left: 134px;
+  width: 240px;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  padding-top: 4px;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  height: 170px;
+  padding: 10px 12px;
+  background: #f3f3f7;
+  border-top: 4px solid var(--tint);
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.3s,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.group[data-on] {
+  transform: none;
+}
+.group,
+.bars i {
+  --tint: #285aff;
+}
+.group[data-tint="1"],
+.bars i[data-tint="1"] {
+  --tint: #8ea9f8;
+}
+.group[data-tint="2"],
+.bars i[data-tint="2"] {
+  --tint: #27318c;
+}
+.group[data-tint="3"],
+.bars i[data-tint="3"] {
+  --tint: #29c581;
+}
+.group > strong {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.group > div {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.group p {
+  display: flex;
+  justify-content: space-between;
+  color: #666b93;
+  font-size: 12px;
+  line-height: 23px;
+  white-space: nowrap;
+}
+.group p span {
+  color: #0d1666;
+}
+.group .sum {
+  flex-direction: column;
+  margin-top: auto;
+  line-height: 17px;
+}
+.sum b {
+  color: #0d1666;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 21px;
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: 62px 1fr 104px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+.bars > div {
+  display: flex;
+  height: 28px;
+  overflow: hidden;
+  background: #f3f3f7;
+  border-radius: 6px;
+}
+.bars i {
+  width: 0;
+  background: var(--tint);
+}
+.bars > b {
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+.income {
+  margin-top: 8px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.bars .rest {
+  flex: 1;
+  color: #0b6b41;
+  background: #cdf3e1;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 28px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.bars .rest[data-on] {
+  opacity: 1;
+}
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: 0.4s;
+}
+.result[data-on] {
+  transform: none;
+}
+.result strong {
+  padding: 5px 14px;
+  color: #0b6b41;
+  background: #cdf3e1;
+  border-radius: 8px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+@media (max-width: 767px) {
+  .form {
+    grid-template-columns: 64px 240px;
+    width: 356px;
+  }
+  .save {
+    grid-column: 1 / -1;
+    width: 140px;
+  }
+  .trucks {
+    left: 122px;
+  }
+  .groups {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 0;
+  }
+  .group {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: 29px;
+    padding: 0 10px;
+    border-top: 0;
+    border-left: 4px solid var(--tint);
+    border-radius: 6px;
+  }
+  .group > strong {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .group > div {
+    display: none;
+  }
+  .group .sum {
+    margin: 0;
+    font-size: 0;
+    line-height: 0;
+  }
+  .sum b {
+    font-size: 13px;
+  }
+  .bars {
+    grid-template-columns: 52px 1fr 88px;
+    gap: 7px;
+    margin-top: 10px;
+    font-size: 12px;
+  }
+  .bars > div {
+    height: 20px;
+  }
+  .bars .rest {
+    font-size: 0;
+  }
+  .income {
+    margin-top: 5px;
+  }
+  .result {
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 12px;
+    line-height: 15px;
+  }
+  .result strong {
+    padding: 4px 9px;
+    font-size: 15px;
+    line-height: 22px;
+    white-space: nowrap;
+  }
+}

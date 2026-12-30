@@ -1,0 +1,289 @@
+/* Sąskaitos langas, jos PDF ir laiškas klientui. */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.fields div {
+  padding: 8px 14px;
+  background: #f3f3f7;
+  border-radius: 8px;
+}
+.fields span {
+  display: block;
+  color: #666b93;
+  font-size: 12px;
+}
+.fields strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.line {
+  display: grid;
+  grid-template-columns: 1fr 70px 80px 100px;
+  align-items: center;
+  height: 50px;
+  padding: 0 14px;
+  border-bottom: 1px solid #ebecf3;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(-18px);
+  transition: 0.35s;
+}
+.line[data-on] {
+  transform: none;
+}
+.title + .line {
+  height: 28px;
+  color: #666b93;
+  font-size: 12px;
+}
+.line span:not(:first-child) {
+  text-align: right;
+}
+.line em {
+  margin-left: 8px;
+  color: #666b93;
+  font-style: normal;
+}
+.total {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 26px;
+  color: #666b93;
+  font-size: 14px;
+}
+.total b {
+  margin-left: 6px;
+  color: #0d1666;
+  font-weight: 500;
+}
+.total strong,
+.total strong b {
+  color: #285aff;
+  font-size: 20px;
+  font-weight: 600;
+}
+.total i {
+  width: 118px;
+  margin-left: auto;
+  color: #fff;
+  background: #285aff;
+  border-radius: 6px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 38px;
+  text-align: center;
+}
+
+.paper {
+  top: 14px;
+  left: 180px;
+  width: 500px;
+  height: 420px;
+  padding: 22px 28px;
+}
+.paper header > div,
+.buyer > div:last-child {
+  text-align: right;
+}
+.buyer {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0;
+  padding-top: 14px;
+  border-top: 1px solid #e4e4e8;
+}
+.printed {
+  display: grid;
+  grid-template-columns: 1fr 60px 70px 80px;
+  align-items: center;
+  padding: 8px 6px;
+  border-bottom: 1px dashed #c9c9cf;
+}
+.printed[data-head] {
+  background: #ebebee;
+  border: 0;
+}
+.printed > :not(:first-child) {
+  text-align: right;
+}
+.sums {
+  display: grid;
+  grid-template-columns: 1fr 80px;
+  gap: 5px;
+  padding: 12px 6px;
+  text-align: right;
+}
+
+.mail {
+  position: absolute;
+  top: 92px;
+  left: 260px;
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  width: 340px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #d9dbe7;
+  border-radius: 14px;
+  box-shadow: 0 16px 44px rgb(13 22 102 / 22%);
+  font-size: 14px;
+  line-height: 20px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.35s,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mail[data-on] {
+  transform: none;
+}
+.mail i {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #29c581;
+  border-radius: 50%;
+}
+.mail strong {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.mail span {
+  color: #666b93;
+}
+.mail em {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 11px 14px;
+  background: #e9eeff;
+  border-radius: 8px;
+  font-style: normal;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: 0.3s;
+}
+.mail i + strong + span + em {
+  margin-top: 18px;
+}
+.mail em[data-on] {
+  transform: none;
+}
+
+@media (max-width: 767px) {
+  .fields {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .fields div {
+    padding: 4px 8px;
+  }
+  .fields div:first-child {
+    grid-column: 1 / -1;
+  }
+  .fields span {
+    font-size: 11px;
+    line-height: 15px;
+  }
+  .fields strong {
+    font-size: 13px;
+  }
+  .title {
+    display: none;
+  }
+  .title + .line {
+    display: none;
+  }
+  .line {
+    grid-template-columns: 1fr 0 0 64px;
+    height: 44px;
+    padding: 0 4px;
+    font-size: 13px;
+    line-height: 16px;
+  }
+  .line span:nth-child(2),
+  .line span:nth-child(3) {
+    visibility: hidden;
+  }
+  .line em {
+    display: block;
+    margin: 0;
+    font-size: 12px;
+  }
+  .total {
+    justify-content: space-between;
+    margin-top: 14px;
+  }
+  .total > span:not(:nth-child(3)) {
+    display: none;
+  }
+  .total strong,
+  .total strong b {
+    font-size: 16px;
+  }
+  .total strong {
+    display: block;
+  }
+  .total strong b {
+    margin: 0;
+  }
+  .total i {
+    width: 96px;
+    margin: 0;
+    line-height: 34px;
+  }
+  .paper {
+    top: 10px;
+    left: 12px;
+    width: 296px;
+    height: 316px;
+    padding: 12px 14px;
+    font-size: 11px;
+    line-height: 15px;
+  }
+  .buyer {
+    margin: 8px 0;
+    padding-top: 8px;
+  }
+  .buyer {
+    gap: 10px;
+  }
+  .buyer > div {
+    flex: none;
+  }
+  .buyer > div:last-child {
+    width: 142px;
+  }
+  .printed {
+    grid-template-columns: 1fr 36px 36px 56px;
+    padding: 5px 4px;
+  }
+  .sums {
+    grid-template-columns: 1fr 60px;
+    gap: 2px;
+    padding: 8px 4px;
+  }
+  .mail {
+    top: 40px;
+    left: 16px;
+    width: 288px;
+    padding: 18px;
+  }
+}

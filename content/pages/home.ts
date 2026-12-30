@@ -62,7 +62,6 @@ export const home: HomeContent = {
         text: "Įvedate adresus ir krovinį, o sistema parodo maršrutą, atstumą ir preliminarius kelių mokesčius.",
         link: { label: "Užsakymų valdymas", href: "/lt/tms-sistema/uzsakymu-valdymas/" },
         media: {
-          kind: "scene",
           name: "order",
           scene: {
             label:
@@ -82,7 +81,6 @@ export const home: HomeContent = {
         text: "Priskiriate užsakymą vilkikui. Tame pačiame kalendoriuje matote užimtumą ir remontus.",
         link: { label: "Transporto planavimas", href: "/lt/tms-sistema/transporto-planavimas/" },
         media: {
-          kind: "scene",
           name: "plan",
           scene: {
             label:
@@ -103,7 +101,6 @@ export const home: HomeContent = {
         text: "Perduodate užsakymą vairuotojui per susietą GPS sistemą ir sekate būsenas.",
         link: { label: "Integracijos", href: "/lt/integracijos/" },
         media: {
-          kind: "scene",
           name: "drive",
           scene: {
             label:
@@ -124,19 +121,17 @@ export const home: HomeContent = {
         text: "Iš užsakymo duomenų parengiama sutartis vežėjui PDF formatu. CMR ir kiti failai lieka prie užsakymo.",
         link: { label: "Klientai ir dokumentai", href: "/lt/tms-sistema/klientai-ir-dokumentai/" },
         media: {
-          kind: "documents",
-          image: {
-            src: "/images/sutartis-vezejui-pavyzdys-fragmentas.webp",
-            alt: "Sutarties vežėjui PDF pavyzdys su demonstraciniais duomenimis",
-            width: 430,
-            height: 438,
+          name: "documents",
+          scene: {
+            label:
+              "Dokumentai TMS Globe sistemoje: iš pervežimo užsakymo duomenų parengiama sutartis vežėjui PDF formatu, prie užsakymo įkeliamas CMR, jo būsena tampa „Baigtas“, o kliento užsakymas, sutartis ir CMR matomi kartu. Demonstraciniai duomenys.",
+            steps: [
+              { name: "Pervežimo užsakymas", text: "Sąraše pasirenkate pervežimo užsakymą." },
+              { name: "Sutartis vežėjui", text: "Iš jo duomenų parengiama sutartis vežėjui PDF formatu." },
+              { name: "CMR", text: "Įkeliate CMR, ir pervežimas pažymimas baigtu." },
+              { name: "Visi dokumentai", text: "Visi reiso dokumentai lieka prie užsakymo." },
+            ],
           },
-          title: "Prie užsakymo",
-          items: [
-            { title: "Sutartis vežėjui", text: "Parengiama iš užsakymo" },
-            { title: "CMR važtaraštis", text: "Įkeliamas prie pervežimo" },
-            { title: "Kliento užsakymas", text: "Prisegamas originalas" },
-          ],
         },
       },
       {
@@ -145,12 +140,16 @@ export const home: HomeContent = {
         text: "Baigtus užsakymus sudedate į sąskaitą ir PDF formatu išsiunčiate klientui.",
         link: { label: "Finansai ir pelningumas", href: "/lt/tms-sistema/finansai-ir-pelningumas/" },
         media: {
-          kind: "sheet",
-          image: {
-            src: "/images/saskaitos-pavyzdys.webp",
-            alt: "Sąskaitos PDF pavyzdys su demonstraciniais duomenimis",
-            width: 500,
-            height: 444,
+          name: "invoice",
+          scene: {
+            label:
+              "Sąskaitos išrašymas TMS Globe sistemoje: pažymimi du baigti kliento užsakymai, jie sudedami į vieną sąskaitą, parodomas jos PDF, o sąskaita su reiso dokumentais išsiunčiama klientui. Demonstraciniai duomenys.",
+            steps: [
+              { name: "Baigti užsakymai", text: "Pažymite baigtus kliento užsakymus." },
+              { name: "Viena sąskaita", text: "Sistema juos sudeda į vieną sąskaitą." },
+              { name: "PDF", text: "Sąskaitą peržiūrite PDF formatu." },
+              { name: "Išsiuntimas", text: "Sąskaitą su reiso dokumentais išsiunčiate klientui." },
+            ],
           },
         },
       },
@@ -160,41 +159,16 @@ export const home: HomeContent = {
         text: "Kuras, kelių mokesčiai, remontai, vairuotojo išlaidos ir klientų užsakymų suma – vienoje reiso ataskaitoje.",
         link: { label: "Finansai ir pelningumas", href: "/lt/tms-sistema/finansai-ir-pelningumas/" },
         media: {
-          kind: "report",
-          report: {
-            title: "Reiso ataskaita",
-            period: "NAU356 · 2024-07-01 – 2024-07-28",
-            groups: [
-              {
-                title: "Kuras",
-                rows: [
-                  ["Užpilta", "3 056,04 l"],
-                  ["Reiso atstumas", "10 000 km"],
-                  ["Vid. sąnaudos", "31,06 l/100 km"],
-                ],
-                total: ["Išleista kurui", "4 200,28 EUR"],
-                short: "Kuras",
-              },
-              {
-                title: "Kelių ir kitos išlaidos",
-                rows: [["Kelių mokesčiai", "310,95"], ["Paslaugos", "165,16"], ["Remontai", "100,00"]],
-                total: ["Iš viso išlaidų", "576,11 EUR"],
-                short: "Kelių ir kitos išlaidos",
-              },
-              {
-                title: "Vairuotojas",
-                rows: [["Dienų skaičius", "27"], ["Dienos darbo kaina", "80,00"]],
-                total: ["Atlyginimas", "2 160,00 EUR"],
-                short: "Vairuotojo atlyginimas",
-              },
-              {
-                title: "Įvykdyti klientų užsakymai",
-                rows: [["Kiekis", "11"], ["Krauti km", "7 500"]],
-                total: ["Iš viso pajamų", "9 550,00 EUR"],
-                short: "Įvykdyti klientų užsakymai",
-              },
+          name: "profit",
+          scene: {
+            label:
+              "Vilkiko ataskaita TMS Globe sistemoje: pasirenkamas vilkikas ir laikotarpis, susumuojamos kuro, kelių, remontų ir vairuotojo išlaidos, pridedamos klientų užsakymų pajamos ir parodomas jų skirtumas. Demonstraciniai duomenys.",
+            steps: [
+              { name: "Vilkikas ir laikotarpis", text: "Pasirenkate vilkiką ir laikotarpį." },
+              { name: "Išlaidos", text: "Susumuojamos kuro, kelių, remontų ir vairuotojo išlaidos." },
+              { name: "Pajamos", text: "Pridedamos įvykdytų klientų užsakymų pajamos." },
+              { name: "Rezultatas", text: "Matote, kiek pajamų liko atėmus suvestas išlaidas." },
             ],
-            note: "Pavyzdys pagal sistemos formuojamą Excel ataskaitą.",
           },
         },
       },

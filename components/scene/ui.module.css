@@ -1,4 +1,4 @@
-/* Bendros sistemos lango dalys: išskleisti sąrašai, uždangos ir šone atsidarantis langas. */
+/* Bendros sistemos lango dalys: išskleisti sąrašai, uždangos, užsakymo ir šone atsidarantis langai. */
 .list {
   position: absolute;
   padding: 6px;
@@ -88,8 +88,73 @@
   margin-left: 10px;
 }
 
+/* Priekyje atsidarantis langas: pavadinimas, būsena ir vilkikas. */
+.window {
+  position: absolute;
+  top: 16px;
+  left: 30px;
+  width: 800px;
+  height: 388px;
+  padding: 14px 22px;
+  background: #fff;
+  border: 1px solid #d9dbe7;
+  border-radius: 14px;
+  box-shadow: 0 16px 44px rgb(13 22 102 / 18%);
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.35s,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.window[data-on] {
+  transform: none;
+}
+.window > p {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 28px;
+  margin-bottom: 10px;
+}
+.window > p strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+.window > p > span {
+  margin-left: auto;
+  padding: 3px 12px;
+  border: 1px solid #0d1666;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
 @media (max-width: 767px) {
   .side {
     width: 290px;
+  }
+  .window {
+    top: 8px;
+    left: 8px;
+    width: 304px;
+    height: 304px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .window > p {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .window > p strong {
+    flex: 1;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .window > p b {
+    width: 84px;
+  }
+  .window > p > span {
+    display: none;
   }
 }
