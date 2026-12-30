@@ -116,33 +116,11 @@
   flex: none;
   color: var(--muted);
 }
-.logos {
-  display: flex;
+.clientStrip {
+  --logo-gap: 72px;
+  --strip-time: 50s;
   flex: 1;
-  align-items: center;
-  justify-content: space-evenly;
-  padding-left: 48px;
-  border-left: 1px solid var(--line);
-}
-.logos li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-/* Logotipo tekstas failo apačioje, todėl optiškai pakeliamas. */
-.logos li:first-child img {
-  translate: 0 -7px;
-}
-.logos span {
-  width: min-content;
-  font-size: 17px;
-  line-height: 1.2;
-  font-weight: 600;
-}
-.logos .textLogo {
-  font-size: 25px;
-  line-height: 34px;
-  font-weight: 600;
+  min-width: 0;
 }
 .testimonials figcaption {
   color: var(--muted);
@@ -409,9 +387,6 @@
   .clients {
     gap: 32px;
   }
-  .logos {
-    padding-left: 32px;
-  }
   .audience {
     gap: 20px;
   }
@@ -554,28 +529,9 @@
     gap: 14px;
     padding: 24px 20px;
   }
-  .logos {
-    justify-content: space-between;
-    gap: 12px;
-    padding: 0;
-    border: 0;
-  }
-  .logos li {
-    gap: 8px;
-  }
-  .logos img {
-    width: auto;
-    height: 42px;
-  }
-  .logos li:first-child img {
-    height: 52px;
-    translate: 0 -5px;
-  }
-  .logos span {
-    font-size: 14px;
-  }
-  .logos .textLogo {
-    font-size: 20px;
+  .clientStrip {
+    --logo-gap: 48px;
+    margin: 0 -20px;
   }
 
   .section.audienceSection {

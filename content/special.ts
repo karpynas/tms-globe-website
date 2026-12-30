@@ -81,9 +81,13 @@ export const languageDialog = {
   submit: "Grįžti į lietuvišką versiją",
 };
 
-export const homeClients: (ImageRef & { name?: string })[] = [
-  { src: "/images/logo-united-transline.webp", alt: "United Transline", width: 86, height: 64 },
-  { src: "/images/logo-telmento.webp", alt: "", width: 54, height: 52, name: "Telmento Transportas" },
+/* Tik oficialūs įmonių logotipai; matmenys parinkti taip, kad visi atrodytų vienodo dydžio. */
+export const homeClients: ImageRef[] = [
+  { src: "/images/klientas-telmento-transportas.webp", alt: "Telmento transportas", width: 198, height: 24 },
+  { src: "/images/klientas-4-ratai.webp", alt: "4 RATAI Logistics", width: 134, height: 44 },
+  { src: "/images/klientas-transaim.svg", alt: "Transaim", width: 150, height: 37 },
+  { src: "/images/klientas-rumsiskiu-paukstynas.webp", alt: "Rumšiškių paukštynas", width: 134, height: 55 },
+  { src: "/images/klientas-stransa.webp", alt: "Stransa", width: 137, height: 34 },
+  { src: "/images/klientas-transfina.webp", alt: "Transfina", width: 119, height: 44 },
 ];
-export const homeClientText = "SALAUTA";
 

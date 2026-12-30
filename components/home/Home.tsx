@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { home } from "@/content/pages/home";
 import { contacts } from "@/content/navigation";
-import { homeClients, homeClientText } from "@/content/special";
+import { homeClients } from "@/content/special";
 import type { LinkRef, Tone } from "@/content/types";
 import { Actions, Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -11,6 +11,7 @@ import { TextLink } from "@/components/ui/TextLink";
 import { SystemScene } from "@/components/scene/SystemScene";
 import { ChatWindow, OrderWindow } from "./AiWindows";
 import { Integrations } from "./Integrations";
+import { LogoStrip } from "./LogoStrip";
 import { ProcessTabs } from "./ProcessTabs";
 import styles from "./home.module.css";
 
@@ -70,15 +71,15 @@ function Clients() {
   return (
     <section className={styles.clients} data-tone="white" data-still aria-label={clients.title}>
       <p>{clients.title}</p>
-      <ul className={styles.logos}>
-        {homeClients.map((client) => (
-          <li key={client.src}>
-            <Image src={client.src} alt={client.alt} width={client.width} height={client.height} quality={85} />
-            {client.name && <span>{client.name}</span>}
-          </li>
-        ))}
-        <li className={styles.textLogo}>{homeClientText}</li>
-      </ul>
+      <LogoStrip label={clients.title} className={styles.clientStrip}>
+        {(copy) =>
+          homeClients.map((client) => (
+            <li key={client.src}>
+              <Image {...client} alt={copy ? "" : client.alt} quality={85} loading="eager" fetchPriority="low" />
+            </li>
+          ))
+        }
+      </LogoStrip>
     </section>
   );
 }
