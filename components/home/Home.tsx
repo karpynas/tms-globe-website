@@ -20,12 +20,13 @@ type SectionProps = {
   lead?: string;
   link?: LinkRef;
   gap?: number;
+  className?: string;
   children: React.ReactNode;
 };
 
-function HomeSection({ tone, title, lead, link, gap = 40, children }: SectionProps) {
+function HomeSection({ tone, title, lead, link, gap = 40, className = "", children }: SectionProps) {
   return (
-    <section data-tone={tone} className={styles.section} style={{ "--gap": `${gap}px` } as React.CSSProperties}>
+    <section data-tone={tone} className={`${styles.section} ${className}`} style={{ "--gap": `${gap}px` } as React.CSSProperties}>
       <div className={styles.heading}>
         <div>
           <h2>{title}</h2>
@@ -55,6 +56,10 @@ function HomeHero() {
       </div>
       <div className={styles.heroScene}>
         <SystemScene scene={hero.scene} />
+        <div className={styles.association}>
+          <Image src="/images/logo-tia.webp" alt="Transporto inovacijų asociacija" width={132} height={28} quality={85} />
+          <p>{hero.association}</p>
+        </div>
       </div>
     </section>
   );
@@ -64,25 +69,16 @@ function Clients() {
   const { clients } = home;
   return (
     <section className={styles.clients} data-tone="white" aria-label={clients.title}>
-      <div>
-        <p className={styles.small}>{clients.title}</p>
-        <ul className={styles.logos}>
-          {homeClients.map((client) => (
-            <li key={client.src}>
-              <Image src={client.src} alt={client.alt} width={client.width} height={client.height} quality={85} />
-              {client.name && <span>{client.name}</span>}
-            </li>
-          ))}
-          <li className={styles.textLogo}>{homeClientText}</li>
-        </ul>
-      </div>
-      <div className={styles.association}>
-        <Image src="/images/logo-tia.webp" alt="Transporto inovacijų asociacija" width={190} height={40} quality={85} />
-        <p>
-          <strong>{clients.association.title}</strong>
-          {clients.association.since}
-        </p>
-      </div>
+      <p>{clients.title}</p>
+      <ul className={styles.logos}>
+        {homeClients.map((client) => (
+          <li key={client.src}>
+            <Image src={client.src} alt={client.alt} width={client.width} height={client.height} quality={85} />
+            {client.name && <span>{client.name}</span>}
+          </li>
+        ))}
+        <li className={styles.textLogo}>{homeClientText}</li>
+      </ul>
     </section>
   );
 }
@@ -94,11 +90,14 @@ export function Home() {
       <HomeHero />
       <Clients />
 
-      <HomeSection tone="white" title={audience.title} lead={audience.lead}>
+      <HomeSection tone="blue" title={audience.title} lead={audience.lead} gap={32} className={styles.audienceSection}>
         <ul className={styles.audience}>
           {audience.items.map((item) => (
-            <li key={item.title}>
-              <h3>{item.title}</h3>
+            <li key={item.title} data-lift="whole">
+              <div>
+                <Icon name={item.icon} size={24} />
+                <h3>{item.title}</h3>
+              </div>
               <p>{item.text}</p>
               {item.link && <TextLink link={item.link} />}
             </li>

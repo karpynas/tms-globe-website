@@ -201,9 +201,9 @@ export type ProcessMedia =
   | { kind: "orderScene"; scene: SceneText };
 
 export type HomeContent = {
-  hero: { eyebrow: string; title: string; lead: string; actions: ButtonAction[]; scene: SceneText };
-  clients: { title: string; association: { title: string; since: string } };
-  audience: Heading & { items: Card[] };
+  hero: { eyebrow: string; title: string; lead: string; actions: ButtonAction[]; scene: SceneText; association: string };
+  clients: { title: string };
+  audience: Heading & { items: (Card & { icon: IconName })[] };
   process: Heading & {
     link: LinkRef;
     steps: { icon: IconName; title: string; text: string; link: LinkRef; media: ProcessMedia }[];

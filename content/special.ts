@@ -82,8 +82,8 @@ export const languageDialog = {
 };
 
 export const homeClients: (ImageRef & { name?: string })[] = [
-  { src: "/images/logo-united-transline.webp", alt: "United Transline", width: 81, height: 61 },
-  { src: "/images/logo-telmento.webp", alt: "", width: 66, height: 63, name: "Telmento Transportas" },
+  { src: "/images/logo-united-transline.webp", alt: "United Transline", width: 86, height: 64 },
+  { src: "/images/logo-telmento.webp", alt: "", width: 54, height: 52, name: "Telmento Transportas" },
 ];
 export const homeClientText = "SALAUTA";
 

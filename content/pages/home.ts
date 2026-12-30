@@ -25,23 +25,27 @@ export const home: HomeContent = {
         { name: "Būsena", text: "Vairuotojui vykdant reisą, būsena kalendoriuje keičiasi pati." },
       ],
     },
+    association: "Asociacijos narys nuo 2024 m.",
   },
-  clients: { title: "TMS Globe naudoja", association: { title: "Asociacijos narys", since: "nuo 2024 m." } },
+  clients: { title: "TMS Globe naudoja" },
   audience: {
     title: "Kam skirta TMS Globe",
     lead: "Vienoje sistemoje valdote užsakymus, reisų planavimą, transporto parką, remontus, vairuotojus, dokumentus ir finansus.",
     items: [
       {
+        icon: "fleet",
         title: "Vežėjams",
         text: "Reisai, vilkikai, vairuotojai ir remontai valdomi kartu su užsakymais.",
         link: { label: "Sprendimas vežėjams", href: "/lt/sprendimai/vezejams/" },
       },
       {
+        icon: "orders",
         title: "Ekspeditoriams",
         text: "Kliento užsakymas susiejamas su vežėjo užsakymu, sutartimi ir kaina.",
         link: { label: "Sprendimas ekspeditoriams", href: "/lt/sprendimai/ekspeditoriams/" },
       },
       {
+        icon: "planning",
         title: "Mišriai veiklai",
         text: "Savo vilkikus ir samdomus vežėjus planuojate toje pačioje sistemoje.",
         link: { label: "Kaip veikia sistema", href: "/lt/tms-sistema/" },
