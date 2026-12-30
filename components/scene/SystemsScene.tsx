@@ -22,8 +22,8 @@ const systems: { name: string; icon?: IconName }[] = [
 const tangles = [
   [0, 1, 60], [0, 7, -70], [1, 2, 50], [1, 7, 90], [2, 3, -50], [3, 4, 70], [4, 0, 80], [4, 7, -40], [5, 1, -80], [6, 0, 50], [6, 2, -60], [5, 7, 60],
 ];
-const problems = ["Duomenys perrašomi", "Skaičiai nesutampa", "Informacija vėluoja"];
-const methods = ["Aiškus procesas", "Susietos sistemos", "Automatika ir AI"];
+const problems = ["Skirtingi duomenys", "Atskiri ritmai", "Dalinis vaizdas"];
+const methods = ["Bendra eiga", "Susietos sistemos", "Automatika ir AI"];
 const bars = [0.42, 0.6, 0.5, 0.74, 0.66, 0.92];
 
 type Point = readonly [x: number, y: number];

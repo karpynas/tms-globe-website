@@ -96,12 +96,12 @@ test("paslaugų puslapiai kviečia į nemokamą konsultaciją ir nežada rezervu
   await page.goto("/lt/paslaugos/");
   await page.getByRole("link", { name: "Automatizavimo galimybės" }).click();
   await expect(page).toHaveURL(/\/lt\/paslaugos\/diegimas\/#automatizavimas$/);
-  await expect(page.getByRole("heading", { name: "Ką galima automatizuoti" })).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "Automatizuota vadybininko diena" })).toBeInViewport();
 
   await page.goto("/lt/");
   await page.getByRole("main").getByRole("link", { name: /^Automatizavimas/ }).click();
   await expect(page).toHaveURL(/\/lt\/paslaugos\/diegimas\/#automatizavimas$/);
-  await expect(page.getByRole("heading", { name: "Ką galima automatizuoti" })).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "Automatizuota vadybininko diena" })).toBeInViewport();
 });
 
 test("slapukų ir kalbos langai", async ({ page, context }) => {
@@ -374,4 +374,22 @@ test("klientų juosta matoma tik paslinkus ir iškart yra vietoje", async ({ bro
     expect(await clients.getAttribute("data-reveal")).toBeNull();
     await context.close();
   }
+});
+
+test("valdymo ciklas telpa ir jo judesį galima sustabdyti", async ({ browser, page }) => {
+  await page.goto("/lt/");
+  const context = await browser.newContext({ reducedMotion: "no-preference", viewport: { width: 1440, height: 900 } });
+  const moving = await context.newPage();
+  await moving.goto(new URL("/lt/paslaugos/diegimas/", page.url()).href);
+  const cycle = moving.locator("section", { has: moving.getByRole("heading", { name: "Sistema dirba, žmogus sprendžia" }) });
+  await expect(cycle.getByText("Sprendžia žmogus")).toHaveCount(3);
+  await cycle.getByRole("button", { name: "Sustabdyti ciklo judesį" }).click();
+  await expect(cycle.getByRole("button", { name: "Leisti ciklo judesį" })).toBeVisible();
+  await expect(cycle.locator("path[pathLength]")).toHaveCSS("animation-play-state", "paused");
+  await moving.setViewportSize({ width: 390, height: 800 });
+  for (const text of await cycle.locator("li p").all()) {
+    const box = (await text.boundingBox())!;
+    expect(box.x + box.width).toBeLessThanOrEqual(370);
+  }
+  await context.close();
 });

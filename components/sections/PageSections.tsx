@@ -7,6 +7,8 @@ import {
 } from "./content";
 import { DemoList } from "./Demos";
 import { ArticleHero, Hero } from "./Hero";
+import { Assist } from "./Assist";
+import { CycleMap } from "./CycleMap";
 import { Knowledge } from "./Knowledge";
 import { ProcessMap } from "./ProcessMap";
 
@@ -29,6 +31,8 @@ function SectionView({ section }: { section: Section }) {
     case "quote": return <Quote section={section} />;
     case "flow": return <Flow section={section} />;
     case "questions": return <Questions section={section} />;
+    case "assist": return <Assist section={section} />;
+    case "cycle": return <CycleMap section={section} />;
     case "processMap": return <ProcessMap section={section} />;
     case "team": return <Team section={section} />;
     case "faq": return <Faq section={section} />;

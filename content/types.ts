@@ -130,11 +130,35 @@ export type FlowSection = { type: "flow"; items: { title: string; text: string; 
 export type ProcessMapSection = {
   type: "processMap";
   id?: string;
-  lanes: { icon: IconName; title: string; accent?: boolean }[];
-  /** lane – juostos eilės numeris nuo 0, mark – paaiškinimo numeris nuo 1. */
-  steps: { lane: number; text: string; mark?: number }[];
-  findings?: { title: string; text: string }[];
-  note?: string;
+  lanes: string[];
+  /** lane – srities numeris nuo 0. Kiti požymiai – apie ryšį su kitu žingsniu: wait – laukiama, returns – darbas grįžta patikslinti,
+      mark – paaiškinimo numeris nuo 1. */
+  steps: { lane: number; text: string; wait?: boolean; returns?: boolean; mark?: number }[];
+  findings: { title: string; text: string }[];
+  note: string;
+} & Heading & Toned;
+/** Ciklo žingsniai – šeši: trys viršuje, trys apačioje. decision – žmogaus sprendimas prie šio žingsnio. */
+export type CycleSection = {
+  type: "cycle";
+  id?: string;
+  steps: { title: string; text: string; decision?: string }[];
+  note: string;
+} & Heading & Toned;
+/** done – kas įvyksta savaime (by – kas atlieka), options – siūlomi sprendimai, pirmasis pažymėtas. */
+export type AssistSection = {
+  type: "assist";
+  id?: string;
+  areas: { title: string; text: string }[];
+  desk: {
+    label: string;
+    doneTitle: string;
+    done: { title: string; by: string }[];
+    askTitle: string;
+    ask: string;
+    options: { title: string; text: string }[];
+  };
+  note: string;
+  link: LinkRef;
 } & Heading & Toned;
 export type QuestionsSection = {
   type: "questions";
@@ -200,7 +224,7 @@ export type KnowledgeSection = {
 
 export type Section =
   | HeroSection | SplitSection | TableSection | CardsSection | ColumnsSection | StepsSection | StatusesSection
-  | RowsSection | MediaSection | VideoPairSection | ReportSection | QuoteSection | FlowSection | QuestionsSection | ProcessMapSection
+  | RowsSection | MediaSection | VideoPairSection | ReportSection | QuoteSection | FlowSection | QuestionsSection | ProcessMapSection | CycleSection | AssistSection
   | TeamSection | FaqSection | RelatedSection | CtaSection | DemoListSection | ArticleHeroSection | ArticleSection
   | KnowledgeSection;
 

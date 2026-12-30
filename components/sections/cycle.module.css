@@ -1,0 +1,258 @@
+/* Valdymo ciklas. Plačiame ekrane – uždaras ratas, siauresniame – vertikali eiga su grįžtančia linija. */
+.panel {
+  padding: 28px 40px 24px;
+  border-radius: 16px;
+  background: var(--card);
+}
+.map {
+  position: relative;
+  aspect-ratio: 1232 / 440;
+}
+.map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.map > svg path {
+  fill: none;
+}
+.map .track {
+  stroke: var(--blue-light);
+  stroke-width: 3;
+}
+.map .runner {
+  stroke: var(--blue);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 9 41;
+  animation: run 16s linear infinite;
+}
+.map[data-paused] .runner {
+  animation-play-state: paused;
+}
+@keyframes run {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.map .spoke {
+  stroke: var(--blue-light);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+}
+.map .arrow {
+  stroke: var(--blue);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.step {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 0;
+  height: 0;
+}
+.map li > .step {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  width: 280px;
+  height: auto;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+  transform: translate(-50%, calc(-100% - 20px));
+}
+.map li[data-side="bottom"] > .step {
+  transform: translate(-50%, 20px);
+}
+.step strong {
+  color: var(--fg);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.step::before {
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--blue);
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 0 5px var(--card);
+  content: "";
+  transform: translateX(-50%);
+}
+.map li[data-side="bottom"] > .step::before {
+  top: -28px;
+  bottom: auto;
+}
+.decision {
+  position: absolute;
+  top: 50%;
+  left: var(--x);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 256px;
+  min-height: 72px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--blue);
+  box-shadow: 0 0 0 8px var(--card);
+  color: var(--white);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  transform: translate(-50%, -50%);
+}
+.decision svg {
+  flex: none;
+}
+.decision small {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+  margin-top: 16px;
+}
+.legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.legend li::before {
+  width: 28px;
+  border-top: 3px solid var(--blue-light);
+  content: "";
+}
+.legend li[data-kind="human"]::before {
+  width: 18px;
+  height: 14px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--blue);
+}
+.legend button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  cursor: pointer;
+}
+.legend button:hover {
+  background: var(--blue-tint);
+  color: var(--blue);
+}
+.note {
+  max-width: 860px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (max-width: 1199px) {
+  .panel {
+    padding: 24px;
+  }
+  .map {
+    aspect-ratio: auto;
+  }
+  .map > svg,
+  .legend button {
+    display: none;
+  }
+  .map ol {
+    position: relative;
+    display: grid;
+    gap: 24px;
+  }
+  .map ol::before {
+    position: absolute;
+    inset: 12px auto 28px 0;
+    width: 26px;
+    border: 2.5px solid var(--blue-light);
+    border-radius: 13px;
+    content: "";
+  }
+  .map li {
+    display: grid;
+    gap: 16px;
+  }
+  .map li > .step,
+  .map li[data-side="bottom"] > .step {
+    position: relative;
+    top: auto;
+    left: auto;
+    justify-items: start;
+    width: auto;
+    padding-left: 52px;
+    text-align: left;
+    transform: none;
+  }
+  .step::before,
+  .map li[data-side="bottom"] > .step::before {
+    top: 5px;
+    bottom: auto;
+    left: 25px;
+  }
+  .decision {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    max-width: 420px;
+    margin-left: 52px;
+    transform: none;
+  }
+  .decision::before {
+    position: absolute;
+    top: 50%;
+    left: -27px;
+    width: 22px;
+    height: 22px;
+    border: 4px solid var(--card);
+    border-radius: 50%;
+    background: var(--blue);
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+}
+@media (max-width: 767px) {
+  .panel {
+    padding: 20px 16px;
+  }
+  .decision {
+    padding: 12px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map .runner {
+    animation: none;
+  }
+  .legend button {
+    display: none;
+  }
+}
