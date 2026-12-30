@@ -228,11 +228,17 @@ test("vidiniuose puslapiuose sekcijos pasirodo slenkant, pagrindiniame matomos i
 test("baigiamasis blokas atidaro visas tris formas, naujienos veda į esamus straipsnius", async ({ page }) => {
   await page.goto("/lt/");
   const closing = page.locator("main > section").filter({ has: page.getByRole("heading", { name: "Nuo ko norite pradėti?" }) });
-  for (const [button, id] of [["Išbandyti 30 dienų nemokamai", "trial"], ["Užsisakyti demonstraciją", "demo"], ["Aptarti poreikius", "needs"]] as const) {
+  for (const [button, id] of [["Išbandyti 30 dienų nemokamai", "trial"], ["Užsisakyti demonstraciją", "demo"], ["Nemokama konsultacija", "consultation"]] as const) {
     await closing.getByRole("button", { name: button }).click();
     await expect(dialog(page).getByRole("heading", { name: forms[id].title })).toBeVisible();
     await page.keyboard.press("Escape");
   }
+  const services = page.locator("main > section").filter({ has: page.getByRole("heading", { name: "Paslaugos transporto įmonėms" }) });
+  await services.getByRole("button", { name: "Nemokama konsultacija" }).click();
+  await expect(dialog(page).getByRole("heading", { name: forms.consultation.title })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(services.locator("li")).toHaveCount(4);
+  await expect(services.getByRole("link", { name: "Visos paslaugos" })).toHaveAttribute("href", "/lt/paslaugos/");
   const news = page.locator("main > section").filter({ has: page.getByRole("heading", { name: "Naujienos ir patarimai" }) });
   const articles = await news.locator("li").evaluateAll((items) => items.map((item) => [item.querySelector("a")!.getAttribute("href")!, item.querySelector("h3")!.textContent!]));
   expect(articles).toHaveLength(3);

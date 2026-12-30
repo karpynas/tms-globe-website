@@ -32,6 +32,7 @@ export const page: Page = {
       paragraphs: [
         "Technologija sustiprina tai, kas jau yra: aiškią tvarką paverčia pranašumu, o neaiškią – brangesniu rūpesčiu.",
         "Todėl pradedame nuo to, kaip priimami sprendimai ir kaip susikalba komandos. Tik tada vertiname, kur padės sistema, automatizavimas ar AI, o kur užteks paprastesnio susitarimo.",
+        "Analizę atlieka komanda, kuri išmano ir transporto operacijas, ir sistemas: programinę įrangą krovinių vežimo įmonėms kuriame daugiau nei 10 metų.",
       ],
     },
     {

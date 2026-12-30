@@ -3,8 +3,7 @@ import Link from "next/link";
 import { home } from "@/content/pages/home";
 import { homeClients } from "@/content/special";
 import type { LinkRef, Tone } from "@/content/types";
-import { DialogButton } from "@/components/dialogs/DialogProvider";
-import { Actions } from "@/components/ui/Button";
+import { Actions, Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { TextLink } from "@/components/ui/TextLink";
 import { SystemScene } from "@/components/scene/SystemScene";
@@ -139,10 +138,7 @@ export function Home() {
         <div className={styles.splitText}>
           <h2>{services.title}</h2>
           <p>{services.lead}</p>
-          <div className={styles.servicesActions}>
-            <Actions actions={services.actions} />
-            <TextLink link={services.allLink} />
-          </div>
+          <Actions actions={services.actions} className={styles.servicesActions} />
         </div>
         <ul className={styles.serviceList}>
           {services.items.map((item) => (
@@ -172,7 +168,7 @@ export function Home() {
         </div>
       </section>
 
-      <section data-tone="blue" data-still className={`${styles.section} ${styles.split} ${styles.newsSection}`}>
+      <section data-tone="white" data-still className={`${styles.section} ${styles.split} ${styles.newsSection}`}>
         <div className={styles.splitText}>
           <h2>{news.title}</h2>
           <TextLink link={news.link} />
@@ -192,17 +188,18 @@ export function Home() {
 
       <section data-tone="white" data-still className={`${styles.section} ${styles.closing}`}>
         <div data-tone="dark" className={styles.start}>
-          <div>
+          <div className={styles.startHeading}>
             <h2>{start.title}</h2>
-            <p>{start.lead}</p>
+            <TextLink link={start.pricingLink} />
           </div>
-          <div className={styles.startActions}>
-            <Actions actions={start.actions} />
-            <div>
-              <DialogButton dialog="needs" className={styles.startLink}>{start.needs}</DialogButton>
-              <TextLink link={start.pricingLink} />
-            </div>
-          </div>
+          <ul className={styles.startOptions}>
+            {start.options.map((option) => (
+              <li key={option.action.label}>
+                <Button action={option.action} />
+                <p>{option.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

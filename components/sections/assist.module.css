@@ -1,4 +1,4 @@
-/* Automatizuotas vadybininko darbas: sritys ir dienos vaizdas. */
+/* Automatizuotas vadybininko darbas: kas veikia, kas kuriama ir vienos situacijos pavyzdys. */
 .split {
   display: grid;
   grid-template-columns: 560fr 640fr;
@@ -9,19 +9,28 @@
   display: grid;
   gap: 36px;
 }
-.areas li {
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
+.groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
 }
-.areas li:last-child {
-  padding-bottom: 0;
+.groups > div {
+  padding-top: 20px;
+  border-top: 2px solid var(--blue);
 }
-.areas h3 {
+.groups > div[data-kind="custom"] {
+  border-top: 2px dashed var(--blue-light);
+}
+.groups h3 {
   font-size: 20px;
   line-height: 28px;
 }
-.areas p {
-  margin-top: 4px;
+.groups ul {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.groups li {
   color: var(--muted);
 }
 .stage {
@@ -70,11 +79,15 @@
   background: var(--navy-line);
   color: var(--blue-light);
 }
-.done span {
-  margin-left: auto;
-  color: var(--text-muted-dark);
+.tag {
+  width: max-content;
+  margin-bottom: 22px;
+  padding: 5px 12px;
+  border: 1px dashed var(--blue-light);
+  border-radius: var(--radius-sm);
   font-size: 14px;
-  white-space: nowrap;
+  line-height: 20px;
+  font-weight: 500;
 }
 .ask {
   margin: 0 -24px -24px;
@@ -143,6 +156,10 @@
   }
 }
 @media (max-width: 767px) {
+  .groups {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
   .text {
     gap: 24px;
   }

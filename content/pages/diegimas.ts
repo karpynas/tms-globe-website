@@ -115,22 +115,32 @@ export const page: Page = {
       id: "automatizavimas",
       tone: "white",
       title: "Automatizuota vadybininko diena",
-      lead: "Automatizavimas nepakeičia vadybininko. Jis grąžina laiką klientams, deryboms ir sprendimams.",
-      areas: [
-        { title: "Užklausos ir užsakymai", text: "Laiškas ar dokumentas tampa užsakymu, paruoštu peržiūrai." },
-        { title: "Komunikacija", text: "Klientas, vairuotojas ir komanda remiasi ta pačia informacija." },
-        { title: "Reisų priežiūra", text: "Dėmesio prašo tik tie reisai, kuriems jo iš tiesų reikia." },
-        { title: "Dokumentai ir atsiskaitymas", text: "Reiso duomenys patys nukeliauja iki sąskaitos ir apskaitos." },
+      lead: "Mažiau rutinos, daugiau laiko klientams ir deryboms.",
+      groups: [
+        {
+          title: "Jau veikia TMS Globe",
+          items: [
+            "AI užpildo užsakymą iš kliento dokumento",
+            "Duomenų mainai su GPS ir apskaitos sistemomis",
+            "Priminimai apie apžiūras ir dokumentų terminus",
+            "AI atsakymai iš jūsų TMS duomenų",
+          ],
+        },
+        {
+          title: "Kuriame individualiai",
+          items: [
+            "Įspėjimai apie vėluojančius reisus",
+            "Paruošti pranešimai klientams",
+            "AI darbui su kitų sistemų duomenimis",
+            "Ataskaitos pagal jūsų rodiklius",
+          ],
+        },
       ],
       desk: {
-        label: "Pavyzdys: užklausa, reiso variantai, dokumentai ir sąskaita parengiami automatiškai, o vadybininkas pasirenka, kaip spręsti galimą vėlavimą",
-        doneTitle: "Įvyko savaime",
-        done: [
-          { title: "Užklausa paversta užsakymu", by: "AI" },
-          { title: "Reiso variantai palyginti", by: "AI" },
-          { title: "Dokumentai susieti su reisu", by: "Sistema" },
-          { title: "Sąskaita parengta", by: "Sistema" },
-        ],
+        label: "Individualaus sprendimo pavyzdys: AI pastebi galimą vėlavimą ir parengia du variantus, o vadybininkas pasirenka, ką daryti",
+        tag: "Individualaus sprendimo pavyzdys",
+        doneTitle: "AI jau atliko",
+        done: ["Pastebėjo galimą vėlavimą", "Palygino atvykimą su iškrovimo laiku", "Parengė pranešimą klientui"],
         askTitle: "Laukia jūsų sprendimo",
         ask: "Reisas į Hamburgą gali vėluoti",
         options: [
@@ -138,8 +148,8 @@ export const page: Page = {
           { title: "Perduoti kitam vilkikui", text: "Rastas laisvas vilkikas" },
         ],
       },
-      note: "TMS Globe jau nuskaito užsakymus, keičiasi duomenimis su GPS ir apskaitos sistemomis, primena apie terminus ir per AI atsako į klausimus apie jūsų duomenis. Kitus sprendimus kuriame individualiai, įvertinę technines galimybes.",
-      link: { label: "AI galimybės", href: "/lt/ai/" },
+      note: "Individualius sprendimus siūlome tik įvertinę technines galimybes.",
+      link: { label: "TMS Globe AI funkcijos", href: "/lt/ai/" },
     },
     {
       type: "steps",

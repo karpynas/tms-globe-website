@@ -144,15 +144,17 @@ export type CycleSection = {
   steps: { title: string; text: string; decision?: string }[];
   note: string;
 } & Heading & Toned;
-/** done – kas įvyksta savaime (by – kas atlieka), options – siūlomi sprendimai, pirmasis pažymėtas. */
+/** groups – kas jau veikia ir kas kuriama individualiai; desk – vienos situacijos pavyzdys: done – kas įvyksta savaime,
+    options – siūlomi sprendimai, pirmasis pažymėtas. */
 export type AssistSection = {
   type: "assist";
   id?: string;
-  areas: { title: string; text: string }[];
+  groups: { title: string; items: string[] }[];
   desk: {
     label: string;
+    tag: string;
     doneTitle: string;
-    done: { title: string; by: string }[];
+    done: string[];
     askTitle: string;
     ask: string;
     options: { title: string; text: string }[];
@@ -248,10 +250,11 @@ export type HomeContent = {
     order: AiCard & { window: OrderWindowText };
     analytics: AiCard & { window: ChatWindowText };
   };
-  services: Heading & { actions: ButtonAction[]; allLink: LinkRef; items: { title: string; text: string; href: string }[] };
+  services: Heading & { actions: ButtonAction[]; items: { title: string; text: string; href: string }[] };
   testimonials: Heading & { items: { quote: string; name: string; company: string }[] };
+  /** Trys eilutės. tag – laisvas tekstas: straipsnio tema arba rūšis, pvz., „Produkto naujiena“, „Patarimas“, „Rinkos aktualija“. */
   news: Heading & { link: LinkRef; items: { tag: string; title: string; href: string }[] };
-  start: Heading & { actions: ButtonAction[]; needs: string; pricingLink: LinkRef };
+  start: { title: string; pricingLink: LinkRef; options: { text: string; action: ButtonAction }[] };
 };
 type AiCard = { title: string; text: string; link: LinkRef };
 

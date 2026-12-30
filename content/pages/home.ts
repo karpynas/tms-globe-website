@@ -262,29 +262,31 @@ export const home: HomeContent = {
   },
   services: {
     title: "Paslaugos transporto įmonėms",
-    lead: "Padedame ir tada, kai naudojate kitą TMS arba sistemos dar neturite.",
-    actions: [{ label: "Aptarti poreikius", dialog: "needs", variant: "primary" }],
-    allLink: { label: "Visos paslaugos", href: "/lt/paslaugos/" },
+    lead: "Padedame tobulinti procesus, diegti sistemas ir automatizuoti darbą – nepriklausomai nuo naudojamos TMS.",
+    actions: [
+      { label: "Nemokama konsultacija", dialog: "consultation", variant: "primary" },
+      { label: "Visos paslaugos", href: "/lt/paslaugos/", variant: "secondary" },
+    ],
     items: [
       {
         title: "Procesų analizė ir konsultavimas",
-        text: "Analizuojame jūsų veiklos procesus ir padedame rasti efektyvesnius darbo organizavimo būdus.",
+        text: "Efektyvesni procesai ir aiškus pokyčių planas.",
         href: "/lt/paslaugos/procesu-analize/",
       },
       {
         title: "Sistemų diegimas",
-        text: "Paruošiame duomenis, teises, šablonus ir apmokome komandą.",
+        text: "Sistemų pritaikymas jūsų įmonės veiklai.",
         href: "/lt/paslaugos/diegimas/",
       },
       {
-        title: "Automatizavimas",
-        text: "Įvertiname, kurį rankinį darbą verta patikėti sistemai.",
+        title: "Automatizavimas ir AI",
+        text: "Mažiau rankinio darbo ir pasikartojančių užduočių.",
         href: "/lt/paslaugos/diegimas/#automatizavimas",
       },
       {
         title: "Individualūs sprendimai",
-        text: "Sujungiame naudojamas sistemas arba sukuriame trūkstamą funkciją.",
-        href: "/lt/paslaugos/diegimas/",
+        text: "Integracijos, įrankiai ir funkcijos pagal poreikį.",
+        href: "/lt/paslaugos/diegimas/#kryptys",
       },
     ],
   },
@@ -326,12 +328,20 @@ export const home: HomeContent = {
   },
   start: {
     title: "Nuo ko norite pradėti?",
-    lead: "Išbandote sistemą savo darbe. Užpildykite formą ir susisieksime dėl nemokamos bandomosios paskyros.",
-    actions: [
-      { label: "Išbandyti 30 dienų nemokamai", dialog: "trial", variant: "primary" },
-      { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "secondary" },
-    ],
-    needs: "Aptarti poreikius",
     pricingLink: { label: "Kaip nustatoma kaina", href: "/lt/kainodara/" },
+    options: [
+      {
+        text: "Dirbate su sistema patys. Susisieksime dėl bandomosios paskyros.",
+        action: { label: "Išbandyti 30 dienų nemokamai", dialog: "trial", variant: "primary" },
+      },
+      {
+        text: "Parodome, kaip TMS Globe veiktų pagal jūsų darbo eigą.",
+        action: { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "secondary" },
+      },
+      {
+        text: "Per 30 minučių aptariame procesus ir galimas kryptis, net jei naudojate kitą TMS.",
+        action: { label: "Nemokama konsultacija", dialog: "consultation", variant: "secondary" },
+      },
+    ],
   },
 };
