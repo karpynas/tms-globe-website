@@ -3,17 +3,17 @@ import type { Page } from "../types";
 export const page: Page = {
   path: "/lt/tms-sistema/",
   title: "Transporto valdymo sistema (TMS): kas tai? | TMS Globe",
-  description: "Kas yra TMS, iš kokių dalių sudaryta TMS Globe, kam ji tinka ir ko verta paklausti sistemos tiekėjo prieš renkantis.",
+  description: "Kas yra transporto valdymo sistema, iš kokių modulių sudaryta TMS Globe, kaip jie susiję ir kas su kuo dirba. Pažiūrėkite pristatymo įrašą.",
   sections: [
     {
       type: "hero",
       breadcrumbs: [{ label: "Pradžia", href: "/lt/" }, { label: "Sistema" }],
-      title: "Transporto valdymo sistema: kas tai ir ką apima TMS Globe",
-      size: 48,
-      lead: "Viena sistema užsakymams, vilkikams, vairuotojams, remontams, dokumentams ir finansams. Čia matysite, kaip šios dalys susijusios ir nuo ko pradėti.",
+      title: "Transporto valdymo sistema TMS Globe",
+      size: 54,
+      lead: "Užsakymai, planavimas, transporto parkas, vairuotojai, remontai, dokumentai ir finansai – vienoje sistemoje vežėjams ir ekspeditoriams.",
       actions: [
         { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
-        { label: "Aptarti poreikius", dialog: "needs", variant: "secondary" },
+        { label: "Išbandyti nemokamai", dialog: "trial", variant: "secondary" },
       ],
       media: {
         kind: "video",
@@ -23,20 +23,30 @@ export const page: Page = {
       },
     },
     {
-      type: "split",
+      type: "media",
       tone: "white",
       title: "Kas yra TMS?",
       paragraphs: [
         "TMS (angl. transport management system) – programa, kurioje transporto įmonė registruoja užsakymus, planuoja vilkikus, saugo dokumentus ir skaičiuoja reisų išlaidas.",
-        "Nuo atskirų Excel lentelių ji skiriasi tuo, kad tas pats adresas, kaina ar vilkikas įvedamas vieną kartą, o kiti darbai šiuos duomenis naudoja toliau.",
+        "Nuo atskirų Excel lentelių ji skiriasi tuo, kad adresas, kaina ar vilkikas įvedamas vieną kartą, o kiti darbai šiuos duomenis naudoja toliau.",
       ],
+      media: {
+        kind: "image",
+        src: "/images/ekranas-planavimo-kalendorius.webp",
+        alt: "TMS Globe planavimo kalendorius su vilkikais ir jų užsakymais",
+        width: 760,
+        height: 436,
+        phone: { width: 700, height: 300 },
+        caption: "TMS Globe planavimo kalendorius",
+      },
+      mediaWidth: 760,
     },
     {
       type: "table",
       tone: "gray",
-      title: "Iš ko sudaryta TMS Globe",
-      lead: "Kiekviena dalis turi savo užduotį, bet duomenys tarp jų nedubliuojami.",
-      columns: ["Dalis", "Ką joje tvarkote", "Kur duomenys naudojami toliau"],
+      title: "TMS Globe moduliai ir jų ryšiai",
+      lead: "Kiekvienas modulis turi savo užduotį, o jame suvesti duomenys naudojami kituose.",
+      columns: ["Modulis", "Ką joje tvarkote", "Kur duomenys naudojami toliau"],
       rows: [
         {
           title: "Užsakymai",
@@ -78,13 +88,18 @@ export const page: Page = {
           cells: ["Ryšys su GPS ir apskaitos sistemomis", "Planavimas, vairuotojai, finansai"],
           href: "/lt/integracijos/",
         },
+        {
+          title: "AI galimybės",
+          cells: ["Užsakymų nuskaitymas iš dokumentų, klausimai apie TMS duomenis", "Užsakymai, veiklos analizė"],
+          href: "/lt/ai/",
+        },
       ],
     },
     {
       type: "cards",
       tone: "dark",
-      title: "Tas pats reisas – keturiems žmonėms",
-      lead: "Kiekvienas atsidaro savo dalį, todėl nebereikia persiuntinėti lentelių. Prieigos teisės nustatomos kiekvienam naudotojui.",
+      title: "Visi dirba su tais pačiais reiso duomenimis",
+      lead: "Kiekvienas mato savo darbui reikalingą dalį. Prieigos teisės nustatomos kiekvienam naudotojui.",
       items: [
         {
           icon: "orders",
@@ -110,66 +125,17 @@ export const page: Page = {
       columns: 4,
     },
     {
-      type: "cards",
-      tone: "white",
-      title: "Kaip galime padėti jūsų transporto įmonei?",
-      size: "large",
-      items: [
-        {
-          title: "Ieškote transporto valdymo sistemos?",
-          points: [
-            "Vežate savo arba samdomu transportu",
-            "Norite valdyti procesus vienoje sistemoje",
-            "Siekiate geriau kontroliuoti veiklos rezultatus",
-          ],
-        },
-        {
-          title: "Jau turite sistemą ar kitų poreikių?",
-          points: [
-            "Procesų analizė ir konsultacijos",
-            "Rankinio darbo automatizavimas",
-            "Integracijos ir individualūs sprendimai",
-          ],
-          link: { label: "Susipažinti su paslaugomis", href: "/lt/paslaugos/" },
-        },
-      ],
-      columns: 2,
-    },
-    {
-      type: "rows",
-      tone: "gray",
-      title: "Penki klausimai, kuriuos verta užduoti bet kuriam TMS tiekėjui",
-      items: [
-        {
-          title: "1. Nuo ko pradėti?",
-          text: "Nebūtina diegti visko iš karto. Pirmiausia sutariame, kurios dalys jums svarbiausios.",
-        },
-        {
-          title: "2. Ar jungsis su mūsų sistemomis?",
-          text: "Pasitikrinkite dėl savo GPS ir apskaitos programos.",
-          link: { label: "TMS Globe integracijos", href: "/lt/integracijos/" },
-        },
-        {
-          title: "3. Kas perkels duomenis?",
-          text: "Klientus, adresus ir parko sąrašą galima įkelti iš Excel failų.",
-          link: { label: "Kaip vyksta diegimas", href: "/lt/paslaugos/diegimas/" },
-        },
-        {
-          title: "4. Kas padės po paleidimo?",
-          text: "Paklauskite, su kuo kalbėsite iškilus klausimui.",
-          link: { label: "Mūsų paslaugos", href: "/lt/paslaugos/" },
-        },
-        {
-          title: "5. Nuo ko priklauso kaina?",
-          text: "Nuo pasirinktų dalių, integracijų ir diegimo apimties.",
-          link: { label: "Kainodara", href: "/lt/kainodara/" },
-        },
-      ],
-    },
-    {
       type: "faq",
       title: "Dažni klausimai",
       items: [
+        {
+          question: "Ar būtina diegti visus modulius iš karto?",
+          answer: "Ne. Pirmiausia sutariame, kurios dalys jums svarbiausios, ir pradedame nuo jų.",
+        },
+        {
+          question: "Ar galima perkelti turimus duomenis?",
+          answer: "Taip. Klientus, adresus ir transporto parko sąrašą iš Excel failų įkeliame diegimo metu.",
+        },
         {
           question: "Ar TMS sistema reikalinga mažai įmonei?",
           answer: "Skaičiuokite ne vilkikus, o pasikartojantį darbą. Jei tą patį užsakymą perrašote kelis kartus arba sunku pasakyti, ar reisas uždirbo, sistema jau gali būti naudinga.",
@@ -191,24 +157,28 @@ export const page: Page = {
       items: [
         {
           title: "Vežėjams",
-          text: "Jei daugiausia vežate savo vilkikais",
+          text: "Planavimas, parkas ir reisų sąnaudos",
           href: "/lt/sprendimai/vezejams/",
         },
         {
           title: "Ekspeditoriams",
-          text: "Jei dirbate su samdomais vežėjais",
+          text: "Samdomi vežėjai, dokumentai ir marža",
           href: "/lt/sprendimai/ekspeditoriams/",
         },
-        { title: "AI galimybės", text: "Užsakymų nuskaitymas ir AI analitika", href: "/lt/ai/" },
+        {
+          title: "Diegimas ir konsultacijos",
+          text: "Procesų analizė, diegimas ir automatizavimas",
+          href: "/lt/paslaugos/",
+        },
       ],
     },
     {
       type: "cta",
-      title: "Pradėkime nuo jūsų darbo, o ne nuo funkcijų sąrašo",
-      lead: "Trumpai aptarsime, kaip dirbate dabar, ir parodysime tik jums svarbias dalis.",
+      title: "Susipažinkite su TMS Globe",
+      lead: "Demonstracijoje parodysime jūsų darbui svarbias dalis. Sistemą taip pat galite 30 dienų išbandyti nemokamai.",
       actions: [
         { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
-        { label: "Aptarti poreikius", dialog: "needs", variant: "secondary" },
+        { label: "Išbandyti nemokamai", dialog: "trial", variant: "secondary" },
       ],
     },
   ],

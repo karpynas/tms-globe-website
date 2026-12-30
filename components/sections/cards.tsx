@@ -1,7 +1,5 @@
-import type { Card, CardsSection, ReportSection, MediaSection, VideoPairSection } from "@/content/types";
+import type { Card, CardsSection, MediaSection } from "@/content/types";
 import { MediaBlock } from "@/components/media/MediaBlock";
-import { ReportCard } from "@/components/media/ReportCard";
-import { Video } from "@/components/media/Video";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Points } from "@/components/ui/Text";
@@ -81,42 +79,6 @@ export function MediaRow({ section }: { section: MediaSection }) {
         </div>
         <div className={cardStyles.media} data-framed>
           <MediaBlock media={section.media} />
-        </div>
-      </div>
-    </Section>
-  );
-}
-
-export function VideoPair({ section }: { section: VideoPairSection }) {
-  return (
-    <Section tone={section.tone}>
-      <SectionHeading title={section.title} lead={section.lead} />
-      <ul className={cardStyles.videoPair}>
-        {section.items.map((item) => (
-          <li key={item.id}>
-            <Video id={item.id} title={item.title} width={644} />
-            <p className={cardStyles.tag}>{item.tag}</p>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-            {item.caption && <p className={cardStyles.small}>{item.caption}</p>}
-          </li>
-        ))}
-      </ul>
-    </Section>
-  );
-}
-
-export function ReportExample({ section }: { section: ReportSection }) {
-  return (
-    <Section tone={section.tone}>
-      <SectionHeading title={section.title} lead={section.lead} />
-      <div className={cardStyles.report}>
-        <ReportCard report={section.report} framed />
-        <div className={cardStyles.reportAside}>
-          <h3>{section.aside.title}</h3>
-          {section.aside.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          {section.aside.note && <p className={cardStyles.small}>{section.aside.note}</p>}
-          <TextLink link={section.aside.link} />
         </div>
       </div>
     </Section>

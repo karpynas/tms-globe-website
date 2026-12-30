@@ -1,3 +1,4 @@
+import { processScene } from "../scenes";
 import type { Page } from "../types";
 
 export const page: Page = {
@@ -19,21 +20,14 @@ export const page: Page = {
         { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
         { label: "Žiūrėti vaizdo įrašą", href: "#video", variant: "secondary" },
       ],
-      media: {
-        kind: "image",
-        src: "/images/uzsakymu-sarasas-fragmentas3.webp",
-        alt: "TMS Globe užsakymų sąrašas su datomis, maršrutais ir būsenomis",
-        width: 820,
-        height: 470,
-        bleed: true,
-      },
+      media: processScene("order"),
     },
     {
       type: "cards",
       tone: "white",
-      title: "Vienas krovinys – du susieti užsakymai",
+      title: "Kliento ir pervežimo užsakymai susieti",
       size: "large",
-      lead: "Kai kliento laiškas, lentelė ir vežėjo sutartis yra atskirai, adresas ar kaina perrašomi kelis kartus. TMS Globe juos susieja.",
+      lead: "Pervežimas kuriamas iš kliento užsakymo, todėl adresų, datų ir krovinio duomenų perrašyti nereikia.",
       items: [
         {
           tag: "Ką sutarėte su klientu",
@@ -48,15 +42,57 @@ export const page: Page = {
         {
           tag: "Kas ir kuo veža",
           title: "Pervežimo užsakymas",
-          text: "Sukuriamas iš kliento užsakymo, todėl adresų ir krovinio iš naujo nevedate.",
+          text: "Čia nurodote, kas veš krovinį, ir matote pervežimo sąnaudas.",
           points: [
             "Savo vilkikas su puspriekabe arba samdomas vežėjas",
             "Keli tos pačios rūšies kroviniai viename reise",
-            "Sąnaudos, vykdymo būsena ir vežėjo sutartis",
+            "Vežėjo sutartis PDF formatu lietuvių, anglų, lenkų arba rusų kalba",
           ],
         },
       ],
       columns: 2,
+    },
+    {
+      type: "media",
+      tone: "dark",
+      reverse: true,
+      title: "Maršrutas ir preliminari savikaina",
+      paragraphs: [
+        "Pervežimo užsakyme matote maršrutą, atstumą, važiavimo laiką ir preliminarius kelių mokesčius pagal šalis. Pagal jūsų įmonės įkainius apskaičiuojama preliminari savikaina.",
+      ],
+      note: "Tai išankstinis vertinimas. Tikrosios kuro, kelių ir kitos išlaidos suvedamos vėliau.",
+      link: { label: "Kaip skaičiuojamas reiso rezultatas", href: "/lt/tms-sistema/finansai-ir-pelningumas/" },
+      media: {
+        kind: "image",
+        src: "/images/ekranas-reiso-marsrutas.webp",
+        alt: "Pervežimo užsakymo maršrutas žemėlapyje, atstumas, važiavimo laikas ir kelių mokesčiai pagal šalis",
+        width: 760,
+        height: 489,
+        phone: { width: 600, height: 386 },
+        caption: "Pervežimo užsakymo maršrutas. Žemėlapis © Esri",
+      },
+      mediaWidth: 760,
+    },
+    {
+      type: "statuses",
+      tone: "white",
+      title: "Pervežimų būsenos viename sąraše",
+      lead: "Visi vadybininkai mato, kas veža krovinį ir kokia pervežimo būsena. Įkėlus CMR, užsakymas pažymimas baigtu.",
+      statuses: [
+        { label: "Suplanuotas", color: "#84adff" },
+        { label: "Išsiųstas", color: "#0d1666", light: true },
+        { label: "Patvirtintas", color: "#94adff" },
+        { label: "Pakrautas", color: "#ead252" },
+        { label: "Iškrautas", color: "#e59c46" },
+        { label: "Baigtas", color: "#29c581" },
+      ],
+      image: {
+        src: "/images/ekranas-pervezimai.webp",
+        alt: "TMS Globe pervežimo užsakymų sąrašas su būsenomis",
+        width: 1312,
+        height: 614,
+        caption: "Pervežimo užsakymų sąrašas",
+      },
     },
     {
       type: "media",
@@ -78,76 +114,6 @@ export const page: Page = {
         caption: "Užsakymų valdymo demonstracija · 9 min. 35 s",
       },
       mediaWidth: 720,
-    },
-    {
-      type: "media",
-      tone: "dark",
-      reverse: true,
-      title: "Prieš priimdami krovinį matote maršrutą ir preliminarią savikainą",
-      paragraphs: [
-        "Žemėlapis parodo atstumą ir važiavimo laiką. Pervežimo užsakyme matote ir preliminarius kelių mokesčius, o pagal jūsų įmonės įkainius – preliminarią savikainą.",
-      ],
-      note: "Tai išankstinis vertinimas. Tikrosios kuro, kelių ir kitos išlaidos suvedamos vėliau.",
-      link: {
-        label: "Kaip skaičiuojamas reiso rezultatas",
-        href: "/lt/tms-sistema/finansai-ir-pelningumas/",
-      },
-      media: {
-        kind: "image",
-        src: "/images/uzsakymo-marsrutas.webp",
-        alt: "Pervežimo užsakymo maršrutas žemėlapyje ir sąnaudų laukai",
-        width: 720,
-        height: 364,
-        caption: "Pervežimo užsakymo maršrutas ir kelių mokesčiai pagal šalis",
-      },
-      mediaWidth: 720,
-    },
-    {
-      type: "statuses",
-      tone: "white",
-      title: "Vadybininkai mato tą pačią užsakymo būseną",
-      lead: "Nereikia klausti kolegos, ar vežėjas patvirtino ir ar krovinys jau iškrautas. Kai prie pervežimo įkeliamas CMR, užsakymas pažymimas baigtu.",
-      statuses: [
-        { label: "Suplanuotas", color: "#84adff" },
-        { label: "Išsiųstas", color: "#0d1666", light: true },
-        { label: "Patvirtintas", color: "#94adff" },
-        { label: "Pakrautas", color: "#ead252" },
-        { label: "Iškrautas", color: "#e59c46" },
-        { label: "Baigtas", color: "#29c581" },
-      ],
-      image: {
-        src: "/images/pervezimo-uzsakymai-fragmentas2.webp",
-        alt: "TMS Globe pervežimo užsakymų sąrašas su būsenomis",
-        width: 1312,
-        height: 530,
-        caption: "Pervežimo užsakymų sąrašas",
-      },
-    },
-    {
-      type: "rows",
-      tone: "gray",
-      title: "Kas vyksta toliau su tuo pačiu užsakymu",
-      items: [
-        {
-          title: "Sutartis vežėjui",
-          text: "PDF parengiamas iš užsakymo duomenų ir išsiunčiamas iš sistemos. Standartiniai šablonai – lietuvių, anglų, lenkų ir rusų kalbomis.",
-        },
-        {
-          title: "Priskyrimas vilkikui",
-          text: "Laisvą vilkiką randate kalendoriuje ir užsakymą užvelkate ant pasirinktos dienos.",
-          link: { label: "Transporto planavimas", href: "/lt/tms-sistema/transporto-planavimas/" },
-        },
-        {
-          title: "Krovinio dokumentai",
-          text: "CMR ir kiti failai laikomi prie užsakymo, todėl jų nereikia ieškoti pašte.",
-          link: { label: "Klientai ir dokumentai", href: "/lt/tms-sistema/klientai-ir-dokumentai/" },
-        },
-        {
-          title: "Sąskaita klientui",
-          text: "Baigtus užsakymus pažymite ir iš jų sukuriate vieną ar kelias sąskaitas.",
-          link: { label: "Finansai ir pelningumas", href: "/lt/tms-sistema/finansai-ir-pelningumas/" },
-        },
-      ],
     },
     {
       type: "faq",
@@ -173,22 +139,29 @@ export const page: Page = {
       title: "Susiję puslapiai",
       items: [
         {
-          title: "Ekspeditoriams",
-          text: "Kaip dirbti su samdomais vežėjais",
-          href: "/lt/sprendimai/ekspeditoriams/",
+          title: "Transporto planavimas",
+          text: "Vilkikų užimtumas ir reisai kalendoriuje",
+          href: "/lt/tms-sistema/transporto-planavimas/",
+        },
+        {
+          title: "Klientai ir dokumentai",
+          text: "Kontaktai, sutartys, CMR ir kiti failai",
+          href: "/lt/tms-sistema/klientai-ir-dokumentai/",
         },
         {
           title: "AI užsakymų nuskaitymas",
-          text: "Kaip iš laiško paruošiami užsakymo laukai",
+          text: "Kaip iš dokumento paruošiami užsakymo laukai",
           href: "/lt/ai/uzsakymu-nuskaitymas/",
         },
       ],
     },
     {
       type: "cta",
-      title: "Parodykite, kaip šiandien registruojate užsakymus",
+      title: "Pamatykite užsakymo kelią sistemoje",
       lead: "Demonstracijoje pereisime vieną užsakymą nuo gavimo iki vežėjo sutarties.",
-      actions: [{ label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" }],
+      actions: [
+        { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
+      ],
     },
   ],
 };

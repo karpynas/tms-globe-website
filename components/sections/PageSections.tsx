@@ -1,7 +1,7 @@
 import type { Section } from "@/content/types";
 import { articleSearchItems, videoSearchItems } from "@/lib/knowledge";
 import { Article } from "./Article";
-import { Cards, MediaRow, ReportExample, VideoPair } from "./cards";
+import { Cards, MediaRow } from "./cards";
 import {
   Columns, Cta, Faq, Flow, Questions, Quote, Related, Rows, Split, Statuses, Steps, Table, Team,
 } from "./content";
@@ -11,6 +11,8 @@ import { Assist } from "./Assist";
 import { CycleMap } from "./CycleMap";
 import { Knowledge } from "./Knowledge";
 import { ProcessMap } from "./ProcessMap";
+import { Section as SectionShell, SectionHeading } from "./Section";
+import { VideoPicker } from "./VideoPicker";
 
 /** Pagal turinio tipą parenka bendrą sekcijos komponentą. */
 function SectionView({ section }: { section: Section }) {
@@ -26,8 +28,13 @@ function SectionView({ section }: { section: Section }) {
     case "statuses": return <Statuses section={section} />;
     case "rows": return <Rows section={section} />;
     case "media": return <MediaRow section={section} />;
-    case "videoPair": return <VideoPair section={section} />;
-    case "report": return <ReportExample section={section} />;
+    case "videoPicker":
+      return (
+        <SectionShell tone={section.tone} id={section.id}>
+          <SectionHeading title={section.title} lead={section.lead} />
+          <VideoPicker items={section.items} />
+        </SectionShell>
+      );
     case "quote": return <Quote section={section} />;
     case "flow": return <Flow section={section} />;
     case "questions": return <Questions section={section} />;

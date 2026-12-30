@@ -22,18 +22,9 @@ export const page: Page = {
       media: { kind: "integrationMap" },
     },
     {
-      type: "split",
-      tone: "white",
-      title: "Tas pats adresas – trijose programose",
-      paragraphs: [
-        "Vadybininkas adresą suveda į TMS, vėliau perrašo į GPS sistemą, o buhalterė sąskaitą dar kartą įveda į apskaitos programą.",
-        "Integracija šį perrašymą pakeičia duomenų perdavimu. Žemiau – kas perduodama ir kuria kryptimi.",
-      ],
-    },
-    {
       type: "table",
       widths: [220, 540, 488],
-      tone: "gray",
+      tone: "white",
       title: "Kokie duomenys ir kuria kryptimi perduodami",
       columns: ["Sistema", "Į TMS Globe", "Iš TMS Globe"],
       rows: [
@@ -80,8 +71,8 @@ export const page: Page = {
     {
       type: "media",
       id: "video",
-      tone: "white",
-      title: "LocTracker: reisas išsiunčiamas, dokumentai grįžta",
+      tone: "gray",
+      title: "LocTracker: reisas vairuotojui, dokumentai – prie užsakymo",
       paragraphs: [
         "Vadybininkas patvirtina reisą planavimo kalendoriuje, o vairuotojas jį mato savo GPS įrenginyje. Pakeitus sustojimo būseną, ji pasikeičia ir TMS Globe.",
       ],
@@ -100,30 +91,27 @@ export const page: Page = {
     },
     {
       type: "cards",
-      tone: "gray",
-      title: "Kai tiesioginės jungties nereikia – užtenka failo",
+      tone: "white",
+      title: "Duomenų mainai failais",
+      size: "large",
       items: [
         {
-          title: "Kuro ir kelių išlaidos",
+          title: "Kuro ir kelių išlaidų importas",
           text: "Tiekėjo Excel arba CSV failą įkeliate pagal jam parengtą šabloną.",
           link: { label: "Pirkimai ir išlaidos", href: "/lt/tms-sistema/finansai-ir-pelningumas/" },
         },
         {
           title: "Sąskaitų eksportas į apskaitos sistemas",
-          text: "Pardavimo sąskaitas atsisiunčiate Excel formatu ir perduodate apskaitai. Agnum paruošiamas atskiras eksporto failas.",
-        },
-        {
-          title: "Duomenų eksportas",
-          text: "Sąskaitas, pirkimus ir ataskaitas atsisiunčiate tolesniam darbui.",
+          text: "Sąskaitų ir pirkimų duomenis atsisiunčiate ir perduodate apskaitai. Agnum paruošiamas atskiras eksporto failas.",
         },
       ],
-      columns: 3,
+      columns: 2,
     },
     {
       type: "steps",
       tone: "dark",
-      title: "Jūsų sistemos sąraše nėra?",
-      lead: "Parašykite, ką naudojate. Prieš ką nors žadėdami, patikriname, ar sistema leidžia keistis duomenimis.",
+      title: "Kaip prijungiama kita sistema",
+      lead: "Parašykite, ką naudojate. Pirmiausia patikriname, ar sistema leidžia keistis duomenimis.",
       items: [
         { title: "Poreikis", text: "Aptariame, kokių duomenų reikia ir kas juos dabar perrašo." },
         { title: "Patikra", text: "Įvertiname kitos sistemos sąsają (API) arba failų formatą." },

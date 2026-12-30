@@ -1,3 +1,4 @@
+import { processScene } from "../scenes";
 import type { Page } from "../types";
 
 export const page: Page = {
@@ -12,65 +13,87 @@ export const page: Page = {
         { label: "Sistema", href: "/lt/tms-sistema/" },
         { label: "Planavimas" },
       ],
-      title: "Transporto planavimas ir vilkikų užimtumas viename kalendoriuje",
-      size: 48,
-      lead: "Matote, kur ir kada dirba kiekvienas vilkikas, ir laisvam priskiriate naują užsakymą. Remontai ir kolegų komentarai – tame pačiame lange.",
+      title: "Transporto planavimas ir vilkikų užimtumas",
+      size: 54,
+      lead: "Viename kalendoriuje matote, kur ir kada dirba kiekvienas vilkikas, kokie remontai suplanuoti, ir laisvam vilkikui priskiriate naują užsakymą.",
       actions: [
         { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
         { label: "Žiūrėti vaizdo įrašą", href: "#video", variant: "secondary" },
       ],
       media: {
         kind: "image",
-        src: "/images/planavimo-kalendorius-fragmentas2.webp",
+        src: "/images/ekranas-planavimo-kalendorius.webp",
         alt: "TMS Globe planavimo kalendorius: vilkikai, užsakymai ir jų būsenos pagal dienas",
-        width: 820,
-        height: 470,
+        width: 942,
+        height: 540,
+        phone: { width: 700, height: 300 },
         bleed: true,
       },
     },
     {
-      type: "split",
+      type: "media",
       tone: "white",
-      title: "Kuris vilkikas laisvas ketvirtadienį?",
+      title: "Kaip užsakymas priskiriamas vilkikui",
       paragraphs: [
-        "Jei atsakymo reikia ieškoti keliose lentelėse ar klausti kolegų, laisvas vilkikas pastebimas per vėlai.",
-        "Kalendoriuje kiekviena eilutė yra vilkikas, o kiekvienas stulpelis – diena. Tuščias langelis iš karto parodo laisvą laiką.",
+        "Kiekviena kalendoriaus eilutė yra vilkikas, stulpelis – diena. Naują užsakymą iš sąrašo užvelkate ant laisvos dienos, ir sistema sukuria pervežimo užsakymą.",
       ],
+      points: [
+        "Filtrai pagal vadybininką, puspriekabės tipą, pakrovimo ar iškrovimo šalį",
+        "Pakrovimas ir iškrovimas iš karto matomi vilkiko eilutėje",
+        "Komentarai kolegoms prie konkretaus vilkiko ir dienos",
+      ],
+      media: processScene("plan"),
+      mediaWidth: 820,
     },
     {
-      type: "steps",
+      type: "media",
       tone: "gray",
-      title: "Nuo laisvos dienos iki priskirto reiso",
-      items: [
-        {
-          title: "Randate laisvą vilkiką",
-          text: "Kalendorių filtruojate pagal vadybininką, puspriekabės tipą, pakrovimo ar iškrovimo šalį.",
-        },
-        {
-          title: "Patikrinate, ar jis tinka",
-          text: "Prie vilkiko matote puspriekabės tipą ir įrangą, artėjančias apžiūros datas ir suplanuotus remontus.",
-        },
-        {
-          title: "Užvelkate užsakymą",
-          text: "Naują užsakymą iš sąrašo nutempiate ant pasirinktos dienos. Sistema sukuria pervežimo užsakymą.",
-        },
+      reverse: true,
+      title: "Vilkiko, vairuotojo ir remontų informacija kartu",
+      paragraphs: [
+        "Prieš priskirdami reisą patikrinate, ar vilkikas ir vairuotojas tą dieną gali važiuoti.",
       ],
-      image: {
-        src: "/images/planavimo-kalendorius-nauji-uzsakymai-fragmentas2.webp",
-        alt: "TMS Globe planavimo kalendorius su naujų užsakymų sąrašu",
-        width: 1312,
-        height: 540,
-        caption: "Kairėje – nauji užsakymai, dešinėje – vilkikai",
+      points: [
+        "Suplanuoti remontai ir jų svarba",
+        "Artėjančios techninės apžiūros ir kitos datos",
+        "Puspriekabės tipas ir įranga",
+        "Paskutinė vilkiko vieta žemėlapyje",
+        "Likęs vairuotojo vairavimo laikas ir poilsio pradžia",
+      ],
+      note: "Vietą, vairavimo ir poilsio laiką perduoda prijungta GPS sistema. Kokius duomenis matysite, priklauso nuo jos tiekėjo.",
+      link: { label: "Vairavimo ir poilsio laikas", href: "/lt/tms-sistema/vairuotoju-valdymas/" },
+      media: {
+        kind: "image",
+        src: "/images/ekranas-vilkiko-ispejimai.webp",
+        alt: "Kalendoriaus eilutės: prie vilkiko matomi suplanuoti remontai ir raudonas įspėjimas apie techninį aptarnavimą",
+        width: 640,
+        height: 467,
+        phone: { width: 480, height: 350 },
+        caption: "Suplanuoti remontai ir artėjančio aptarnavimo įspėjimas prie vilkiko",
       },
+      mediaWidth: 640,
+    },
+    {
+      type: "media",
+      tone: "dark",
+      title: "Reisas išsiunčiamas vairuotojui",
+      paragraphs: [
+        "Patvirtintas pervežimas su pakrovimo ir iškrovimo adresais perduodamas į vairuotojo naudojamą GPS įrenginį. Vairuotojui pažymėjus pakrovimą ar iškrovimą, pasikeičia ir užsakymo būsena.",
+        "Jei planas keičiasi, vairuotojui parašote tiesiai iš valdymo centro.",
+      ],
+      note: "Reikia palaikomos GPS sistemos. Galimybės priklauso nuo jos tiekėjo.",
+      link: { label: "Palaikomos GPS sistemos", href: "/lt/integracijos/" },
+      media: processScene("drive"),
+      mediaWidth: 820,
     },
     {
       type: "media",
       id: "video",
       tone: "white",
       reverse: true,
-      title: "Kaip dirbama su kalendoriumi",
+      title: "Išsami kalendoriaus demonstracija",
       paragraphs: [
-        "Įraše matysite, kaip peržiūrimas vilkikų užimtumas ir kaip naujas užsakymas atsiduria vilkiko eilutėje.",
+        "Įraše parodyta, kaip peržiūrimas vilkikų užimtumas ir kaip suplanuojamas naujas užsakymas.",
       ],
       link: { label: "Kaip užregistruojamas pats užsakymas", href: "/lt/tms-sistema/uzsakymu-valdymas/" },
       media: {
@@ -80,70 +103,6 @@ export const page: Page = {
         caption: "Planavimo kalendoriaus demonstracija · 4 min. 20 s",
       },
       mediaWidth: 720,
-    },
-    {
-      type: "cards",
-      tone: "gray",
-      title: "Ką dar matote prie vilkiko",
-      items: [
-        {
-          icon: "orders",
-          title: "Reisų būsenos",
-          text: "Kuris krovinys suplanuotas, pakrautas ar jau iškrautas.",
-        },
-        {
-          icon: "repairs",
-          title: "Remontai",
-          text: "Suplanuotas servisas matomas tą pačią dieną, todėl jai nesuplanuojate reiso.",
-          link: { label: "Remontų valdymas", href: "/lt/tms-sistema/remontu-valdymas/" },
-        },
-        {
-          icon: "planning",
-          title: "Artėjančios datos",
-          text: "Įspėjimas, kai artėja techninės apžiūros ar kita svarbi data.",
-          link: { label: "Transporto parkas", href: "/lt/tms-sistema/transporto-parko-valdymas/" },
-        },
-        {
-          icon: "message",
-          title: "Komentarai",
-          text: "Pastaba kolegai prie konkretaus vilkiko ir dienos, pavyzdžiui, „keičiame vairuotoją“.",
-        },
-        {
-          icon: "integrations",
-          title: "Vilkiko vieta",
-          text: "Paskutinė GPS vieta žemėlapyje, jei prijungta jūsų GPS sistema.",
-          link: { label: "Integracijos", href: "/lt/integracijos/" },
-        },
-        {
-          icon: "user",
-          title: "Vairavimo ir poilsio laikas",
-          text: "Kiek vairuotojas dar gali vairuoti ir iki kada turi pradėti poilsį, jei šiuos duomenis perduoda jūsų GPS sistema.",
-          link: { label: "Vairuotojų valdymas", href: "/lt/tms-sistema/vairuotoju-valdymas/" },
-        },
-      ],
-      columns: 3,
-    },
-    {
-      type: "media",
-      tone: "dark",
-      title: "Suplanuotą reisą išsiunčiate vairuotojui",
-      paragraphs: [
-        "Patvirtintas pervežimas su pakrovimo ir iškrovimo adresais perduodamas į vairuotojo naudojamą GPS įrenginį. Jei planas keičiasi, vairuotojui parašote tiesiai iš valdymo centro.",
-      ],
-      note: "Reikia palaikomos GPS sistemos. Galimybės priklauso nuo jos tiekėjo.",
-      link: { label: "Palaikomos GPS sistemos", href: "/lt/integracijos/" },
-      media: {
-        kind: "facts",
-        rows: [
-          { label: "Pakrovimas", value: "Vert-Saint-Denis, 15:00–17:00" },
-          { label: "Iškrovimas", value: "Bad Karlshafen, 16:00–18:00" },
-          { label: "Vilkikas", value: "AAA111 / SEM852" },
-          { label: "Būsena", value: "Išsiųstas", accent: "blue" },
-        ],
-        icon: "fleet",
-        title: "Reisas TROR24040012",
-      },
-      mediaWidth: 560,
     },
     {
       type: "faq",
@@ -170,8 +129,13 @@ export const page: Page = {
       items: [
         {
           title: "Vežėjams",
-          text: "Kaip planavimas siejasi su parku ir reiso rezultatu",
+          text: "Planavimas, parkas ir reisų sąnaudos",
           href: "/lt/sprendimai/vezejams/",
+        },
+        {
+          title: "Remontų valdymas",
+          text: "Gedimai, planuojami darbai ir išlaidos",
+          href: "/lt/tms-sistema/remontu-valdymas/",
         },
         {
           title: "Vairuotojų valdymas",
@@ -182,9 +146,11 @@ export const page: Page = {
     },
     {
       type: "cta",
-      title: "Pažiūrėkime į jūsų savaitės planą",
-      lead: "Demonstracijoje parodysime, kaip jūsų vilkikai ir reisai atrodytų kalendoriuje.",
-      actions: [{ label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" }],
+      title: "Pamatykite planavimo kalendorių",
+      lead: "Demonstracijoje parodysime, kaip jame atrodytų jūsų vilkikai ir reisai.",
+      actions: [
+        { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
+      ],
     },
   ],
 };

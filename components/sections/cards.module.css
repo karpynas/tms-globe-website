@@ -141,41 +141,8 @@
   color: var(--muted);
 }
 
-.videoPair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-.videoPair li {
-  display: grid;
-  gap: 12px;
-  align-content: start;
-}
-.videoPair h3,
-.reportAside h3 {
-  font-size: var(--h3);
-  line-height: var(--h3-lh);
-  letter-spacing: -0.005em;
-}
-.videoPair p:not(.tag),
-.reportAside p {
-  color: var(--muted);
-}
-
-.report {
-  display: grid;
-  grid-template-columns: 860fr 396fr;
-  gap: 56px;
-  align-items: center;
-}
-.reportAside {
-  display: grid;
-  gap: 14px;
-}
-
 @media (max-width: 1199px) {
-  .mediaRow,
-  .report {
+  .mediaRow {
     gap: 48px;
   }
   .grid[data-columns="4"] {
@@ -188,8 +155,7 @@
 
 @media (max-width: 959px) {
   .mediaRow,
-  .mediaRow[data-reverse="true"],
-  .report {
+  .mediaRow[data-reverse="true"] {
     grid-template-columns: 1fr;
     gap: 28px;
   }
@@ -210,15 +176,8 @@
 
 @media (max-width: 767px) {
   .grid[data-columns],
-  .videoPair {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
   .grid[data-size="large"] {
     gap: 16px;
-  }
-  .videoPair {
-    gap: 36px;
   }
   .card {
     padding: 22px 20px;
@@ -234,8 +193,7 @@
     align-self: stretch;
   }
   .mediaRow,
-  .mediaRow[data-reverse="true"],
-  .report {
+  .mediaRow[data-reverse="true"] {
     gap: 24px;
   }
 }

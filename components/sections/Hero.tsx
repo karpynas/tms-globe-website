@@ -22,7 +22,7 @@ function Breadcrumbs({ items }: { items: HeroSection["breadcrumbs"] }) {
 
 export function Hero({ section }: { section: HeroSection }) {
   const { media, contacts } = section;
-  const layout = contacts ? "contacts" : !media ? "plain" : media.kind === "image" && media.bleed ? "bleed" : "media";
+  const layout = contacts ? "contacts" : !media ? "plain" : media.kind === "image" && media.bleed ? "bleed" : media.kind === "processScene" ? "scene" : "media";
   return (
     <section className={styles.hero} data-tone="dark" data-layout={layout}>
       <Breadcrumbs items={section.breadcrumbs} />

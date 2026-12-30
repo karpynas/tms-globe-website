@@ -568,7 +568,7 @@
     padding: 22px 20px;
   }
   .screen img {
-    min-height: 240px;
+    min-height: 330px;
     object-fit: cover;
     object-position: left top;
   }

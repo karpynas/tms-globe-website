@@ -1,3 +1,4 @@
+import { processScene } from "../scenes";
 import type { Page } from "../types";
 
 export const page: Page = {
@@ -12,36 +13,17 @@ export const page: Page = {
         { label: "Sistema", href: "/lt/tms-sistema/" },
         { label: "Klientai ir dokumentai" },
       ],
-      title: "Klientai, vežėjai ir krovinių dokumentai prie užsakymo",
+      title: "Klientų, vežėjų ir krovinių dokumentų valdymas",
       size: 48,
       lead: "Klientų ir vežėjų duomenis suvedate vieną kartą, o sutartis, CMR ir kitus failus laikote prie to užsakymo, kuriam jie priklauso.",
       actions: [{ label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" }],
-      media: {
-        kind: "facts",
-        rows: [
-          { label: "Kliento užsakymas", value: "PDF" },
-          { label: "Vežėjo sutartis", value: "Išsiųsta" },
-          { label: "CMR", value: "Įkeltas" },
-          { label: "Palečių lapas", value: "Įkeltas" },
-          { label: "Sąskaita klientui", value: "Paruošta", accent: "blue" },
-        ],
-        icon: "purchases",
-        title: "Užsakymo dokumentai",
-      },
-    },
-    {
-      type: "split",
-      tone: "white",
-      title: "Klientas prašo CMR kopijos, o ji – kolegos pašte",
-      paragraphs: [
-        "Kol dokumentas randamas, sąskaita stovi, o klientas laukia.",
-        "Kai failai laikomi prie užsakymo, juos randa kiekvienas teisę turintis kolega. Statistikoje atskirai matyti, kuriems užsakymams dar trūksta CMR.",
-      ],
+      media: processScene("documents"),
     },
     {
       type: "steps",
-      tone: "gray",
+      tone: "white",
       title: "Nuo CMR iki sąskaitos klientui",
+      lead: "Dokumentus prie užsakymo mato visi teisę turintys kolegos. Statistikoje atskirai rodoma, kuriems užsakymams dar trūksta CMR.",
       items: [
         {
           title: "Įkeliate CMR",
@@ -59,13 +41,13 @@ export const page: Page = {
     },
     {
       type: "cards",
-      tone: "white",
-      title: "Klientai ir vežėjai viename sąraše",
+      tone: "gray",
+      title: "Klientų ir vežėjų kortelės",
       size: "large",
       items: [
         {
           title: "Klientas",
-          text: "Duomenys, kurie patys atsiranda naujame užsakyme ir sąskaitoje.",
+          text: "Duomenys, naudojami naujame užsakyme ir sąskaitoje.",
           points: [
             "Rekvizitai, kontaktinis asmuo, adresai",
             "Apmokėjimo terminas",
@@ -90,7 +72,7 @@ export const page: Page = {
       type: "table",
       widths: [330, 520, 398],
       tone: "dark",
-      title: "Koks dokumentas kur saugomas",
+      title: "Kur saugomi dokumentai",
       columns: ["Kur", "Dokumentai", "Kam prireikia"],
       rows: [
         {
@@ -133,21 +115,28 @@ export const page: Page = {
       items: [
         {
           title: "Užsakymų valdymas",
-          text: "Kaip kliento užsakymas tampa pervežimu",
+          text: "Klientų ir pervežimo užsakymai",
           href: "/lt/tms-sistema/uzsakymu-valdymas/",
         },
         {
+          title: "Finansai ir pelningumas",
+          text: "Sąskaitos, pirkimai ir reisų rezultatas",
+          href: "/lt/tms-sistema/finansai-ir-pelningumas/",
+        },
+        {
           title: "Integracijos",
-          text: "Kaip dokumentai atkeliauja iš LocTracker",
+          text: "Kokius duomenis perduoda GPS ir apskaitos sistemos",
           href: "/lt/integracijos/",
         },
       ],
     },
     {
       type: "cta",
-      title: "Kur šiandien laikote CMR?",
-      lead: "Demonstracijoje parodysime dokumento kelią nuo iškrovimo iki sąskaitos.",
-      actions: [{ label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" }],
+      title: "Pamatykite dokumentų valdymą",
+      lead: "Demonstracijoje parodysime dokumento kelią nuo iškrovimo iki sąskaitos klientui.",
+      actions: [
+        { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
+      ],
     },
   ],
 };

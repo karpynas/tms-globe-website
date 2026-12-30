@@ -1,8 +1,9 @@
+import { processScene } from "../scenes";
 import type { Page } from "../types";
 
 export const page: Page = {
   path: "/lt/sprendimai/ekspeditoriams/",
-  title: "TMS ekspeditoriams – ekspedijavimo programa | TMS Globe",
+  title: "TMS ekspeditoriams – ekspedijavimo programa | TMS Globe",
   description: "Ekspedijavimo programa darbui su samdomais vežėjais: kliento užsakymas, vežėjo sutartis, CMR, abi kainos ir užsakymo marža.",
   sections: [
     {
@@ -10,74 +11,65 @@ export const page: Page = {
       breadcrumbs: [{ label: "Pradžia", href: "/lt/" }, { label: "Ekspeditoriams" }],
       title: "TMS ekspeditoriams: nuo kliento užsakymo iki maržos",
       size: 48,
-      lead: "Kliento užsakymas, samdomas vežėjas, sutartis, CMR ir abi kainos – vienoje ekspedijavimo programoje.",
+      lead: "Klientų užsakymai, samdomi vežėjai, sutartys, CMR ir abi kainos – vienoje ekspedijavimo programoje.",
       actions: [
         { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
         { label: "Išbandyti nemokamai", dialog: "trial", variant: "secondary" },
       ],
       media: {
-        kind: "photoFacts",
+        kind: "photoScreen",
         src: "/images/specialistas-biure.webp",
         alt: "Transporto specialistas dirba biure prie lango",
         width: 640,
         height: 418,
-        facts: {
-          rows: [
-            { label: "Klientas moka", value: "1 450 EUR" },
-            { label: "Sutarta su vežėju", value: "1 200 EUR" },
-            { label: "Vežėjo sutartis", value: "Išsiųsta" },
-            { label: "Preliminari marža", value: "250 EUR", accent: "blue" },
-          ],
-          icon: "invoices",
-          title: "Vieno pervežimo kaina",
+        screen: {
+          src: "/images/ekranas-krovinio-perdavimas.webp",
+          alt: "Pervežimo užsakyme pažymėta, kad krovinys perduodamas vežėjui, ir įrašyta sutarta 640 EUR kaina",
+          width: 437,
+          height: 105,
         },
       },
-    },
-    {
-      type: "steps",
-      tone: "white",
-      title: "Kaip vyksta pervežimas su samdomu vežėju",
-      lead: "Adresus ir krovinį įvedate vieną kartą. Vežėjo užsakymas, sutartis ir sąskaita remiasi tais pačiais duomenimis.",
-      items: [
-        {
-          title: "Kliento užsakymas",
-          text: "Įrašote kainą, adresus ir krovinį. Jei viršytas kliento kredito limitas, sistema įspėja.",
-        },
-        {
-          title: "Vežėjas",
-          text: "Iš kliento užsakymo sukuriate pervežimą, parenkate vežėją ir įrašote sutartą kainą.",
-        },
-        {
-          title: "Sutartis",
-          text: "PDF parengiamas lietuvių, anglų, lenkų arba rusų kalba ir išsiunčiamas iš sistemos.",
-        },
-        {
-          title: "CMR ir sąskaitos",
-          text: "Gautą CMR prisegate prie pervežimo, klientui išrašote sąskaitą.",
-        },
-      ],
     },
     {
       type: "media",
-      id: "video",
-      tone: "gray",
-      title: "Pažiūrėkite, kaip dirbama su užsakymais",
+      tone: "white",
+      title: "Krovinio perdavimas samdomam vežėjui",
       paragraphs: [
-        "Vadybininkai mato tą patį pervežimų sąrašą: kas veža, kokia būsena ir ar jau yra dokumentai. Kolegai atostogaujant, jo pervežimus gali tęsti kitas žmogus.",
+        "Iš kliento užsakymo sukuriate pervežimą, parenkate vežėją ir įrašote sutartą kainą. Adresų, datų ir krovinio duomenų iš naujo vesti nereikia.",
       ],
-      link: { label: "Visos užsakymų valdymo galimybės", href: "/lt/tms-sistema/uzsakymu-valdymas/" },
+      points: [
+        "Įspėjimas, kai viršytas kliento kredito limitas",
+        "Vežėjas, jo transportas ir sutarta kaina prie pervežimo",
+        "Visi vadybininkai mato tą patį pervežimų sąrašą ir būsenas",
+      ],
+      link: { label: "Užsakymų valdymas", href: "/lt/tms-sistema/uzsakymu-valdymas/" },
       media: {
-        kind: "video",
-        id: "md4pDJVtiWw",
-        title: "Užsakymų valdymas",
-        caption: "Užsakymų valdymo demonstracija · 9 min. 35 s",
+        kind: "image",
+        src: "/images/ekranas-perduotas-pervezimas.webp",
+        alt: "Pervežimo užsakymas, perduotas samdomam vežėjui: vežėjas, transportas, būsena, sutarta kaina, pakrovimo ir iškrovimo adresai",
+        width: 760,
+        height: 449,
+        phone: { width: 800, height: 298 },
+        caption: "Samdomam vežėjui perduotas pervežimas",
       },
-      mediaWidth: 720,
+      mediaWidth: 760,
+    },
+    {
+      type: "media",
+      tone: "gray",
+      reverse: true,
+      title: "Sutartis, CMR ir atsiskaitymai",
+      paragraphs: [
+        "Vežėjo sutartis parengiama iš užsakymo duomenų lietuvių, anglų, lenkų arba rusų kalba ir išsiunčiama iš sistemos. Gautas CMR prisegamas prie pervežimo, o klientui išrašoma sąskaita.",
+      ],
+      link: { label: "Sąskaitos ir pirkimai", href: "/lt/tms-sistema/finansai-ir-pelningumas/" },
+      media: processScene("documents"),
+      mediaWidth: 820,
     },
     {
       type: "cards",
       tone: "dark",
-      title: "Ką matote apie vežėją prieš perduodami krovinį",
+      title: "Vežėjo informacija prieš perduodant krovinį",
       items: [
         {
           icon: "purchases",
@@ -106,8 +98,8 @@ export const page: Page = {
       type: "table",
       widths: [300, 560, 388],
       tone: "white",
-      title: "Iš ko susideda užsakymo marža",
-      lead: "Pajamos ir sąnaudos kaupiasi dirbant, todėl mėnesio gale jų nereikia rinkti iš laiškų.",
+      title: "Užsakymo maržos kontrolė",
+      lead: "Kliento ir vežėjo kainos lieka prie užsakymo, todėl maržą matote už bet kurį laikotarpį.",
       columns: ["Skaičius", "Iš kur jis atsiranda", "Kada jį turite"],
       rows: [
         {
@@ -127,16 +119,6 @@ export const page: Page = {
           ],
         },
       ],
-    },
-    {
-      type: "split",
-      tone: "gray",
-      title: "Turite ir savo vilkikų?",
-      paragraphs: [
-        "Tą patį kliento užsakymą galite vežti patys arba perduoti samdomam vežėjui. Pasirenkate kurdami pervežimą.",
-        "Savo vilkikus planuojate kalendoriuje, kartu su jų remontais ir vairuotojais.",
-      ],
-      link: { label: "Kaip sistema padeda vežėjams", href: "/lt/sprendimai/vezejams/" },
     },
     {
       type: "faq",
@@ -162,25 +144,25 @@ export const page: Page = {
       title: "Susiję puslapiai",
       items: [
         {
+          title: "Vežėjams",
+          text: "Jei dalį krovinių vežate savo vilkikais",
+          href: "/lt/sprendimai/vezejams/",
+        },
+        {
           title: "AI užsakymų nuskaitymas",
-          text: "Kai klientai užsakymus siunčia skirtingais dokumentais",
+          text: "Kaip iš dokumento paruošiami užsakymo laukai",
           href: "/lt/ai/uzsakymu-nuskaitymas/",
         },
         {
           title: "Klientai ir dokumentai",
-          text: "Kur saugomos sutartys, CMR ir kiti failai",
+          text: "Kontaktai, sutartys, CMR ir kiti failai",
           href: "/lt/tms-sistema/klientai-ir-dokumentai/",
-        },
-        {
-          title: "Procesų analizė",
-          text: "Kai tą patį darbą atlieka keli vadybininkai",
-          href: "/lt/paslaugos/procesu-analize/",
         },
       ],
     },
     {
       type: "cta",
-      title: "Pereikime vieną jūsų pervežimą",
+      title: "Pamatykite pervežimą su samdomu vežėju",
       lead: "Demonstracijoje parodysime kelią nuo kliento užsakymo iki maržos.",
       actions: [
         { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },

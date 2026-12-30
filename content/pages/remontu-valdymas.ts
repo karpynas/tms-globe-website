@@ -35,34 +35,38 @@ export const page: Page = {
       },
     },
     {
-      type: "steps",
+      type: "media",
       tone: "white",
-      title: "Vienas gedimas nuo pastabos iki sąskaitos",
-      lead: "Vairuotojas paskambina dėl susidėvėjusių padangų. Kad skambutis nepasimestų, jis tampa įrašu sistemoje.",
-      items: [
-        {
-          title: "Užfiksuojate",
-          text: "Aprašote problemą ir nurodote svarbą: žemą, vidutinę ar aukštą.",
-        },
-        { title: "Suplanuojate", text: "Parenkate servisą, datą ir laiką." },
-        {
-          title: "Matote kalendoriuje",
-          text: "Remontas rodomas prie vilkiko, todėl vadybininkas tai dienai neplanuoja reiso.",
-        },
-        { title: "Užbaigiate", text: "Įrašote kainą ir susiejate su serviso sąskaita." },
+      title: "Suplanuoti ir baigti darbai viename lange",
+      paragraphs: [
+        "Užfiksuotas gedimas lieka tarp aktyvių darbų, kol jį suplanuojate ir užbaigiate. Baigti darbai sugrupuojami pagal mėnesius, todėl prieš naują remontą matote, kas jau buvo daryta.",
       ],
+      points: [
+        "Svarba: žema, vidutinė arba aukšta",
+        "Servisas, planuojama data ir laikas",
+        "Failai ir komentarai prie darbo",
+        "Ta pati tvarka puspriekabėms",
+      ],
+      note: "Su dalimi GPS sistemų prie vilkiko remonto užfiksuojama ir rida.",
+      media: {
+        kind: "image",
+        src: "/images/ekranas-remontai.webp",
+        alt: "Vilkiko remontų langas: aktyvūs darbai su svarba, servisu ir data, žemiau – baigti darbai su kaina ir sąskaita",
+        width: 760,
+        height: 453,
+        phone: { width: 760, height: 340 },
+        caption: "Vilkiko aktyvūs ir baigti remontai",
+      },
+      mediaWidth: 760,
     },
     {
       type: "media",
       id: "video",
       tone: "gray",
-      title: "Kaip registruojamas remontas",
+      reverse: true,
+      title: "Remonto registravimas ir planavimas",
       paragraphs: [
-        "Vilkiko lange matote dvi dalis: aktyvius darbus, kuriuos dar reikia atlikti, ir jau baigtus.",
-      ],
-      points: [
-        "Prie darbo galima prisegti failus ir palikti komentarą",
-        "Ta pati tvarka tinka ir puspriekabėms",
+        "Įraše parodyta, kaip užregistruojamas gedimas, suplanuojamas servisas ir kur matoma remontų istorija. Suplanuotas darbas rodomas ir reisų kalendoriuje, todėl tą dieną vilkikui reisas neskiriamas.",
       ],
       link: {
         label: "Kaip remontas matomas planuojant reisus",
@@ -77,31 +81,9 @@ export const page: Page = {
       mediaWidth: 720,
     },
     {
-      type: "media",
-      tone: "dark",
-      reverse: true,
-      title: "Kada paskutinį kartą keitėme padangas?",
-      paragraphs: [
-        "Baigti darbai sugrupuoti pagal mėnesius: data, darbas, kiekis, kaina ir servisas. Prieš naują remontą matote, kas jau buvo daryta.",
-      ],
-      note: "Su dalimi GPS sistemų prie vilkiko remonto užfiksuojama ir rida.",
-      media: {
-        kind: "facts",
-        rows: [
-          { label: "2024-07-29 · Techninis aptarnavimas", value: "100,00 EUR" },
-          { label: "2024-05-29 · Techninis aptarnavimas", value: "500,00 EUR" },
-          { label: "2024-04-12 · Padangų keitimas", value: "620,00 EUR" },
-          { label: "Servisas", value: "Servisas 1, Servisas 2", accent: "blue" },
-        ],
-        icon: "repairs",
-        title: "Baigti darbai · FHG445",
-      },
-      mediaWidth: 560,
-    },
-    {
       type: "rows",
       tone: "white",
-      title: "Kiek iš tikrųjų kainuoja vilkiko priežiūra",
+      title: "Remontų išlaidos",
       items: [
         {
           title: "Sąskaita prie darbo",
@@ -155,9 +137,11 @@ export const page: Page = {
     },
     {
       type: "cta",
-      title: "Kur šiandien užrašote gedimus?",
-      lead: "Demonstracijoje parodysime, kaip tie patys įrašai virstų planu ir istorija.",
-      actions: [{ label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" }],
+      title: "Pamatykite remontų modulį",
+      lead: "Demonstracijoje parodysime kelią nuo užfiksuoto gedimo iki serviso sąskaitos.",
+      actions: [
+        { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
+      ],
     },
   ],
 };

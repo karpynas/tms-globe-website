@@ -52,6 +52,10 @@
   grid-template-columns: 540fr 708fr;
   gap: 64px;
 }
+[data-layout="scene"] .content {
+  grid-template-columns: 500fr 760fr;
+  gap: 52px;
+}
 [data-layout="contacts"] .content {
   grid-template-columns: 740fr 500fr;
 }
@@ -159,7 +163,8 @@
     padding-bottom: 64px;
   }
   .content,
-  [data-layout="bleed"] .content {
+  [data-layout="bleed"] .content,
+  [data-layout="scene"] .content {
     gap: 48px;
   }
   .hero h1 {
@@ -170,6 +175,7 @@
 @media (max-width: 959px) {
   .content,
   [data-layout="bleed"] .content,
+  [data-layout="scene"] .content,
   [data-layout="contacts"] .content,
   [data-layout="plain"] .text {
     grid-template-columns: 1fr;
@@ -201,7 +207,8 @@
     line-height: 1.12;
   }
   .content,
-  [data-layout="bleed"] .content {
+  [data-layout="bleed"] .content,
+  [data-layout="scene"] .content {
     gap: 28px;
   }
   .text {

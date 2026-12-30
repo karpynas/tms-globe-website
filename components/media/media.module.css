@@ -19,6 +19,7 @@
   border: 1px solid var(--line-strong);
 }
 .bleed {
+  aspect-ratio: var(--ratio);
   width: 100%;
   overflow: hidden;
   border: 1px solid var(--navy-outline);
@@ -78,70 +79,34 @@
   }
 }
 
-.facts {
-  display: grid;
-  gap: 14px;
-  padding: 26px 28px;
-  border-radius: var(--radius);
-}
-.factsTitle {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  line-height: 24px;
-  font-weight: 500;
-}
-.factsTitle svg {
-  flex: none;
-  color: var(--blue);
-}
-.facts dl div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 20px;
-}
-.facts dt {
-  color: var(--muted);
-}
-.facts dd {
-  font-weight: 500;
-  text-align: right;
-}
-.facts dd[data-accent="blue"] {
-  color: var(--blue);
-}
-.facts dd[data-accent="red"] {
-  color: var(--red);
-}
-.facts[data-compact] {
-  padding: 22px 24px;
-}
-.facts[data-compact] dl div {
-  padding: 10px 0;
-}
-
-.photoFacts {
+.photoScreen {
   position: relative;
+  min-width: 0;
 }
-.photoFacts > img {
+.photoScreen > img {
   width: 100%;
   height: auto;
   aspect-ratio: var(--ratio);
   object-fit: cover;
   border-radius: var(--radius);
 }
-.photoFacts > div {
+.photoScreen > div {
   position: absolute;
   bottom: 24px;
   left: 24px;
-  width: 372px;
+  width: 440px;
   max-width: calc(100% - 48px);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: 0 16px 40px rgb(13 22 102 / 0.28);
 }
-.photoFacts[data-side="right"] > div {
+.photoScreen > div img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.photoScreen[data-side="right"] > div {
   right: 24px;
   left: auto;
 }
@@ -215,21 +180,37 @@
     height: 52px;
   }
   .bleed {
-    aspect-ratio: 370 / 250 !important;
+    aspect-ratio: 370 / 250;
   }
   .bleed img {
     width: auto;
     max-width: none;
   }
-  .facts {
-    padding: 20px;
+  .figure > [data-phone] {
+    height: var(--phone-height);
+    overflow: hidden;
+    aspect-ratio: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
   }
-  .photoFacts > img {
+  .figure > [data-phone] img {
+    width: var(--phone-width);
+    max-width: none;
+    height: auto;
+    margin-left: var(--phone-x);
+    border: 0;
+    border-radius: 0;
+  }
+  .photoScreen > [data-wide] img {
+    width: 480px;
+    max-width: none;
+  }
+  .photoScreen > img {
     aspect-ratio: 350 / 220;
     object-fit: cover;
     border-radius: var(--radius) var(--radius) 0 0;
   }
-  .photoFacts > div {
+  .photoScreen > div {
     position: static;
     width: auto;
     max-width: none;
@@ -242,10 +223,10 @@
 
 /* Siauroje dviejų stulpelių eilutėje kortelė dedama po nuotrauka, kad jos neuždengtų. */
 @media (min-width: 960px) and (max-width: 1199px) {
-  .photoFacts > img {
+  .photoScreen > img {
     border-radius: var(--radius) var(--radius) 0 0;
   }
-  .photoFacts > div {
+  .photoScreen > div {
     position: static;
     width: auto;
     max-width: none;

@@ -2,17 +2,10 @@
 
 import { useId, useRef, useState } from "react";
 import type { HomeContent } from "@/content/types";
-import { DocumentScene } from "@/components/scene/DocumentScene";
-import { DriveScene } from "@/components/scene/DriveScene";
-import { InvoiceScene } from "@/components/scene/InvoiceScene";
-import { OrderScene } from "@/components/scene/OrderScene";
-import { PlanScene } from "@/components/scene/PlanScene";
-import { ProfitScene } from "@/components/scene/ProfitScene";
+import { processScenes } from "@/components/scene/processScenes";
 import { Icon } from "@/components/ui/Icon";
 import { TextLink } from "@/components/ui/TextLink";
 import styles from "./process.module.css";
-
-const scenes = { order: OrderScene, plan: PlanScene, drive: DriveScene, documents: DocumentScene, invoice: InvoiceScene, profit: ProfitScene };
 
 /** Darbo eigos skirtukai: valdomi pele ir rodyklių klavišais. */
 export function ProcessTabs({ steps }: { steps: HomeContent["process"]["steps"] }) {
@@ -57,7 +50,7 @@ export function ProcessTabs({ steps }: { steps: HomeContent["process"]["steps"] 
         ))}
       </div>
       {steps.map((step, index) => {
-        const Scene = scenes[step.media.name];
+        const Scene = processScenes[step.media.name];
         return (
           <div
             key={step.title}

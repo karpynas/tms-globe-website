@@ -14,67 +14,27 @@ export const page: Page = {
       ],
       title: "Vairuotojų valdymas: komandiruotės ir dienpinigiai",
       size: 48,
-      lead: "Vairuotojų darbo ir poilsio laikas, komandiruočių įsakymai, preliminarus dienpinigių skaičiavimas ir dokumentų datos – vienoje sistemoje su reisais ir vilkikais.",
+      lead: "Vairuotojų darbo ir poilsio laikas, komandiruočių įsakymai, preliminarus dienpinigių skaičiavimas ir dokumentų datos – vienoje sistemoje su reisais ir vilkikais.",
       actions: [
         { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
         { label: "Žiūrėti vaizdo įrašą", href: "#video", variant: "secondary" },
       ],
       media: {
         kind: "image",
-        src: "/images/komandiruociu-sarasas-fragmentas.webp",
-        alt: "TMS Globe vairuotojų komandiruočių sąrašas",
-        width: 820,
-        height: 470,
+        src: "/images/ekranas-komandiruotes.webp",
+        alt: "TMS Globe vairuotojų komandiruočių sąrašas su laikotarpiais, vilkikais ir PDF įsakymais",
+        width: 914,
+        height: 525,
+        phone: { width: 700, height: 300 },
         bleed: true,
       },
     },
     {
       type: "media",
       tone: "white",
-      title: "Komandiruotė sukuriama iš kelių laukų",
+      title: "Vairavimo ir poilsio laikas planuojant reisą",
       paragraphs: [
-        "Nebereikia taisyti praėjusio mėnesio dokumento. Pasirenkate vairuotoją, vilkiką ir laikotarpį, o sistema parengia įsakymą PDF formatu.",
-      ],
-      points: [
-        "Lietuvių kalba arba kartu su anglų ar rusų kalba",
-        "Vietos vadovo ir vairuotojo parašams",
-        "Kitam laikotarpiui komandiruotę pratęsiate, o ne kuriate iš naujo",
-      ],
-      media: {
-        kind: "image",
-        src: "/images/komandiruotes-isakymas-fragmentas.webp",
-        alt: "Komandiruotės įsakymo forma TMS Globe sistemoje",
-        width: 720,
-        height: 330,
-        caption: "Nauja komandiruotė",
-      },
-      mediaWidth: 720,
-    },
-    {
-      type: "media",
-      id: "video",
-      tone: "gray",
-      reverse: true,
-      title: "Komandiruotė nuo sukūrimo iki ataskaitos",
-      paragraphs: ["Įraše parodytas komandiruočių sąrašas, naujos komandiruotės sukūrimas ir jos dokumentai."],
-      link: {
-        label: "Kaip komandiruotė virsta reiso rezultatu",
-        href: "/lt/tms-sistema/finansai-ir-pelningumas/",
-      },
-      media: {
-        kind: "video",
-        id: "cLZO9pZ4Q38",
-        title: "Komandiruotės",
-        caption: "Komandiruočių modulio demonstracija · 2 min. 19 s",
-      },
-      mediaWidth: 720,
-    },
-    {
-      type: "media",
-      tone: "white",
-      title: "Kiek vairuotojas šiandien dar gali vairuoti?",
-      paragraphs: [
-        "Planuodami reisą ar keisdami planą, kalendoriuje prie vilkiko matote vairuotojo darbo ir poilsio laiką. Taip lengviau įvertinti, ar jis spės iki iškrovimo, ar planą reikia keisti.",
+        "Kalendoriuje prie vilkiko matote vairuotojo darbo ir poilsio laiką, todėl lengviau įvertinti, ar jis spės iki iškrovimo.",
       ],
       points: [
         "Laikas iki privalomos pertraukos",
@@ -83,8 +43,8 @@ export const page: Page = {
       ],
       note: "Šiuos duomenis perduoda prijungta GPS sistema. Kokius iš jų matysite, priklauso nuo jos tiekėjo.",
       extra: {
-        title: "Parašote vairuotojui iš valdymo centro",
-        text: "Pasikeitus laikui ar adresui, apie tai vairuotojui parašote tiesiai iš valdymo centro. Skambinti ar ieškoti kito ryšio būdo nereikia.",
+        title: "Pokalbis su vairuotoju",
+        text: "Pasikeitus laikui ar adresui, vairuotojui parašote tiesiai iš valdymo centro.",
       },
       media: {
         kind: "image",
@@ -97,10 +57,33 @@ export const page: Page = {
       mediaWidth: 480,
     },
     {
+      type: "media",
+      id: "video",
+      tone: "gray",
+      reverse: true,
+      title: "Komandiruotės įsakymas iš kelių laukų",
+      paragraphs: [
+        "Pasirenkate vairuotoją, vilkiką ir laikotarpį, o sistema parengia įsakymą PDF formatu. Kitam laikotarpiui komandiruotę galite pratęsti.",
+      ],
+      points: [
+        "Lietuvių kalba arba kartu su anglų ar rusų kalba",
+        "Vietos vadovo ir vairuotojo parašams",
+        "Visi įsakymai lieka komandiruočių sąraše",
+      ],
+      link: { label: "Kaip apskaičiuojamas reiso rezultatas", href: "/lt/tms-sistema/finansai-ir-pelningumas/" },
+      media: {
+        kind: "video",
+        id: "cLZO9pZ4Q38",
+        title: "Komandiruotės",
+        caption: "Komandiruočių modulio demonstracija · 2 min. 19 s",
+      },
+      mediaWidth: 720,
+    },
+    {
       type: "steps",
       tone: "dark",
-      title: "Kiek dienų vairuotojas buvo Vokietijoje, o kiek – Prancūzijoje?",
-      lead: "Jei naudojate palaikomą GPS sekimo sistemą, šalių informacijos nereikia suvedinėti rankiniu būdu. Dienpinigiai preliminariai apskaičiuojami iš GPS duomenų.",
+      title: "Preliminarus dienpinigių skaičiavimas",
+      lead: "Naudojant palaikomą GPS sistemą, dienų pagal šalis nereikia suvesti rankiniu būdu.",
       items: [
         {
           title: "Dienos pagal šalis",
@@ -115,51 +98,34 @@ export const page: Page = {
       footnote: "Skaičiavimas yra pagalbinis. Prieš išmokėjimą normas ir sumas turi patikrinti jūsų apskaita pagal tuo metu galiojančius teisės aktus.",
     },
     {
-      type: "cards",
-      tone: "gray",
-      title: "Vairuotojo dokumentai, kurių galiojimą matote iš anksto",
-      items: [
-        {
-          icon: "user",
-          title: "Tapatybė ir viza",
-          text: "Pasas ar tapatybės kortelė, leidimas gyventi, Jungtinės Karalystės viza.",
-        },
-        {
-          icon: "fleet",
-          title: "Teisė vairuoti",
-          text: "Vairuotojo pažymėjimas, 95 kodas, ADR, tachografo kortelė.",
-        },
-        {
-          icon: "integrations",
-          title: "Darbas užsienyje",
-          text: "A1, IMI deklaracija, vairuotojo liudijimas, Europos sveikatos draudimo kortelė.",
-        },
-        {
-          icon: "check",
-          title: "Sveikata ir sauga",
-          text: "Medicininė pažyma ir darbų saugos mokymai.",
-        },
+      type: "media",
+      tone: "white",
+      reverse: true,
+      title: "Vairuotojo dokumentų galiojimas",
+      paragraphs: [
+        "Vairuotojo kortelėje nurodote dokumentų galiojimo datas, o sistema apie jų pabaigą primena el. paštu likus 60, 30 ir 7 dienoms.",
       ],
-      columns: 4,
-      note: "Priminimai siunčiami el. paštu likus 60, 30 ir 7 dienoms. Kas juos gaus, nustatome diegimo metu.",
-      details: {
-        title: "Kas dar yra vairuotojo kortelėje",
-        items: [
-          {
-            title: "Darbo istorija",
-            text: "Darbas, atostogos, liga ir neatvykimai pagal datas. Atostogų dokumentą galima parengti sistemoje.",
-          },
-          { title: "Failai", text: "Darbo dokumentai, vairuotojo kortelės ir tachografo bylos." },
-          {
-            title: "Vilkikas",
-            text: "Vairuotojas su vilkiku ir puspriekabe susiejamas transporto junginiu.",
-            link: {
-              label: "Transporto parko valdymas",
-              href: "/lt/tms-sistema/transporto-parko-valdymas/",
-            },
-          },
-        ],
+      points: [
+        "Pasas ar tapatybės kortelė, leidimas gyventi, Jungtinės Karalystės viza",
+        "Vairuotojo pažymėjimas, 95 kodas, ADR, tachografo kortelė",
+        "A1, IMI deklaracija, vairuotojo liudijimas, Europos sveikatos draudimo kortelė",
+        "Medicininė pažyma ir darbų saugos mokymai",
+      ],
+      note: "Kas gaus priminimus, nustatome diegimo metu.",
+      extra: {
+        title: "Darbo istorija ir failai",
+        text: "Prie vairuotojo matote darbo, atostogų, ligos ir neatvykimų datas, darbo dokumentus ir tachografo bylas.",
       },
+      media: {
+        kind: "image",
+        src: "/images/ekranas-vairuotojo-datos.webp",
+        alt: "Vairuotojo kortelė: paso, vairuotojo pažymėjimo, ADR, vizos, tachografo kortelės, 95 kodo ir A1 pažymos galiojimo datos",
+        width: 600,
+        height: 503,
+        phone: { width: 440, height: 368, x: 14 },
+        caption: "Vairuotojo kortelės datos",
+      },
+      mediaWidth: 600,
     },
     {
       type: "faq",
@@ -185,22 +151,29 @@ export const page: Page = {
       title: "Susiję puslapiai",
       items: [
         {
-          title: "Vežėjams",
-          text: "Kaip komandiruotės siejasi su reisais ir parku",
-          href: "/lt/sprendimai/vezejams/",
+          title: "Transporto planavimas",
+          text: "Vilkikų užimtumas ir reisai kalendoriuje",
+          href: "/lt/tms-sistema/transporto-planavimas/",
+        },
+        {
+          title: "Transporto parko valdymas",
+          text: "Kortelės, galiojimo datos ir priminimai",
+          href: "/lt/tms-sistema/transporto-parko-valdymas/",
         },
         {
           title: "Integracijos",
-          text: "Kokius duomenis perduoda GPS sistemos",
+          text: "Kokius duomenis perduoda GPS ir apskaitos sistemos",
           href: "/lt/integracijos/",
         },
       ],
     },
     {
       type: "cta",
-      title: "Pažiūrėkime vieną komandiruotę nuo pradžios iki galo",
-      lead: "Demonstracijoje parodysime įsakymą, dienų skaičiavimą ir reiso ataskaitą.",
-      actions: [{ label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" }],
+      title: "Pamatykite vairuotojų modulį",
+      lead: "Demonstracijoje parodysime komandiruotės įsakymą, dienų skaičiavimą ir reiso ataskaitą.",
+      actions: [
+        { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
+      ],
     },
   ],
 };

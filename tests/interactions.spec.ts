@@ -148,6 +148,35 @@ test("vaizdo įrašas įkeliamas tik paspaudus", async ({ page }) => {
   await expect(page.locator("iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\//);
 });
 
+test("finansų demonstracijos perjungiamos viename grotuve", async ({ page }) => {
+  await page.route(/youtube/, (route) => route.fulfill({ contentType: "text/html", body: "" }));
+  await page.goto("/lt/tms-sistema/finansai-ir-pelningumas/");
+  await page.getByRole("link", { name: "Žiūrėti vaizdo įrašus" }).click();
+  await expect(page.getByRole("heading", { name: "Išsamios finansų modulio demonstracijos" })).toBeInViewport();
+  const player = page.getByRole("button", { name: /^Leisti vaizdo įrašą/ });
+  await expect(player).toHaveCount(1);
+  const trip = page.getByRole("button", { name: /^Reiso ataskaita/ });
+  await trip.click();
+  await expect(trip).toHaveAttribute("aria-pressed", "true");
+  await expect(player).toHaveAccessibleName("Leisti vaizdo įrašą „Reiso ataskaita“");
+  await player.click();
+  await expect(page.locator("iframe")).toHaveAttribute("src", /embed\/r8T7qfr2Vo4\?/);
+});
+
+test("telefone sistemos ekranai rodomi priartinti ir neišplečia puslapio", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ["tms-sistema/transporto-parko-valdymas", "tms-sistema/vairuotoju-valdymas", "sprendimai/ekspeditoriams"]) {
+    await page.goto(`/lt/${path}/`);
+    const screen = page.locator("[data-phone]").last();
+    await screen.scrollIntoViewIfNeeded();
+    const [frame, image] = [(await screen.boundingBox())!, (await screen.locator("img").boundingBox())!];
+    expect(frame.width).toBe(350);
+    expect(image.width).toBeGreaterThan(frame.width * 1.2);
+    expect(image.height).toBeGreaterThanOrEqual(frame.height - 2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  }
+});
+
 test("žinių centro filtrai ir paieška", async ({ page }) => {
   await page.goto("/lt/ziniu-centras/");
   await page.getByRole("button", { name: "Rinkos aktualijos" }).click();
@@ -277,6 +306,10 @@ const scenes = [
   { name: "dokumentai", path: "/lt/", scene: 4, step: 2, text: "Eksporto deklaracija", tab: "Dokumentai", results: ["target", "files", "file2"] },
   { name: "sąskaita", path: "/lt/", scene: 5, step: 3, text: "Mokėjimo terminas", tab: "Sąskaita", results: ["sent", "mail", "attachment1"] },
   { name: "pelningumas", path: "/lt/", scene: 6, step: 2, text: "Kelių ir kitos išlaidos", tab: "Pelningumas", results: ["incomeRow", "result"] },
+  { name: "užsakymas sistemos puslapyje", path: "/lt/tms-sistema/uzsakymu-valdymas/", scene: 0, step: 3, text: "108.69 EUR", results: ["tolls"] },
+  { name: "planavimas sistemos puslapyje", path: "/lt/tms-sistema/transporto-planavimas/", scene: 0, step: 3, text: "Rašyti komentarą", results: ["planned"] },
+  { name: "pelningumas finansų puslapyje", path: "/lt/tms-sistema/finansai-ir-pelningumas/", scene: 1, step: 2, text: "Kelių ir kitos išlaidos", results: ["result"] },
+  { name: "dokumentai ekspeditoriams", path: "/lt/sprendimai/ekspeditoriams/", scene: 0, step: 2, text: "Eksporto deklaracija", results: ["target"] },
   { name: "nuskaitymas", path: "/lt/ai/uzsakymu-nuskaitymas/", scene: 0, step: 3, text: "Patvirtinti kaip kliento užsakymą" },
   { name: "sistemų tvarka", path: "/lt/paslaugos/diegimas/", scene: 0, step: 3, text: "Aiškūs duomenys", results: ["card0", "card2", "done1"] },
   { name: "AI pokalbis", path: "/lt/ai/mcp/", scene: 0, step: 3, text: "FR57" },
@@ -325,7 +358,7 @@ test("išskleisti meniu lygiuojasi į tuos pačius stulpelius ir telpa", async (
 });
 
 test("sistemos puslapių pradžios vaizdai neišeina už turinio krašto", async ({ page }) => {
-  for (const slug of ["transporto-planavimas", "uzsakymu-valdymas", "vairuotoju-valdymas", "finansai-ir-pelningumas"]) {
+  for (const slug of ["transporto-planavimas", "transporto-parko-valdymas", "vairuotoju-valdymas", "finansai-ir-pelningumas"]) {
     await page.goto(`/lt/tms-sistema/${slug}/`);
     for (const width of [390, 820, 1440]) {
       await page.setViewportSize({ width, height: 900 });

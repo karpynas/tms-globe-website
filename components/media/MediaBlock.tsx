@@ -3,12 +3,12 @@ import { Icon } from "@/components/ui/Icon";
 import { Picture } from "@/components/ui/Picture";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { ChatScene } from "@/components/scene/ChatScene";
+import { processScenes } from "@/components/scene/processScenes";
 import { RepairScene } from "@/components/scene/RepairScene";
 import { ScanScene } from "@/components/scene/ScanScene";
 import { SystemsScene } from "@/components/scene/SystemsScene";
 import { Calculator } from "./Calculator";
 import { IntegrationMap } from "./examples";
-import { FactsCard } from "./FactsCard";
 import { Video } from "./Video";
 import styles from "./media.module.css";
 
@@ -21,6 +21,10 @@ export function MediaBlock({ media, eager }: Props) {
       return <Calculator />;
     case "integrationMap":
       return <IntegrationMap />;
+    case "processScene": {
+      const Scene = processScenes[media.name];
+      return <Scene scene={media.scene} />;
+    }
     case "chatScene":
       return <ChatScene scene={media.scene} />;
     case "repairScene":
@@ -55,33 +59,47 @@ export function MediaBlock({ media, eager }: Props) {
   }
 }
 
-type FigureMedia = Extract<Media, { kind: "image" | "video" | "facts" | "photoFacts" | "chain" }>;
+type FigureMedia = Extract<Media, { kind: "image" | "video" | "photoScreen" | "chain" }>;
 
 function FigureBody({ media, eager }: { media: FigureMedia; eager?: boolean }) {
   switch (media.kind) {
     case "image":
-      return media.bleed ? (
-        <div className={styles.bleed} style={{ aspectRatio: `${media.width} / ${media.height}` }}>
-          <Picture image={media} eager={eager} sizes={`(max-width: 767px) 640px, ${media.width}px`} />
-        </div>
-      ) : (
-        <div style={{ "--ratio": `${media.width} / ${media.height}` } as React.CSSProperties}>
-          <Picture image={media} eager={eager} className={styles.image} />
+      return (
+        <div
+          className={media.bleed ? styles.bleed : undefined}
+          data-phone={media.phone && ""}
+          style={
+            {
+              "--ratio": `${media.width} / ${media.height}`,
+              ...(media.phone && {
+                "--phone-width": `${media.phone.width}px`,
+                "--phone-height": `${media.phone.height}px`,
+                "--phone-x": `${-(media.phone.x ?? 0)}px`,
+              }),
+            } as React.CSSProperties
+          }
+        >
+          <Picture
+            image={media}
+            eager={eager}
+            className={media.bleed ? undefined : styles.image}
+            sizes={`(max-width: 767px) ${media.phone ? `${media.phone.width}px` : media.bleed ? "640px" : "100vw"}, ${media.width}px`}
+          />
         </div>
       );
     case "video":
       return <Video id={media.id} title={media.title} eager={eager} />;
-    case "facts":
-      return <FactsCard facts={media} />;
-    case "photoFacts":
+    case "photoScreen":
       return (
         <div
-          className={styles.photoFacts}
+          className={styles.photoScreen}
           data-side={media.side}
           style={{ "--ratio": `${media.width} / ${media.height}` } as React.CSSProperties}
         >
           <Picture image={media} eager={eager} />
-          <FactsCard facts={media.facts} compact />
+          <div data-wide={media.screen.width > 500 || undefined}>
+            <Picture image={media.screen} eager={eager} />
+          </div>
         </div>
       );
     case "chain":

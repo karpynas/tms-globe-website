@@ -1,3 +1,4 @@
+import { processScene } from "../scenes";
 import type { Page } from "../types";
 
 export const page: Page = {
@@ -16,33 +17,29 @@ export const page: Page = {
         { label: "Išbandyti nemokamai", dialog: "trial", variant: "secondary" },
       ],
       media: {
-        kind: "photoFacts",
+        kind: "photoScreen",
         side: "right",
         src: "/images/vilkikas-kelyje-diena.webp",
         alt: "Vilkikas su puspriekabe važiuoja greitkeliu dieną",
         width: 640,
         height: 418,
-        facts: {
-          rows: [
-            { label: "Vieta", value: "Poznanė, 14:20" },
-            { label: "Laisvas nuo", value: "Sausio 14 d.", accent: "blue" },
-            { label: "Servisas", value: "Sausio 16 d." },
-            { label: "Techninė apžiūra", value: "Vasario 2 d." },
-          ],
-          icon: "fleet",
-          title: "Vilkikas FHG445",
+        screen: {
+          src: "/images/ekranas-vilkiko-eilute.webp",
+          alt: "TMS Globe kalendoriaus eilutė: vilkikas, vairuotojas, suplanuoti remontai ir užsakymas",
+          width: 603,
+          height: 213,
         },
       },
     },
     {
       type: "steps",
       tone: "white",
-      title: "Reisas nuo laisvo vilkiko iki rezultato",
-      lead: "Vadybininkas, parko vadovas ir finansų specialistas dirba su tais pačiais duomenimis.",
+      title: "Planas pagal vilkikų užimtumą",
+      lead: "Kalendoriuje matote, kur ir kada dirba kiekvienas vilkikas, todėl lengviau suplanuoti kitą krovinį ir išvengti prastovų.",
       items: [
         {
           title: "Randate laisvą vilkiką",
-          text: "Kalendoriuje matote, kur ir kada kiekvienas vilkikas baigia dabartinį reisą.",
+          text: "Matote, kada ir kur vilkikas baigia dabartinį reisą.",
         },
         {
           title: "Perduodate reisą",
@@ -52,16 +49,12 @@ export const page: Page = {
           title: "Sekate vykdymą",
           text: "Vilkiko vieta ir sustojimų būsenos matomos šalia plano.",
         },
-        {
-          title: "Suskaičiuojate",
-          text: "Suvedus kuro, kelių ir remonto išlaidas, matyti, ką reisas paliko įmonei.",
-        },
       ],
       image: {
-        src: "/images/planavimo-kalendorius-fragmentas3.webp",
+        src: "/images/ekranas-kalendorius-platus.webp",
         alt: "TMS Globe planavimo kalendorius: vilkikai, užsakymai ir jų būsenos pagal dienas",
         width: 1312,
-        height: 520,
+        height: 530,
         caption: "Vilkikų užimtumas kalendoriuje",
       },
       link: {
@@ -72,8 +65,8 @@ export const page: Page = {
     {
       type: "rows",
       tone: "gray",
-      title: "Ar vilkikas ir vairuotojas pasiruošę kitam reisui?",
-      lead: "Pasibaigusi apžiūra ar suplanuotas servisas turi paaiškėti planuojant, o ne išvykimo rytą.",
+      title: "Parkas, vairuotojai ir remontai",
+      lead: "Terminai ir suplanuoti darbai matomi iš anksto, dar planuojant reisus.",
       items: [
         {
           title: "Apžiūros ir draudimas",
@@ -102,63 +95,14 @@ export const page: Page = {
     {
       type: "media",
       tone: "dark",
-      title: "Reiso sąnaudų ir pelningumo kontrolė",
+      title: "Reisų sąnaudų ir pelningumo kontrolė",
       paragraphs: [
-        "Prieš reisą matote preliminarias sąnaudas pagal savo įkainius. Po reiso suvedate tikras sumas iš tiekėjų sąskaitų.",
+        "Prieš reisą matote preliminarias sąnaudas pagal savo įkainius. Po reiso suvedate kuro, kelių ir remonto sumas iš tiekėjų sąskaitų.",
         "Reiso ataskaitoje vilkiko pajamos ir išlaidos matomos kartu.",
       ],
-      link: {
-        label: "Kaip skaičiuojamas reiso pelningumas",
-        href: "/lt/tms-sistema/finansai-ir-pelningumas/",
-      },
-      media: {
-        kind: "facts",
-        compact: true,
-        rows: [
-          { label: "Pajamos", value: "Įvykdyti užsakymai" },
-          { label: "Kuras ir kelių mokesčiai", value: "Tiekėjo sąskaita" },
-          { label: "Stovėjimas", value: "Pirkimai" },
-          { label: "Remontas", value: "Serviso sąskaita" },
-          { label: "Vairuotojo atlyginimas", value: "Įrašoma ataskaitai" },
-          { label: "Rezultatas", value: "Reiso ataskaita", accent: "blue" },
-        ],
-        icon: "invoices",
-        title: "Iš kur atsiranda reiso skaičiai",
-      },
-      mediaWidth: 640,
-    },
-    {
-      type: "cards",
-      tone: "white",
-      title: "Nuo ko pradėti, priklauso nuo to, kaip gaunate krovinius",
-      size: "large",
-      items: [
-        {
-          title: "Krovinių ieškote patys",
-          text: "Jums svarbi visa grandinė: nuo kliento užsakymo iki apmokėtos sąskaitos.",
-          points: [
-            "Klientų užsakymai ir jų būsenos",
-            "Sąskaitos klientams ir vėluojantys mokėjimai",
-            "Kiekvieno užsakymo pajamos ir sąnaudos",
-          ],
-          link: { label: "Užsakymų valdymas", href: "/lt/tms-sistema/uzsakymu-valdymas/" },
-        },
-        {
-          title: "Vilkikus užkrauna ekspeditoriai",
-          text: "Jums svarbiau, kad technika ir žmonės būtų pasiruošę, o sąnaudos – aiškios.",
-          points: [
-            "Laisvos vilkikų dienos",
-            "Remontai, apžiūros ir vairuotojų dokumentai",
-            "Tikros reiso išlaidos",
-          ],
-          link: {
-            label: "Transporto parko valdymas",
-            href: "/lt/tms-sistema/transporto-parko-valdymas/",
-          },
-        },
-      ],
-      columns: 2,
-      footnote: "Dirbate abiem būdais? Visi reisai planuojami tame pačiame kalendoriuje.",
+      link: { label: "Kaip skaičiuojamas reiso pelningumas", href: "/lt/tms-sistema/finansai-ir-pelningumas/" },
+      media: processScene("profit"),
+      mediaWidth: 820,
     },
     {
       type: "quote",
@@ -174,7 +118,7 @@ export const page: Page = {
       items: [
         {
           question: "Turime GPS sistemą. Kam dar reikia TMS?",
-          answer: "GPS rodo, kur yra vilkikas. TMS valdo tai, dėl ko jis važiuoja: užsakymą, planą, remontus, sąskaitas ir reiso rezultatą. LocTracker, Fleethand ir FleetMaster duomenis TMS Globe gauna tiesiogiai.",
+          answer: "GPS rodo, kur yra vilkikas. TMS valdo tai, dėl ko jis važiuoja: užsakymą, planą, remontus, sąskaitas ir reiso rezultatą. Veikia integracijos su LocTracker, Fleethand, Linqo ir Wialon.",
         },
         {
           question: "Turime vos kelis vilkikus. Ar verta?",
@@ -210,8 +154,8 @@ export const page: Page = {
     },
     {
       type: "cta",
-      title: "Parodykime sistemą pagal jūsų reisus",
-      lead: "Pasakykite, kiek vilkikų turite ir kaip gaunate krovinius. Rodysime tik jums svarbias dalis.",
+      title: "Pamatykite TMS Globe savo įmonei",
+      lead: "Pasakykite, kiek vilkikų turite ir kaip gaunate krovinius. Parodysime jums svarbias dalis.",
       actions: [
         { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" },
         { label: "Išbandyti nemokamai", dialog: "trial", variant: "secondary" },

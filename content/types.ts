@@ -13,21 +13,22 @@ export type Tone = "white" | "gray" | "blue" | "dark" | "gradient";
 export type ImageRef = { src: string; alt: string; width: number; height: number };
 export type VideoRef = { id: string; title: string; caption?: string };
 
-export type FactRow = { label: string; value: string; accent?: "blue" | "red" };
-export type Facts = { icon: IconName; title: string; rows: FactRow[]; compact?: boolean };
-
 /** Judančio sistemos vaizdo aprašas ir žingsnių paaiškinimai. */
 export type SceneText = { label: string; steps: { name: string; text: string }[] };
 
+export type ProcessSceneName = "order" | "plan" | "drive" | "documents" | "invoice" | "profit";
+
 export type Media =
-  | ({ kind: "image"; caption?: string; bleed?: boolean } & ImageRef)
+  /** phone – telefone rodoma priartinta ekrano dalis: viso vaizdo plotis, matomos dalies aukštis ir poslinkis iš kairės, px. */
+  | ({ kind: "image"; caption?: string; bleed?: boolean; phone?: { width: number; height: number; x?: number } } & ImageRef)
   | ({ kind: "video" } & VideoRef)
-  | ({ kind: "facts"; caption?: string } & Facts)
-  | ({ kind: "photoFacts"; facts: Facts; side?: "left" | "right"; caption?: string } & ImageRef)
+  /** Nuotrauka su sistemos ekrano iškarpa kampe. */
+  | ({ kind: "photoScreen"; screen: ImageRef; side?: "left" | "right"; caption?: string } & ImageRef)
   | { kind: "chain"; items: { icon: IconName; title: string; text: string }[]; caption?: string }
   | { kind: "links"; items: (LinkRef & { text: string })[] }
   | { kind: "calculator" }
   | { kind: "integrationMap" }
+  | { kind: "processScene"; name: ProcessSceneName; scene: SceneText }
   | { kind: "repairScene"; scene: SceneText }
   | { kind: "scanScene"; scene: SceneText }
   | { kind: "systemsScene"; scene: SceneText }
@@ -41,13 +42,6 @@ export type Card = {
   points?: string[];
   link?: LinkRef;
   button?: ButtonAction;
-};
-
-export type Report = {
-  title: string;
-  period: string;
-  groups: { title: string; rows: string[][]; total: string[]; short: string }[];
-  note: string;
 };
 
 type Heading = { title: string; lead?: string };
@@ -116,15 +110,7 @@ export type MediaSection = {
   mediaWidth: number;
   reverse?: boolean;
 } & Toned;
-export type VideoPairSection = {
-  type: "videoPair";
-  items: (VideoRef & { tag: string; text: string })[];
-} & Heading & Toned;
-export type ReportSection = {
-  type: "report";
-  report: Report;
-  aside: { title: string; paragraphs: string[]; note?: string; link: LinkRef };
-} & Heading & Toned;
+export type VideoPickerSection = { type: "videoPicker"; id?: string; items: DemoVideo[] } & Heading & Toned;
 export type QuoteSection = { type: "quote"; quote: string; name: string; company: string; link: LinkRef } & Toned;
 export type FlowSection = { type: "flow"; items: { title: string; text: string; accent?: boolean }[] } & Heading & Toned;
 export type ProcessMapSection = {
@@ -226,7 +212,7 @@ export type KnowledgeSection = {
 
 export type Section =
   | HeroSection | SplitSection | TableSection | CardsSection | ColumnsSection | StepsSection | StatusesSection
-  | RowsSection | MediaSection | VideoPairSection | ReportSection | QuoteSection | FlowSection | QuestionsSection | ProcessMapSection | CycleSection | AssistSection
+  | RowsSection | MediaSection | VideoPickerSection | QuoteSection | FlowSection | QuestionsSection | ProcessMapSection | CycleSection | AssistSection
   | TeamSection | FaqSection | RelatedSection | CtaSection | DemoListSection | ArticleHeroSection | ArticleSection
   | KnowledgeSection;
 
@@ -240,7 +226,7 @@ export type HomeContent = {
   audience: Heading & { items: { icon: IconName; title: string; text: string; href: string }[] };
   process: Heading & {
     link: LinkRef;
-    steps: { icon: IconName; title: string; text: string; link: LinkRef; media: { name: "order" | "plan" | "drive" | "documents" | "invoice" | "profit"; scene: SceneText } }[];
+    steps: { icon: IconName; title: string; text: string; link: LinkRef; media: { name: ProcessSceneName; scene: SceneText } }[];
     moreTitle: string;
     more: LinkRef[];
   };
