@@ -184,10 +184,12 @@ button {
   position: relative;
 }
 /* Pajudintas mygtukas taptų ::after atskaitos bloku ir kortelė nebebūtų spaudžiama. */
-[data-lift="whole"] > :is(a, button) {
+[data-lift="whole"] > :is(a, button),
+[data-lift="whole"] h3 > a {
   translate: none !important;
 }
-[data-lift="whole"] > :is(a, button)::after {
+[data-lift="whole"] > :is(a, button)::after,
+[data-lift="whole"] h3 > a::after {
   content: "";
   position: absolute;
   inset: 0;

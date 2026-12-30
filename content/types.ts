@@ -197,7 +197,7 @@ export type Page = PageMeta & { sections: Section[] };
 export type HomeContent = {
   hero: { title: string; lead: string; actions: ButtonAction[]; scene: SceneText; association: string };
   clients: { title: string };
-  audience: Heading & { items: { icon: IconName; title: string; text: string }[] };
+  audience: Heading & { items: { icon: IconName; title: string; text: string; href: string }[] };
   process: Heading & {
     link: LinkRef;
     steps: { icon: IconName; title: string; text: string; link: LinkRef; media: { name: "order" | "plan" | "drive" | "documents" | "invoice" | "profit"; scene: SceneText } }[];

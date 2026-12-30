@@ -97,10 +97,10 @@ export function Home() {
       <HomeSection tone="blue" title={audience.title} lead={audience.lead} gap={32} className={styles.audienceSection}>
         <ul className={styles.audience}>
           {audience.items.map((item) => (
-            <li key={item.title}>
+            <li key={item.title} data-lift="whole">
               <div>
                 <Icon name={item.icon} size={24} />
-                <h3>{item.title}</h3>
+                <h3><Link href={item.href}>{item.title}</Link></h3>
               </div>
               <p>{item.text}</p>
             </li>
