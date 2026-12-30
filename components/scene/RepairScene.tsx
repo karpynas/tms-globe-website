@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
+import { msg } from "@/lib/i18n/msg";
 import type { SceneText } from "@/content/types";
 import { type PaintArgs, ScenePlayer } from "./ScenePlayer";
 import { Shape } from "./Shape";
@@ -8,10 +10,10 @@ import styles from "./repair.module.css";
 import ui from "./ui.module.css";
 
 /* Demonstraciniai duomenys. Laukai, būsenos ir eiga – kaip sistemos remontų lange. */
-const work = "Padangų keitimas";
-const priorities = ["Žema", "Vidutinė", "Aukšta"];
-const services = ["Servisas 1", "Servisas 2"];
-const statuses = ["Suplanuotas", "Vykdomas", "Baigtas", "Atšauktas"];
+const work = msg("Padangų keitimas");
+const priorities = [msg("Žema"), msg("Vidutinė"), msg("Aukšta")];
+const services = [msg("Servisas 1"), msg("Servisas 2")];
+const statuses = [msg("Suplanuotas"), msg("Vykdomas"), msg("Baigtas"), msg("Atšauktas")];
 const bill = "SRV-1042";
 
 const timing = { duration: 26.6, stillTime: 24.8, stepStarts: [0, 6.6, 10.2, 14.2, 18.6] };
@@ -34,7 +36,7 @@ const clicks = [2.4, 3.3, 5.15, 5.95, 7.45, 8.05, 8.75, 9.45, 15.05, 15.7, 17.45
 const typed = (text: string, time: number, from: number, to: number) =>
   text.slice(0, Math.max(0, Math.round(((time - from) / (to - from)) * text.length)));
 
-function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
+function paint({ parts, time, show, t }: PaintArgs<SceneLayout>) {
   const within = (from: number, to: number) => time > from && time < to;
   const done = time > 15.9;
   const row = time > 2.5 && !done;
@@ -46,15 +48,15 @@ function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
   show("done", done);
   parts.older.style.transform = `translateY(${done ? 126 : 0}px)`;
 
-  parts.work.textContent = typed(work, time, 3.4, 4.6);
+  parts.work.textContent = typed(t(work), time, 3.4, 4.6);
   show("workField", within(3.3, 4.8));
   show("priorities", within(5.15, 6.1));
   show("priorityHigh", within(5.7, 6.1));
-  parts.priority.textContent = time > 6 ? "A" : "Ž";
+  parts.priority.textContent = time > 6 ? t("A") : t("Ž");
   parts.priority.toggleAttribute("data-high", time > 6);
   show("services", within(7.45, 8.15));
   show("service1", within(7.9, 8.15));
-  parts.service.textContent = time > 8.1 ? services[0] : "Pasirinkti";
+  parts.service.textContent = time > 8.1 ? t(services[0]) : t("Pasirinkti");
   parts.service.toggleAttribute("data-value", time > 8.1);
   parts.date.textContent = time > 8.85 ? "2027-01-14" : "";
   parts.time.textContent = time > 9.55 ? "09:00" : "";
@@ -82,7 +84,7 @@ function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
   show("file", time > 22);
   show("save", within(22.75, 22.95));
   const linked = time > 23;
-  parts.purchase.textContent = linked ? bill : "Pasirinkti";
+  parts.purchase.textContent = linked ? bill : t("Pasirinkti");
   parts.purchase.toggleAttribute("data-value", linked);
   show("linked", linked);
   show("edit", linked);
@@ -95,16 +97,18 @@ function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
 }
 
 function Heads({ items, kind }: { items: string[]; kind: "active" | "completed" }) {
+  const t = useT();
   return (
     <div className={styles.heads} data-kind={kind}>
-      {items.map((item) => <span key={item}>{item}</span>)}
+      {items.map((item) => <span key={item}>{t(item)}</span>)}
     </div>
   );
 }
 
-const completedHeads = ["Data", "Problemų aprašymas", "Kiekis", "Kaina EUR", "Pirkimas", "Tiekėjas", "Būsena"];
+const completedHeads = [msg("Data"), msg("Problemų aprašymas"), msg("Kiekis"), msg("Kaina EUR"), msg("Pirkimas"), msg("Tiekėjas"), msg("Būsena")];
 
 function Page() {
+  const t = useT();
   return (
     <div className={styles.world} data-part="world">
       <div className={styles.menu}>
@@ -112,114 +116,115 @@ function Page() {
         <span>SEM103</span>
       </div>
       <div className={styles.info}>
-        <span>Modelis:</span>DAF XG+
-        <span>Tech. apžiūra iki:</span>2027-09-01
-        <span>Pagaminimo metai:</span>2024-01-23
-        <span>Aptarnavimo data:</span>2027-08-20
+        <span>{t("Modelis:")}</span>DAF XG+
+        <span>{t("Tech. apžiūra iki:")}</span>2027-09-01
+        <span>{t("Pagaminimo metai:")}</span>2024-01-23
+        <span>{t("Aptarnavimo data:")}</span>2027-08-20
       </div>
       <div className={styles.info}>
-        <span>Vairuotojas:</span>Kazys Kazlauskas
-        <span>Vadybininkas:</span>Rasa Demaitė
+        <span>{t("Vairuotojas:")}</span>Kazys Kazlauskas
+        <span>{t("Vadybininkas:")}</span>Rasa Demaitė
       </div>
       <div className={styles.sheet} />
 
       <div className={styles.title} style={{ top: 162 }}>
-        Aktyvūs<span data-part="count" />
+        {t("Aktyvūs")}<span data-part="count" />
       </div>
       <div className={styles.active} data-part="row">
-        <Heads kind="active" items={["Svarba", "Tipas", "Problemų aprašymas", "Tiekėjas", "Planuojama data", "Laikas", "Būsena"]} />
+        <Heads kind="active" items={[t("Svarba"), t("Tipas"), t("Problemų aprašymas"), t("Tiekėjas"), t("Planuojama data"), t("Laikas"), t("Būsena")]} />
         <div className={styles.row} data-kind="active">
-          <b className={styles.priority} data-part="priority">Ž</b>
-          <div data-select="">Padangos</div>
+          <b className={styles.priority} data-part="priority">{t("Ž")}</b>
+          <div data-select="">{t("Padangos")}</div>
           <div data-part="workField"><span data-part="work" /></div>
-          <div data-select=""><span data-part="service" data-placeholder="">Pasirinkti</span></div>
+          <div data-select=""><span data-part="service" data-placeholder="">{t("Pasirinkti")}</span></div>
           <div data-part="dateField"><span data-part="date" /><Shape name="date" size={15} /></div>
           <div data-part="timeField" data-select=""><span data-part="time" /></div>
-          <div data-select="" data-status="planned">Suplanuotas</div>
+          <div data-select="" data-status="planned">{t("Suplanuotas")}</div>
         </div>
       </div>
 
       <div className={styles.lower} data-part="lower">
-        <div className={styles.add}>+ Sukurti naują</div>
-        <div className={styles.title} style={{ top: 252 }}>Baigti</div>
+        <div className={styles.add}>{t("+ Sukurti naują")}</div>
+        <div className={styles.title} style={{ top: 252 }}>{t("Baigti")}</div>
         <div className={styles.group} data-part="done">
-          <p>2027 Sausis</p>
+          <p>{t("2027 Sausis")}</p>
           <Heads kind="completed" items={completedHeads} />
           <div className={styles.row} data-kind="completed">
             <div>2027-01-14<Shape name="date" size={15} /></div>
-            <div>{work}</div>
+            <div>{t(work)}</div>
             <div>1,00</div>
             <div data-part="priceField"><span data-part="price" /></div>
             <div data-part="purchaseField" data-select="">
               <i data-part="linked"><Shape name="file" size={15} /></i>
-              <span data-part="purchase" data-placeholder="">Pasirinkti</span>
+              <span data-part="purchase" data-placeholder="">{t("Pasirinkti")}</span>
             </div>
-            <div data-select="">{services[0]}</div>
-            <div data-select="" data-status="completed">Baigtas</div>
+            <div data-select="">{t(services[0])}</div>
+            <div data-select="" data-status="completed">{t("Baigtas")}</div>
           </div>
-          <small style={{ left: 456 }}>Rodyti viską</small>
-          <small style={{ left: 562 }} data-part="edit">Keisti</small>
+          <small style={{ left: 456 }}>{t("Rodyti viską")}</small>
+          <small style={{ left: 562 }} data-part="edit">{t("Keisti")}</small>
         </div>
         <div className={styles.group} data-part="older" data-on="">
-          <p>2026 Lapkritis</p>
+          <p>{t("2026 Lapkritis")}</p>
           <Heads kind="completed" items={completedHeads} />
           <div className={styles.row} data-kind="completed">
             <div>2026-11-09<Shape name="date" size={15} /></div>
-            <div>Techninis aptarnavimas</div>
+            <div>{t("Techninis aptarnavimas")}</div>
             <div>1,00</div>
             <div>100,00</div>
             <div data-select=""><i data-on=""><Shape name="file" size={15} /></i>SRV-0871</div>
-            <div data-select="">{services[1]}</div>
-            <div data-select="" data-status="completed">Baigtas</div>
+            <div data-select="">{t(services[1])}</div>
+            <div data-select="" data-status="completed">{t("Baigtas")}</div>
           </div>
-          <small style={{ left: 456 }}>Rodyti viską</small>
-          <small style={{ left: 562 }}>Keisti</small>
+          <small style={{ left: 456 }}>{t("Rodyti viską")}</small>
+          <small style={{ left: 562 }}>{t("Keisti")}</small>
         </div>
       </div>
 
       <div className={ui.list} data-part="priorities" style={{ top: 268, left: 24, width: 126 }}>
-        {priorities.map((item, i) => <span key={item} data-level={i} data-part={i === 2 ? "priorityHigh" : undefined}>{item}</span>)}
+        {priorities.map((item, i) => <span key={item} data-level={i} data-part={i === 2 ? "priorityHigh" : undefined}>{t(item)}</span>)}
       </div>
       <div className={ui.list} data-part="services" style={{ top: 268, left: 424, width: 134 }}>
-        {services.map((item, i) => <span key={item} data-part={i ? undefined : "service1"}>{item}</span>)}
+        {services.map((item, i) => <span key={item} data-part={i ? undefined : "service1"}>{t(item)}</span>)}
       </div>
       <div className={ui.list} data-part="statuses" style={{ top: 268, left: 802, width: 146 }}>
-        {statuses.map((item, i) => <span key={item} data-part={i === 2 ? "statusDone" : undefined}>{item}</span>)}
+        {statuses.map((item, i) => <span key={item} data-part={i === 2 ? "statusDone" : undefined}>{t(item)}</span>)}
       </div>
       <div className={ui.list} data-part="purchases" style={{ top: 380, left: 550, width: 150 }}>
-        <span data-accent="" data-part="addPurchase">+ Sukurti naują</span>
+        <span data-accent="" data-part="addPurchase">{t("+ Sukurti naują")}</span>
       </div>
     </div>
   );
 }
 
 function CalendarCard() {
+  const t = useT();
   return (
     <div className={styles.calendar} data-part="calendar">
-      <p>Planavimo kalendorius</p>
+      <p>{t("Planavimo kalendorius")}</p>
       <div>
-        <strong>Transportas</strong>
+        <strong>{t("Transportas")}</strong>
         <strong>2027-01-13</strong>
         <strong>2027-01-14</strong>
         <strong>2027-01-15</strong>
         <div className={styles.truck}>
           <b>DEM103 / SEM103</b>
-          <span>Vairuotojas:</span>
+          <span>{t("Vairuotojas:")}</span>
           Kazys Kazlauskas
         </div>
         <div>
           <b data-status="done">R27010010</b>
-          Logistikos g. 1, LT-02241 Vilnius, Lietuva
+          {t("Logistikos g. 1, LT-02241 Vilnius, Lietuva")}
         </div>
         <div className={styles.repairDay}>
           <span data-part="badge">
             <em><Shape name="wrench" size={11} />09:00</em>
-            {work}
+            {t(work)}
           </span>
         </div>
         <div>
           <b>R27010020</b>
-          Pramonės g. 12, LT-52367 Kaunas, Lietuva
+          {t("Pramonės g. 12, LT-52367 Kaunas, Lietuva")}
         </div>
       </div>
     </div>
@@ -227,18 +232,19 @@ function CalendarCard() {
 }
 
 function PurchasePanel() {
+  const t = useT();
   return (
     <div className={styles.panel} data-part="panel">
-      <p>Sukurti naują pirkimą</p>
-      <span>Numeris</span>
+      <p>{t("Sukurti naują pirkimą")}</p>
+      <span>{t("Numeris")}</span>
       <div data-part="number" />
-      <span>Data</span>
+      <span>{t("Data")}</span>
       <div><span data-part="billDate" /><Shape name="date" size={15} /></div>
-      <span>Mokėjimo terminas</span>
+      <span>{t("Mokėjimo terminas")}</span>
       <div><span data-part="due" /><Shape name="date" size={15} /></div>
-      <span>Dokumentas</span>
-      <div><i data-part="file"><b>PDF</b>saskaita.pdf</i><em>Pasirinkti</em></div>
-      <footer><span>Atgal</span><span data-part="save">Išsaugoti</span></footer>
+      <span>{t("Dokumentas")}</span>
+      <div><i data-part="file"><b>PDF</b>{t("saskaita.pdf")}</i><em>{t("Pasirinkti")}</em></div>
+      <footer><span>{t("Atgal")}</span><span data-part="save">{t("Išsaugoti")}</span></footer>
     </div>
   );
 }

@@ -26,6 +26,7 @@ import { page as straipsnisPlanavimas } from "@/content/pages/straipsnis-planavi
 import { page as straipsnisSkaitmenizavimas } from "@/content/pages/straipsnis-skaitmenizavimas";
 import { page as straipsnisRemontai } from "@/content/pages/straipsnis-remontai";
 import { page as straipsnisPelningumas } from "@/content/pages/straipsnis-pelningumas";
+import { page as privatumoPolitika } from "@/content/pages/privatumo-politika";
 import { page as demonstracijos } from "@/content/pages/demonstracijos";
 
 /** Visi vidiniai puslapiai. Naujas puslapis: sukurkite failą content/pages ir įtraukite jį čia. */
@@ -57,6 +58,7 @@ export const pages: Page[] = [
   straipsnisRemontai,
   straipsnisPelningumas,
   demonstracijos,
+  privatumoPolitika,
 ];
 
 export const allPages: PageMeta[] = [homeMeta, ...pages];

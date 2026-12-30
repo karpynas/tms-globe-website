@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import type { SceneText } from "@/content/types";
 import styles from "./invoice.module.css";
 import list from "./list.module.css";
@@ -48,7 +49,7 @@ const compact: SceneLayout = {
 };
 const clicks = [2.2, 3.2, 4.7, 8.9, 10.7, 15.3, 16.7];
 
-function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
+function paint({ parts, time, show, t }: PaintArgs<SceneLayout>) {
   const within = (from: number, to: number) => time > from && time < to;
 
   show("check0", time > 2.2);
@@ -56,7 +57,7 @@ function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
   show("check3", time > 3.2);
   show("order3", time > 3.2);
   show("create", time > 2.4);
-  for (const i of [0, 3]) setStatus(parts[`status${i}`], time > 5 ? "invoiced" : "completed");
+  for (const i of [0, 3]) setStatus(parts[`status${i}`], time > 5 ? "invoiced" : "completed", t);
 
   // Sąskaita: eilutė kiekvienam pažymėtam užsakymui ir bendra suma.
   show("invoice", within(5, 9.4));
@@ -85,12 +86,13 @@ function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
 }
 
 function Lists() {
+  const t = useT();
   return (
-    <System page="Finansai">
+    <System page={t("Finansai")}>
       <SystemList
-        action={{ label: "Išrašyti sąskaitą", width: 150, part: "create" }}
+        action={{ label: t("Išrašyti sąskaitą"), width: 150, part: "create" }}
         columns="20px 66px 126px 104px 108px 80px 70px 128px"
-        heads={["", "Numeris", "Klientas", "Pasikrovimo vieta", "Iškrovimo vieta", "Iškrovimo data", "Kaina EUR", "Būsena"]}
+        heads={["", t("Numeris"), t("Klientas"), t("Pasikrovimo vieta"), t("Iškrovimo vieta"), t("Iškrovimo data"), t("Kaina EUR"), t("Būsena")]}
         rows={orders.map((order, i) => {
           const part = order.status === "completed" ? i : undefined;
           return {
@@ -111,9 +113,9 @@ function Lists() {
       />
       <SystemList
         part="invoices"
-        action={{ label: "Išsiųsti sąskaitą", width: 150, part: "send" }}
+        action={{ label: t("Išsiųsti sąskaitą"), width: 150, part: "send" }}
         columns="20px 100px 140px 84px 92px 104px 74px 70px 30px"
-        heads={["", "Sąskaitos numeris", "Klientas", "Data", "Mokėjimo terminas", "Viso", "Apmokėta", "Išsiųsta", "PDF"]}
+        heads={["", t("Sąskaitos numeris"), t("Klientas"), t("Data"), t("Mokėjimo terminas"), t("Viso"), t("Apmokėta"), t("Išsiųsta"), "PDF"]}
         rows={invoices.map((invoice, i) => ({
           key: invoice.number,
           part: i ? undefined : "invoice0",
@@ -135,78 +137,81 @@ function Lists() {
 }
 
 function InvoiceWindow() {
+  const t = useT();
   return (
     <div className={ui.window} data-part="invoice">
       <p>
-        <strong>Sąskaita #DEMO-0012</strong>
-        <span>Kliento užsakymai: KL-7301, KL-7289</span>
+        <strong>{t("Sąskaita #DEMO-0012")}</strong>
+        <span>{t("Kliento užsakymai: KL-7301, KL-7289")}</span>
       </p>
       <div className={styles.fields}>
-        {[["Klientas", "Demo Handel GmbH"], ["Data", "2027-01-18"], ["Mokėjimo terminas", "2027-02-17"]].map(([label, value]) => (
+        {[[t("Klientas"), "Demo Handel GmbH"], [t("Data"), "2027-01-18"], [t("Mokėjimo terminas"), "2027-02-17"]].map(([label, value]) => (
           <div key={label}><span>{label}</span><strong>{value}</strong></div>
         ))}
       </div>
-      <strong className={styles.title}>Sąskaitos eilutės</strong>
-      <div className={styles.line} data-on=""><span>Pavadinimas</span><span>Kiekis</span><span>PVM</span><span>Viso</span></div>
+      <strong className={styles.title}>{t("Sąskaitos eilutės")}</strong>
+      <div className={styles.line} data-on=""><span>{t("Pavadinimas")}</span><span>{t("Kiekis")}</span><span>{t("PVM")}</span><span>{t("Viso")}</span></div>
       {lines.map((line, i) => (
         <div key={line.order} className={styles.line} data-part={`line${i}`}>
-          <span>Transporto paslaugos <em>{line.order}, {line.route}</em></span>
+          <span>{t("Transporto paslaugos")}{" "}<em>{line.order}, {line.route}</em></span>
           <span>1</span>
           <span>0.00</span>
           <span>{money(line.price)}</span>
         </div>
       ))}
       <div className={styles.total}>
-        <span>Viso <b data-part="sum">0.00</b></span>
-        <span>PVM <b>0.00</b></span>
-        <span>Viso kaina <strong><b data-part="total">0.00</b> EUR</strong></span>
-        <i data-part="save">Išsaugoti</i>
+        <span>{t("Viso")}{" "}<b data-part="sum">0.00</b></span>
+        <span>{t("PVM")}{" "}<b>0.00</b></span>
+        <span>{t("Viso kaina")}{" "}<strong><b data-part="total">0.00</b> EUR</strong></span>
+        <i data-part="save">{t("Išsaugoti")}</i>
       </div>
     </div>
   );
 }
 
 function InvoicePaper() {
+  const t = useT();
   return (
     <div className={`${paper.paper} ${styles.paper}`} data-part="paper">
       <header>
-        <span className={paper.logo}>Jūsų logotipas</span>
+        <span className={paper.logo}>{t("Jūsų logotipas")}</span>
         <div>
-          <strong>Demo vežėjas, UAB</strong><br />
-          Pavyzdžio g. 1, Vilnius, Lietuva<br />
-          PVM kodas: LT000000000
+          <strong>{t("Demo vežėjas, UAB")}</strong><br />
+          {t("Pavyzdžio g. 1, Vilnius, Lietuva")}<br />
+          {t("PVM kodas: LT000000000")}
         </div>
       </header>
       <div className={styles.buyer}>
-        <div>Pirkėjas:<br /><strong>Demo Handel GmbH</strong><br />Hannover, Vokietija</div>
+        <div>{t("Pirkėjas:")}<br /><strong>Demo Handel GmbH</strong><br />{t("Hannover, Vokietija")}</div>
         <div>
-          <strong>PVM Sąskaita-faktūra Nr.: DEMO-0012</strong><br />
-          Sąskaitos data: 2027-01-18<br />
-          Apmokėti iki: 2027-02-17
+          <strong>{t("PVM Sąskaita-faktūra Nr.: DEMO-0012")}</strong><br />
+          {t("Sąskaitos data: 2027-01-18")}<br />
+          {t("Apmokėti iki: 2027-02-17")}
         </div>
       </div>
-      <div className={styles.printed} data-head=""><strong>Pavadinimas</strong><strong>Kiekis</strong><strong>PVM</strong><strong>Suma</strong></div>
+      <div className={styles.printed} data-head=""><strong>{t("Pavadinimas")}</strong><strong>{t("Kiekis")}</strong><strong>{t("PVM")}</strong><strong>{t("Suma")}</strong></div>
       {lines.map((line) => (
         <div key={line.order} className={styles.printed}>
-          <span>Transporto paslaugos<br />{line.route}</span><span>1</span><span>0.00</span><span>{money(line.price)}</span>
+          <span>{t("Transporto paslaugos")}<br />{line.route}</span><span>1</span><span>0.00</span><span>{money(line.price)}</span>
         </div>
       ))}
       <div className={styles.sums}>
-        Viso kaina be PVM<span>1500.00</span>
-        PVM 0%<span>0.00</span>
-        <strong>Viso kaina su PVM EUR</strong><strong>1500.00</strong>
+        {t("Viso kaina be PVM")}<span>1500.00</span>
+        {t("PVM 0%")}<span>0.00</span>
+        <strong>{t("Viso kaina su PVM EUR")}</strong><strong>1500.00</strong>
       </div>
     </div>
   );
 }
 
 function Mail() {
+  const t = useT();
   return (
     <div className={styles.mail} data-part="mail">
       <i><Shape name="send" size={20} color="#fff" /></i>
-      <strong>Sąskaita išsiųsta</strong>
+      <strong>{t("Sąskaita išsiųsta")}</strong>
       <span>Demo Handel GmbH</span>
-      {["Sąskaita DEMO-0012.pdf", "Reiso dokumentai.pdf"].map((file, i) => (
+      {[t("Sąskaita DEMO-0012.pdf"), t("Reiso dokumentai.pdf")].map((file, i) => (
         <em key={file} data-part={`attachment${i}`}><Shape name="file" size={16} color="#285aff" />{file}</em>
       ))}
     </div>

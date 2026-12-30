@@ -3,12 +3,14 @@
 import { useId, useRef, useState } from "react";
 import type { HomeContent } from "@/content/types";
 import { processScenes } from "@/components/scene/processScenes";
+import { useT } from "@/lib/i18n/client";
 import { Icon } from "@/components/ui/Icon";
 import { TextLink } from "@/components/ui/TextLink";
 import styles from "./process.module.css";
 
 /** Darbo eigos skirtukai: valdomi pele ir rodyklių klavišais. */
 export function ProcessTabs({ steps }: { steps: HomeContent["process"]["steps"] }) {
+  const t = useT();
   const id = useId();
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -29,7 +31,7 @@ export function ProcessTabs({ steps }: { steps: HomeContent["process"]["steps"] 
 
   return (
     <div className={styles.process} data-tone="white">
-      <div className={styles.tabs} role="tablist" aria-label="Darbo eigos etapai" onKeyDown={onKeyDown}>
+      <div className={styles.tabs} role="tablist" aria-label={t("Darbo eigos etapai")} onKeyDown={onKeyDown}>
         {steps.map((step, index) => (
           <button
             key={step.title}

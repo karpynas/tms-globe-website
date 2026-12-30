@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { home } from "@/content/pages/home";
+import type { HomeContent } from "@/content/types";
 import { TextLink } from "@/components/ui/TextLink";
 import { LogoStrip } from "./LogoStrip";
 import styles from "./integrations.module.css";
 
-export function Integrations() {
-  const { title, link, listLabel, items } = home.integrations;
+export function Integrations({ content }: { content: HomeContent["integrations"] }) {
+  const { title, link, listLabel, items } = content;
   return (
     <section data-tone="white" data-still className={styles.section}>
       <div className={styles.heading}>

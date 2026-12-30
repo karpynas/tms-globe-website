@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
+import { msg } from "@/lib/i18n/msg";
 import type { SceneText } from "@/content/types";
 import { type PaintArgs, ScenePlayer } from "./ScenePlayer";
 import { Shape } from "./Shape";
@@ -10,28 +12,29 @@ import styles from "./system.module.css";
 const columns = [590, 760, 930, 1100];
 const rows = [136, 336, 536];
 const days = ["2027-01-12", "2027-01-13", "2027-01-14", "2027-01-15"];
-const menu = ["Užsakymai", "Pervežimai", "Finansai", "Vairuotojų veikla", "Remontai", "Ataskaitos", "Nustatymai"];
+const menu = [msg("Užsakymai"), msg("Pervežimai"), msg("Finansai"), msg("Vairuotojų veikla"), msg("Remontai"), msg("Ataskaitos"), msg("Nustatymai")];
 const trucks = [
   { number: "DEM103 / SEM103", driver: "Kazys Kazlauskas" },
   { number: "DEM102 / SEM102", driver: "Petras Petraitis" },
   { number: "DEM101 / SEM101", driver: "Jonas Jonaitis" },
 ];
-const vilnius = ["Logistikos g. 1, LT-02241", "Vilnius, Lietuva"];
-const kaunas = ["Pramonės g. 12, LT-52367", "Kaunas, Lietuva"];
+const vilnius = ["Logistikos g. 1, LT-02241", msg("Vilnius, Lietuva")];
+const kaunas = ["Pramonės g. 12, LT-52367", msg("Kaunas, Lietuva")];
 const orders = [
   { place: vilnius, date: "2027-01-13", time: "FIX 08:00" },
   { place: kaunas, date: "2027-01-14", time: "08:00 - 12:00" },
-  { place: ["Noliktavu iela 3, LV-1057", "Riga, Latvija"], date: "2027-01-15", time: "08:00 - 12:00" },
+  { place: ["Noliktavu iela 3, LV-1057", msg("Riga, Latvija")], date: "2027-01-15", time: "08:00 - 12:00" },
 ];
-const statuses = ["Vykdomas", "Atvyko", "Baigtas"];
+const statuses = [msg("Vykdomas"), msg("Atvyko"), msg("Baigtas")];
 const statusKeys = ["", "progress", "arrived", "done"];
-const taskTitles = ["Nauja užduotis", "Vykdoma dabar", "Vykdoma dabar", "Atlikta"];
+const taskTitles = [msg("Nauja užduotis"), msg("Vykdoma dabar"), msg("Vykdoma dabar"), msg("Atlikta")];
 
 const at = (left: number, top: number): React.CSSProperties => ({ left, top });
 
 type StopProps = { unload?: boolean; code: string; done?: boolean; place: string[]; time: string; part?: string };
 
 function Stop({ unload, code, done, place, time, part }: StopProps) {
+  const t = useT();
   return (
     <>
       <div className={styles.stopHead}>
@@ -41,7 +44,7 @@ function Stop({ unload, code, done, place, time, part }: StopProps) {
       </div>
       {place[0]}
       <br />
-      {place[1]}
+      {t(place[1])}
       <div className={styles.time}>
         <Shape name="clock" size={17} color={time.startsWith("FIX") ? "#f15642" : "#9ea2c2"} />
         {time}
@@ -59,12 +62,13 @@ function Day({ column, row, moving, part, children }: { column: number; row: num
 }
 
 function Order({ order, part, style }: { order: (typeof orders)[number]; part?: string; style?: React.CSSProperties }) {
+  const t = useT();
   return (
     <div className={styles.order} data-part={part} style={style}>
       <span>
         {order.place[0]}
         <br />
-        {order.place[1]}
+        {t(order.place[1])}
       </span>
       <span>
         {order.date}
@@ -77,24 +81,25 @@ function Order({ order, part, style }: { order: (typeof orders)[number]; part?: 
 }
 
 function Calendar() {
+  const t = useT();
   return (
     <div className={styles.world} data-part="world">
       <div className={styles.menu}>
-        <span>Pagrindinis</span>
-        {menu.map((item) => <span key={item}>{item}</span>)}
+        <span>{t("Pagrindinis")}</span>
+        {menu.map((item) => <span key={item}>{t(item)}</span>)}
       </div>
       <div className={styles.orders}>
-        <div className={styles.ordersTitle}>Nauji užsakymai</div>
+        <div className={styles.ordersTitle}>{t("Nauji užsakymai")}</div>
         <div className={styles.ordersHead}>
-          <span>Pakrovimo vieta</span>
-          <span>Pakrovimo data</span>
+          <span>{t("Pakrovimo vieta")}</span>
+          <span>{t("Pakrovimo data")}</span>
         </div>
         {orders.map((order, i) => (
           <Order key={order.date} order={order} part={i ? undefined : "source"} style={{ top: 92 + i * 68 }} />
         ))}
       </div>
       <div className={styles.sheet} />
-      <div className={styles.head} style={{ ...at(340, 88), width: 245 }}>Transportas</div>
+      <div className={styles.head} style={{ ...at(340, 88), width: 245 }}>{t("Transportas")}</div>
       {days.map((day, i) => (
         <div key={day} className={styles.head} style={at(columns[i] + 5, 88)}>
           {day}
@@ -110,11 +115,11 @@ function Calendar() {
             <Shape name="gps" size={19} color="#29c581" />
           </div>
           <div className={styles.truckRows}>
-            <div><span>Vairuotojas:</span>{truck.driver}</div>
-            <div><span>Vežėjas:</span>Demo vežėjas, UAB</div>
-            <div><span>Vadybininkas:</span>Rasa Demaitė</div>
+            <div><span>{t("Vairuotojas:")}</span>{truck.driver}</div>
+            <div><span>{t("Vežėjas:")}</span>{t("Demo vežėjas, UAB")}</div>
+            <div><span>{t("Vadybininkas:")}</span>Rasa Demaitė</div>
           </div>
-          Tentinė
+          {t("Tentinė")}
         </div>
       ))}
 
@@ -124,35 +129,35 @@ function Calendar() {
       <Day column={3} row={0} />
       <Day column={0} row={1}><Stop code="R27010013" done place={kaunas} time="08:00 - 12:00" /></Day>
       <Day column={1} row={1} moving />
-      <Day column={2} row={1}><Stop unload code="R27010013" place={["Skladová 3, 198 00", "Praha, Čekija"]} time="10:00 - 14:00" /></Day>
+      <Day column={2} row={1}><Stop unload code="R27010013" place={["Skladová 3, 198 00", t("Praha, Čekija")]} time="10:00 - 14:00" /></Day>
       <Day column={3} row={1} />
       <Day column={0} row={2} />
       <Day column={1} row={2}><Stop code="R27010012" done place={vilnius} time="08:00 - 12:00" /></Day>
       <Day column={2} row={2} moving />
-      <Day column={3} row={2}><Stop unload code="R27010012" place={["Lagerstraße 7, 85748", "München, Vokietija"]} time="10:00 - 14:00" /></Day>
+      <Day column={3} row={2}><Stop unload code="R27010012" place={["Lagerstraße 7, 85748", t("München, Vokietija")]} time="10:00 - 14:00" /></Day>
 
       <div className={styles.planned} data-part="planned">
         <Day column={1} row={0} part="cell">
           <Stop code="R27010020" place={vilnius} time="FIX 08:00" part="code" />
           <div className={styles.confirm} data-part="confirm">
-            <span data-part="button">Patvirtinti ir nusiųsti vairuotojui</span>
-            Atšaukti
+            <span data-part="button">{t("Patvirtinti ir nusiųsti vairuotojui")}</span>
+            {t("Atšaukti")}
           </div>
         </Day>
         <Day column={2} row={0} moving />
-        <Day column={3} row={0}><Stop unload code="R27010020" place={["Hafenweg 10, 21129", "Hamburg, Vokietija"]} time="FIX 08:00" /></Day>
+        <Day column={3} row={0}><Stop unload code="R27010020" place={["Hafenweg 10, 21129", t("Hamburg, Vokietija")]} time="FIX 08:00" /></Day>
       </div>
 
       <div className={styles.veil} data-part="veil" />
       <div className={styles.assign} data-part="assign">
-        <span>Priskirti vilkikui</span>
+        <span>{t("Priskirti vilkikui")}</span>
         <strong>{trucks[0].number}</strong>
         <span>
           <Shape name="wheel" size={17} color="#e59c46" />
           {trucks[0].driver}
         </span>
         <div>
-          Pakrovimas
+          {t("Pakrovimas")}
           <br />
           {orders[0].date}
         </div>
@@ -163,27 +168,28 @@ function Calendar() {
 }
 
 function Tablet() {
+  const t = useT();
   return (
     <div className={styles.tablet} data-part="tablet">
       <div className={styles.screen}>
         <div className={styles.tabletHead}>
           <div><span>14:20</span><span>DEM103</span></div>
-          <div><span>Pranešimai</span><span>Užduotys</span><span>Skeneris</span><span>Navigacija</span></div>
+          <div><span>{t("Pranešimai")}</span><span>{t("Užduotys")}</span><span>{t("Skeneris")}</span><span>{t("Navigacija")}</span></div>
         </div>
         <div className={styles.tasks}>
-          <div data-part="taskTitle">{taskTitles[0]}</div>
+          <div data-part="taskTitle">{t(taskTitles[0])}</div>
           <div data-part="task">
             <strong>Logistikos g. 1, LT-02241 Vilnius</strong>
-            Pakrovimas
+            {t("Pakrovimas")}
             <br />
-            <span>Data ir laikas:</span> 2027-01-13, FIX 08:00
+            <span>{t("Data ir laikas:")}</span> 2027-01-13, FIX 08:00
           </div>
-          <div>Kita užduotis</div>
+          <div>{t("Kita užduotis")}</div>
           <div>
             <strong>Hafenweg 10, 21129 Hamburg</strong>
-            Iškrovimas
+            {t("Iškrovimas")}
             <br />
-            <span>Data ir laikas:</span> 2027-01-15, FIX 08:00
+            <span>{t("Data ir laikas:")}</span> 2027-01-15, FIX 08:00
           </div>
         </div>
         <div className={styles.keys}><i /><i /><i /></div>
@@ -219,7 +225,7 @@ const compact: Layout = {
   signal: [105, 60, 0, 110],
 };
 
-function paint({ parts, time, layout, show }: PaintArgs<Layout>) {
+function paint({ parts, time, layout, show, t }: PaintArgs<Layout>) {
   const [cursorX, cursorY] = valuesAt(layout.cursor, time);
   const dragging = time > 3.5 && time < 6.3;
   const pressed = time > 8.7 && time < 8.95;
@@ -244,7 +250,7 @@ function paint({ parts, time, layout, show }: PaintArgs<Layout>) {
   show("statuses", time > 11.6 && time < 16.1);
   show("wash", driverView);
   show("tablet", driverView);
-  parts.taskTitle.textContent = taskTitles[status];
+  parts.taskTitle.textContent = t(taskTitles[status]);
   parts.taskTitle.toggleAttribute("data-done", status === 3);
   parts.task.toggleAttribute("data-done", status === 3);
 
@@ -258,12 +264,13 @@ function paint({ parts, time, layout, show }: PaintArgs<Layout>) {
 
 /** Pirmo ekrano vaizdas: užsakymas → vilkikas → vairuotojo planšetė → būsenos. */
 export function SystemScene({ scene }: { scene: SceneText }) {
+  const t = useT();
   return (
     <ScenePlayer scene={scene} timing={timing} wide={wide} compact={compact} paint={paint}>
       <Calendar />
       <div className={styles.wash} data-part="wash" />
       <div className={styles.statuses} data-part="statuses">
-        {statuses.map((status) => <span key={status}>{status}</span>)}
+        {statuses.map((status) => <span key={status}>{t(status)}</span>)}
       </div>
       <div className={styles.signal} data-part="signal" />
       <Tablet />

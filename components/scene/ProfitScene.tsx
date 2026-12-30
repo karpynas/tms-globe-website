@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
+import { msg } from "@/lib/i18n/msg";
 import type { SceneText } from "@/content/types";
 import styles from "./profit.module.css";
 import { type PaintArgs, ScenePlayer } from "./ScenePlayer";
@@ -11,10 +13,10 @@ import ui from "./ui.module.css";
 /* Sumos – iš to paties ataskaitos pavyzdžio kaip „Finansų ir pelningumo“ puslapyje, vilkikas ir laikotarpis demonstraciniai.
    Eilutės – kaip sistemos formuojamoje vilkiko ataskaitoje. */
 const groups = [
-  { title: "Kuras", rows: [["Užpilta", "3 056,04 l"], ["Reiso atstumas", "10 000 km"]], label: "Išleista kurui", total: 4200.28, start: 5.5 },
-  { title: "Kelių ir kitos išlaidos", rows: [["Kelių mokesčiai", "310,95"], ["Paslaugos", "165,16"], ["Remontai", "100,00"]], label: "Iš viso išlaidų", total: 576.11, start: 7.1 },
-  { title: "Vairuotojas", rows: [["Dienų skaičius", "27"], ["Dienos darbo kaina", "80,00"]], label: "Atlyginimas", total: 2160, start: 8.7 },
-  { title: "Klientų užsakymai", rows: [["Kiekis", "11"], ["Krauti km", "7 500"]], label: "Iš viso pajamų", total: 9550, start: 11.4 },
+  { title: msg("Kuras"), rows: [[msg("Užpilta"), "3 056,04 l"], [msg("Reiso atstumas"), "10 000 km"]], label: msg("Išleista kurui"), total: 4200.28, start: 5.5 },
+  { title: msg("Kelių ir kitos išlaidos"), rows: [[msg("Kelių mokesčiai"), "310,95"], [msg("Paslaugos"), "165,16"], [msg("Remontai"), "100,00"]], label: msg("Iš viso išlaidų"), total: 576.11, start: 7.1 },
+  { title: msg("Vairuotojas"), rows: [[msg("Dienų skaičius"), "27"], [msg("Dienos darbo kaina"), "80,00"]], label: msg("Atlyginimas"), total: 2160, start: 8.7 },
+  { title: msg("Klientų užsakymai"), rows: [[msg("Kiekis"), "11"], [msg("Krauti km"), "7 500"]], label: msg("Iš viso pajamų"), total: 9550, start: 11.4 },
 ];
 const [fuel, roads, driver, orders] = groups;
 const costs = [fuel, roads, driver];
@@ -37,7 +39,7 @@ const compact: SceneLayout = {
 };
 const clicks = [2, 2.7, 3.3, 3.95, 4.75];
 
-function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
+function paint({ parts, time, show, t }: PaintArgs<SceneLayout>) {
   const within = (from: number, to: number) => time > from && time < to;
   const fill = (part: string, value: string, from: number, empty = "") => {
     parts[part].textContent = time > from ? value : empty;
@@ -50,7 +52,7 @@ function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
   fill("until", "2027-01-31", 2.9);
   show("trucks", within(3.3, 4));
   show("truck2", within(3.7, 4));
-  fill("truck", "DEM103", 3.95, "Pasirinkti");
+  fill("truck", "DEM103", 3.95, t("Pasirinkti"));
   show("save", time > 4);
 
   show("wash", time > 5);
@@ -80,17 +82,18 @@ function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
 }
 
 function Form() {
+  const t = useT();
   return (
-    <System page="Ataskaitos">
+    <System page={t("Ataskaitos")}>
       <div className={styles.form}>
-        <strong>Vilkiko ataskaita</strong>
-        <span>Nuo:</span>
+        <strong>{t("Vilkiko ataskaita")}</strong>
+        <span>{t("Nuo:")}</span>
         <div data-part="fromField"><span data-part="from" /><Shape name="date" size={15} /></div>
-        <span>Iki:</span>
+        <span>{t("Iki:")}</span>
         <div data-part="untilField"><span data-part="until" /><Shape name="date" size={15} /></div>
-        <span>Vilkikas:</span>
-        <div data-select=""><span data-part="truck">Pasirinkti</span></div>
-        <i className={styles.save} data-part="save">Išsaugoti</i>
+        <span>{t("Vilkikas:")}</span>
+        <div data-select=""><span data-part="truck">{t("Pasirinkti")}</span></div>
+        <i className={styles.save} data-part="save">{t("Išsaugoti")}</i>
       </div>
       <div className={`${ui.list} ${styles.trucks}`} data-part="trucks">
         {trucks.map((truck, i) => <span key={truck} data-part={i === 2 ? "truck2" : undefined}>{truck}</span>)}
@@ -100,38 +103,39 @@ function Form() {
 }
 
 function Report() {
+  const t = useT();
   return (
     <div className={ui.window} data-part="report">
       <p>
-        <strong>Vilkiko ataskaita</strong>
+        <strong>{t("Vilkiko ataskaita")}</strong>
         <span>DEM103 · 2027-01-04 – 2027-01-31</span>
       </p>
       <div className={styles.groups}>
         {groups.map((group, i) => (
           <div key={group.title} className={styles.group} data-part={`group${i}`} data-tint={i}>
-            <strong>{group.title}</strong>
+            <strong>{t(group.title)}</strong>
             <div data-part={`rows${i}`}>
-              {group.rows.map(([label, value]) => <p key={label}>{label}<span>{value}</span></p>)}
+              {group.rows.map(([label, value]) => <p key={label}>{t(label)}<span>{value}</span></p>)}
             </div>
-            <p className={styles.sum}>{group.label}<b data-part={`total${i}`}>{money(0)}</b></p>
+            <p className={styles.sum}>{t(group.label)}<b data-part={`total${i}`}>{money(0)}</b></p>
           </div>
         ))}
       </div>
       <div className={styles.bars}>
-        <span>Išlaidos</span>
+        <span>{t("Išlaidos")}</span>
         <div>
           {costs.map((group, i) => <i key={group.title} data-part={`cost${i}`} data-tint={i} />)}
-          <i className={styles.rest} data-part="rest">Skirtumas</i>
+          <i className={styles.rest} data-part="rest">{t("Skirtumas")}</i>
         </div>
         <b data-part="costs">{money(0)}</b>
       </div>
       <div className={`${styles.bars} ${styles.income}`} data-part="incomeRow">
-        <span>Pajamos</span>
+        <span>{t("Pajamos")}</span>
         <div><i data-part="income" data-tint="3" /></div>
         <b data-part="incomes">{money(0)}</b>
       </div>
       <div className={styles.result} data-part="result">
-        Pajamų ir išlaidų skirtumas <strong>{money(orders.total - costs.reduce((sum, group) => sum + group.total, 0))}</strong>
+        {t("Pajamų ir išlaidų skirtumas")}{" "}<strong>{money(orders.total - costs.reduce((sum, group) => sum + group.total, 0))}</strong>
       </div>
     </div>
   );

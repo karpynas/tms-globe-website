@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
+import { msg } from "@/lib/i18n/msg";
 import type { SceneText } from "@/content/types";
 import styles from "./document.module.css";
 import list from "./list.module.css";
@@ -13,17 +15,17 @@ import ui from "./ui.module.css";
 /* Demonstraciniai duomenys: tas pats pervežimas kaip „Vykdymo“ skirtuke.
    Sutarties eilutės ir dokumentų grupės – kaip sistemoje; įkėlus CMR, pervežimas tampa baigtas. */
 const contract = [
-  { label: "Vežėjas", value: "Demo vežėjas, UAB" },
-  { label: "Transportas", value: "DEM103 / SEM103" },
-  { label: "Pasikrovimas", value: "2027-01-14, FIX 08:00", more: "Industrieweg 12, 3542 Utrecht" },
-  { label: "Išsikrovimas", value: "2027-01-15, FIX 08:00", more: "Hafenstraße 8, 30419 Hannover" },
-  { label: "Krovinys", value: "24.0 t, 13.6 LDM" },
+  { label: msg("Vežėjas"), value: msg("Demo vežėjas, UAB") },
+  { label: msg("Transportas"), value: "DEM103 / SEM103" },
+  { label: msg("Pasikrovimas"), value: "2027-01-14, FIX 08:00", more: "Industrieweg 12, 3542 Utrecht" },
+  { label: msg("Išsikrovimas"), value: "2027-01-15, FIX 08:00", more: "Hafenstraße 8, 30419 Hannover" },
+  { label: msg("Krovinys"), value: "24.0 t, 13.6 LDM" },
 ];
-const groups = ["CMR", "Eksporto deklaracija", "Palečių lapas", "Kita"];
+const groups = ["CMR", msg("Eksporto deklaracija"), msg("Palečių lapas"), msg("Kita")];
 const files = [
-  { title: "Kliento užsakymas", text: "Prisegamas originalas" },
-  { title: "Sutartis vežėjui", text: "Parengiama iš užsakymo" },
-  { title: "CMR važtaraštis", text: "Įkeliamas prie pervežimo" },
+  { title: msg("Kliento užsakymas"), text: msg("Prisegamas originalas") },
+  { title: msg("Sutartis vežėjui"), text: msg("Parengiama iš užsakymo") },
+  { title: msg("CMR važtaraštis"), text: msg("Įkeliamas prie pervežimo") },
 ];
 
 const timing = { duration: 20.6, stillTime: 19.5, stepStarts: [0, 3.6, 9.6, 14.8] };
@@ -47,7 +49,7 @@ const compact: Layout = {
 };
 const clicks = [3.2, 10.8, 12.5];
 
-function paint({ parts, time, layout, show }: PaintArgs<Layout>) {
+function paint({ parts, time, layout, show, t }: PaintArgs<Layout>) {
   const within = (from: number, to: number) => time > from && time < to;
 
   show("row", time > 2.5);
@@ -66,9 +68,9 @@ function paint({ parts, time, layout, show }: PaintArgs<Layout>) {
   // CMR nutempiamas ant savo eilutės.
   const dropped = time > 12.6;
   show("order", within(9.6, 14.8));
-  setStatus(parts.status, time > 13.1 ? "completed" : "unloaded");
+  setStatus(parts.status, time > 13.1 ? "completed" : "unloaded", t);
   show("target", within(11.7, 12.9));
-  parts.cmr.textContent = dropped ? "CMR.pdf" : "Nėra įkelta";
+  parts.cmr.textContent = dropped ? "CMR.pdf" : t("Nėra įkelta");
   parts.cmr.toggleAttribute("data-file", dropped);
   const [zoom, x, y] = valuesAt(layout.camera, time);
   const [cursorX, cursorY] = valuesAt(layout.cursor, time);
@@ -86,8 +88,9 @@ function paint({ parts, time, layout, show }: PaintArgs<Layout>) {
 }
 
 function Orders() {
+  const t = useT();
   return (
-    <System page="Pervežimai">
+    <System page={t("Pervežimai")}>
       <SystemList
         columns="20px 82px 164px 96px 172px 96px 98px 40px"
         heads={[...transportHeads, "PDF"]}
@@ -111,29 +114,30 @@ function Orders() {
 }
 
 function Contract() {
+  const t = useT();
   return (
     <>
       <div className={styles.source} data-part="source">
-        <strong>Užsakymas #R27010020</strong>
+        <strong>{t("Užsakymas #R27010020")}</strong>
         {contract.map((row, i) => (
           <div key={row.label} data-part={`source${i}`}>
-            <span>{row.label}</span>
-            {row.more ?? row.value}
+            <span>{t(row.label)}</span>
+            {t(row.more ?? row.value)}
           </div>
         ))}
       </div>
       <div className={`${paper.paper} ${styles.contract}`} data-part="paper">
         <header>
-          <span className={paper.logo}>Jūsų logotipas</span>
+          <span className={paper.logo}>{t("Jūsų logotipas")}</span>
           <div>
-            <strong>VIENKARTINĖ KROVINIO PERVEŽIMO SUTARTIS NR.: R27010020</strong>
-            Data: 2027-01-12
+            <strong>{t("VIENKARTINĖ KROVINIO PERVEŽIMO SUTARTIS NR.: R27010020")}</strong>
+            {t("Data: 2027-01-12")}
           </div>
         </header>
         {contract.map((row, i) => (
           <div key={row.label} className={styles.line}>
-            <strong>{row.label}:</strong>
-            <span data-part={`line${i}`}>{row.value}{row.more && <><br />{row.more}</>}</span>
+            <strong>{t(row.label)}:</strong>
+            <span data-part={`line${i}`}>{t(row.value)}{row.more && <><br />{row.more}</>}</span>
           </div>
         ))}
       </div>
@@ -142,26 +146,27 @@ function Contract() {
 }
 
 function OrderWindow() {
+  const t = useT();
   return (
     <div className={ui.window} data-part="order">
       <p>
-        <strong>Užsakymas #R27010020</strong>
+        <strong>{t("Užsakymas #R27010020")}</strong>
         <Status name="unloaded" part="status" />
         <span>DEM103 / SEM103</span>
       </p>
       <div className={styles.documents}>
         <div>
-          <strong>Dokumentai</strong>
+          <strong>{t("Dokumentai")}</strong>
           {groups.map((group, i) => (
             <div key={group} className={styles.group} data-part={i ? undefined : "target"}>
-              <span>{group}:</span>
-              <em data-part={i ? undefined : "cmr"}>Nėra įkelta</em>
+              <span>{t(group)}:</span>
+              <em data-part={i ? undefined : "cmr"}>{t("Nėra įkelta")}</em>
             </div>
           ))}
         </div>
         <div className={styles.drop}>
-          Įkelti arba įmesti dokumentus čia
-          <span>Galima prisegti tik 3 dokumentus</span>
+          {t("Įkelti arba įmesti dokumentus čia")}
+          <span>{t("Galima prisegti tik 3 dokumentus")}</span>
         </div>
       </div>
     </div>
@@ -169,10 +174,11 @@ function OrderWindow() {
 }
 
 function Files() {
+  const t = useT();
   return (
     <div className={ui.window} data-part="files">
       <p>
-        <strong>Užsakymas #R27010020</strong>
+        <strong>{t("Užsakymas #R27010020")}</strong>
         <Status name="completed" />
         <span>DEM103 / SEM103</span>
       </p>
@@ -180,8 +186,8 @@ function Files() {
         {files.map((file, i) => (
           <div key={file.title} data-part={`file${i}`}>
             <i><Shape name="file" size={34} color="#285aff" /><u /><u /><u /><u /></i>
-            <strong>{file.title}</strong>
-            <span>{file.text}</span>
+            <strong>{t(file.title)}</strong>
+            <span>{t(file.text)}</span>
           </div>
         ))}
       </div>

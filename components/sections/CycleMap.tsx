@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { CycleSection } from "@/content/types";
 import { Shape } from "@/components/scene/Shape";
 import { Icon } from "@/components/ui/Icon";
+import { useT } from "@/lib/i18n/client";
 import { Section, SectionHeading } from "./Section";
 import styles from "./cycle.module.css";
 
@@ -15,6 +16,7 @@ const percent = (value: number, of: number) => `${(value / of) * 100}%`;
 
 /** Valdymo ciklas: linija – sistemos ir AI darbas, langeliai viduje – žmogaus sprendimai. */
 export function CycleMap({ section }: { section: CycleSection }) {
+  const t = useT();
   const [playing, setPlaying] = useState(true);
   const half = section.steps.length / 2;
   return (
@@ -41,7 +43,7 @@ export function CycleMap({ section }: { section: CycleSection }) {
                   {step.decision && (
                     <p className={styles.decision}>
                       <Icon name="user" size={20} />
-                      <span><small>Sprendžia žmogus</small> {step.decision}</span>
+                      <span><small>{t("Sprendžia žmogus")}</small> {step.decision}</span>
                     </p>
                   )}
                 </li>
@@ -51,10 +53,10 @@ export function CycleMap({ section }: { section: CycleSection }) {
         </div>
         <div className={styles.legend}>
           <ul aria-hidden="true">
-            <li>Sistema, automatika ir AI</li>
-            <li data-kind="human">Žmogus</li>
+            <li>{t("Sistema, automatika ir AI")}</li>
+            <li data-kind="human">{t("Žmogus")}</li>
           </ul>
-          <button type="button" aria-label={playing ? "Sustabdyti ciklo judesį" : "Leisti ciklo judesį"} onClick={() => setPlaying(!playing)}>
+          <button type="button" aria-label={playing ? t("Sustabdyti ciklo judesį") : t("Leisti ciklo judesį")} onClick={() => setPlaying(!playing)}>
             <Shape name={playing ? "pause" : "play"} size={14} />
           </button>
         </div>

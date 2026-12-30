@@ -37,7 +37,6 @@ const openers = {
   trial: ["/lt/", "Išbandyti 30 dienų nemokamai"],
   needs: ["/lt/integracijos/", "Aptarti integraciją"],
   consultation: ["/lt/paslaugos/", "Registruotis nemokamai konsultacijai"],
-  offer: ["/lt/kainodara/", "Gauti pasiūlymą"],
 } as const;
 
 for (const id of Object.keys(openers) as (keyof typeof openers)[]) {
@@ -116,22 +115,33 @@ test("slapukų ir kalbos langai", async ({ page, context }) => {
   expect(await context.cookies()).toEqual([]);
 });
 
-test("skaičiuoklė skaičiuoja tik patvirtintą dalį", async ({ page }) => {
+test("skaičiuoklė: abi veiklos, minimali kaina, tuščia ir netinkama reikšmė", async ({ page }) => {
   await page.goto("/lt/kainodara/");
-  const trucks = page.getByRole("textbox", { name: "Vilkikų skaičius" });
-  const orders = page.getByRole("textbox", { name: /Kitiems vežėjams/ });
+  const trucks = page.getByRole("textbox", { name: "Nuosavi vilkikai" });
+  const orders = page.getByRole("textbox", { name: "Ekspedijuojami užsakymai per mėnesį" });
   const result = page.locator("main [aria-live=polite]");
-  await expect(result).toContainText("150 €");
-  await page.getByRole("button", { name: "Vilkikų skaičius: padidinti" }).click();
-  await expect(result).toContainText("165 €");
+  const price = result.locator("p").nth(1);
+  await expect(price).toHaveText(/^200\s€$/);
   await trucks.fill("100");
-  await expect(result).toContainText(/1\s500 €/);
-  await orders.fill("20");
-  await expect(result).toContainText("dalį nurodysime pasiūlyme");
+  await expect(price).toHaveText(/^1\s550\s€$/);
+  await trucks.fill("2");
+  await orders.fill("5");
+  await expect(price).toHaveText(/^50\s€$/);
+  await expect(result).toContainText("Taikoma minimali kaina");
+  for (const wrong of ["-5", "abc", "1,5", "9999999"]) {
+    await trucks.fill(wrong);
+    await expect(trucks).toHaveAttribute("aria-invalid", "true");
+    await expect(result).not.toContainText("€");
+  }
   await trucks.fill("0");
-  await expect(result).toContainText("Nurodysime pasiūlyme");
-  await orders.fill("abc");
-  await expect(result).toContainText("Įveskite bent vieną skaičių");
+  await orders.fill("");
+  await expect(result).toContainText("Nurodykite, kiek turite vilkikų");
+  await expect(result).not.toContainText("€");
+  const slider = page.getByRole("slider", { name: "Nuosavi vilkikai" });
+  await slider.focus();
+  await page.keyboard.press("End");
+  await expect(trucks).toHaveValue("100");
+  await expect(price).toHaveText(/^1\s500\s€$/);
 });
 
 test("vaizdo įrašas įkeliamas tik paspaudus", async ({ page }) => {

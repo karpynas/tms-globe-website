@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
+import { msg } from "@/lib/i18n/msg";
 import type { SceneText } from "@/content/types";
 import styles from "./chat.module.css";
 import { type PaintArgs, ScenePlayer } from "./ScenePlayer";
@@ -8,18 +10,18 @@ import { progress, type SceneLayout } from "./timeline";
 /* Įprastas AI pokalbio langas be gamintojo ženklų. Klausimai – tik tokie, į kuriuos AI jungtis gali atsakyti
    iš užsakymų: pajamos, planuotos išlaidos, maršrutai, tušti kilometrai ir iškrovimo pašto kodai (regionas – šalis ir du pirmi skaitmenys). Duomenys demonstraciniai. */
 const questions = [
-  "Kurie klientai šį ketvirtį pelningiausi ir kokie jų maršrutai?",
-  "Iš kurių regionų vilkikai nuvažiuoja daugiausia tuščių kilometrų?",
+  msg("Kurie klientai šį ketvirtį pelningiausi ir kokie jų maršrutai?"),
+  msg("Iš kurių regionų vilkikai nuvažiuoja daugiausia tuščių kilometrų?"),
 ];
 const clients = [
-  ["Demo Handel GmbH", "Vilnius – Hamburgas", "6 840 €"],
-  ["Demo Logistik BV", "Kaunas – Roterdamas", "5 120 €"],
-  ["Demo Trans SRL", "Klaipėda – Milanas", "3 970 €"],
+  ["Demo Handel GmbH", msg("Vilnius – Hamburgas"), "6 840 €"],
+  ["Demo Logistik BV", msg("Kaunas – Roterdamas"), "5 120 €"],
+  ["Demo Trans SRL", msg("Klaipėda – Milanas"), "3 970 €"],
 ];
 const regions = [
-  { name: "FR57", orders: "14 užsakymų", km: "2 480 km", share: 1 },
-  { name: "DE95", orders: "11 užsakymų", km: "1 650 km", share: 0.67 },
-  { name: "ES08", orders: "6 užsakymai", km: "1 210 km", share: 0.49 },
+  { name: "FR57", orders: msg("14 užsakymų"), km: "2 480 km", share: 1 },
+  { name: "DE95", orders: msg("11 užsakymų"), km: "1 650 km", share: 0.67 },
+  { name: "ES08", orders: msg("6 užsakymai"), km: "1 210 km", share: 0.49 },
 ];
 
 const timing = { duration: 18.4, stillTime: 7.5, stepStarts: [0, 3.5, 9.2, 12] };
@@ -36,11 +38,11 @@ const turns = [
   { type: 9.2, typed: 11.4, send: 11.8, answer: 13.4 },
 ];
 
-function paint({ parts, time, layout, show }: PaintArgs<ChatLayout>) {
+function paint({ parts, time, layout, show, t }: PaintArgs<ChatLayout>) {
   const active = turns.findIndex((turn) => time < turn.send);
   const turn = turns[active];
-  const length = turn ? Math.round(progress(time, turn.type, turn.typed) * questions[active].length) : 0;
-  parts.typed.textContent = turn ? questions[active].slice(0, length) : "";
+  const length = turn ? Math.round(progress(time, turn.type, turn.typed) * t(questions[active]).length) : 0;
+  parts.typed.textContent = turn ? t(questions[active]).slice(0, length) : "";
   show("placeholder", length === 0);
   show("caret", length > 0);
   show("ready", length > 0);
@@ -54,7 +56,7 @@ function paint({ parts, time, layout, show }: PaintArgs<ChatLayout>) {
     show(`question${i}`, time > send + 0.1);
     show(`status${i}`, time > send + 0.5);
     show(`dot${i}`, time < answer);
-    parts[`statusText${i}`].textContent = time < answer ? "Tikrinu TMS Globe duomenis" : "Duomenys iš TMS Globe";
+    parts[`statusText${i}`].textContent = time < answer ? t("Tikrinu TMS Globe duomenis") : t("Duomenys iš TMS Globe");
     show(`lead${i}`, time > answer + 0.1);
     for (let row = 0; row < 3; row++) show(`row${i}${row}`, time > answer + 0.6 + row * 0.35);
   });
@@ -76,9 +78,10 @@ const Line = ({ d }: { d: string }) => (
 );
 
 function Turn({ index, lead, children }: { index: number; lead: string; children: React.ReactNode }) {
+  const t = useT();
   return (
     <div className={styles.turn} data-part={`turn${index}`}>
-      <p className={styles.question} data-part={`question${index}`}>{questions[index]}</p>
+      <p className={styles.question} data-part={`question${index}`}>{t(questions[index])}</p>
       <p className={styles.status} data-part={`status${index}`}>
         <i data-part={`dot${index}`} />
         <span data-part={`statusText${index}`} />
@@ -91,6 +94,7 @@ function Turn({ index, lead, children }: { index: number; lead: string; children
 
 /** AI pokalbis: klausimas apie klientus ir maršrutus → atsakymas → klausimas apie tuščius kilometrus → atsakymas. */
 export function ChatScene({ scene }: { scene: SceneText }) {
+  const t = useT();
   return (
     <ScenePlayer scene={scene} timing={timing} wide={wide} compact={compact} paint={paint}>
       <div className={styles.world} data-part="world">
@@ -103,18 +107,18 @@ export function ChatScene({ scene }: { scene: SceneText }) {
         <div className={styles.page}>
           <div className={styles.view}>
             <div className={styles.thread} data-part="thread">
-              <Turn index={0} lead="Pajamos atėmus planuotas išlaidas:">
+              <Turn index={0} lead={t("Pajamos atėmus planuotas išlaidas:")}>
                 <div className={styles.clients}>
                   {clients.map(([client, route, profit], i) => (
-                    <div key={client} data-part={`row0${i}`}><b>{client}</b><span>{route}</span><strong>{profit}</strong></div>
+                    <div key={client} data-part={`row0${i}`}><b>{client}</b><span>{t(route)}</span><strong>{profit}</strong></div>
                   ))}
                 </div>
               </Turn>
-              <Turn index={1} lead="Tušti kilometrai nuo iškrovimo iki kito pakrovimo:">
+              <Turn index={1} lead={t("Tušti kilometrai nuo iškrovimo iki kito pakrovimo:")}>
                 <div className={styles.regions}>
                   {regions.map((region, i) => (
                     <div key={region.name} data-part={`row1${i}`}>
-                      <b>{region.name}</b><em>{region.orders}</em><strong>{region.km}</strong>
+                      <b>{region.name}</b><em>{t(region.orders)}</em><strong>{region.km}</strong>
                       <span><i data-part={`bar${i}`} /></span>
                     </div>
                   ))}
@@ -123,9 +127,9 @@ export function ChatScene({ scene }: { scene: SceneText }) {
             </div>
           </div>
           <div className={styles.composer} data-part="composer">
-            <p className={styles.greeting} data-part="greeting">Ką norite sužinoti?</p>
+            <p className={styles.greeting} data-part="greeting">{t("Ką norite sužinoti?")}</p>
             <div>
-              <p><span data-part="typed" /><i data-part="caret" /><small data-part="placeholder">Užduokite klausimą</small></p>
+              <p><span data-part="typed" /><i data-part="caret" /><small data-part="placeholder">{t("Užduokite klausimą")}</small></p>
               <Line d="M8 3v10M3 8h10" />
               <b data-part="ready"><b data-part="sendPressed" /><Line d="M8 13V3.500M4 7.200 8 3.200l4 4" /></b>
             </div>

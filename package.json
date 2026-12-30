@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/i18n.mjs && next build",
     "start": "next start",
+    "i18n": "node scripts/i18n.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "playwright test"

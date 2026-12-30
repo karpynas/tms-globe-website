@@ -1,24 +1,10 @@
-import Link from "next/link";
 import type { ArticleHeroSection, HeroSection } from "@/content/types";
 import { MediaBlock } from "@/components/media/MediaBlock";
 import { Actions } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Chip } from "@/components/ui/Text";
+import { Breadcrumbs } from "./Breadcrumbs";
 import styles from "./hero.module.css";
-
-function Breadcrumbs({ items }: { items: HeroSection["breadcrumbs"] }) {
-  return (
-    <nav aria-label="Kelias" className={styles.breadcrumbs}>
-      <ol>
-        {items.map((item) => (
-          <li key={item.label}>
-            {item.href ? <Link href={item.href}>{item.label}</Link> : <span aria-current="page">{item.label}</span>}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
 
 export function Hero({ section }: { section: HeroSection }) {
   const { media, contacts } = section;

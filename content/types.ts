@@ -1,7 +1,7 @@
 import type { IconName } from "@/components/ui/icons";
 
 /** Iššokantys langai (formos). */
-export type DialogId = "demo" | "needs" | "trial" | "offer" | "consultation";
+export type DialogId = "demo" | "needs" | "trial" | "consultation";
 
 /** Nuoroda į puslapį arba lango atidarymas. */
 export type Action = { label: string } & ({ href: string; dialog?: never } | { dialog: DialogId; href?: never });
@@ -206,6 +206,8 @@ export type ArticleBlock =
   | { type: "image"; image: ImageRef; caption?: string }
   | ({ type: "video" } & VideoRef)
   | ({ type: "link" } & LinkRef);
+/** Teisinis tekstas. */
+export type LegalSection = { type: "legal"; sections: { title: string; blocks: ArticleBlock[] }[] };
 export type ArticleSection = {
   type: "article";
   image: ImageRef;
@@ -231,6 +233,7 @@ export type KnowledgeSection = {
 };
 
 export type Section =
+  | LegalSection
   | HeroSection | SplitSection | TableSection | CardsSection | ColumnsSection | StepsSection | StatusesSection
   | RowsSection | MediaSection | VideoPickerSection | QuoteSection | FlowSection | QuestionsSection | ProcessMapSection | CycleSection | AssistSection
   | TeamSection | FaqSection | RelatedSection | CtaSection | DemoListSection | ArticleHeroSection | ArticleSection

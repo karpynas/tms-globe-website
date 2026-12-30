@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { home } from "@/content/pages/home";
+import { home as homeSource } from "@/content/pages/home";
 import { homeClients } from "@/content/special";
-import type { LinkRef, Tone } from "@/content/types";
+import type { HomeContent, LinkRef, Tone } from "@/content/types";
+import type { I18n } from "@/lib/i18n/core";
 import { Actions, Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { TextLink } from "@/components/ui/TextLink";
@@ -39,8 +40,7 @@ function HomeSection({ tone, title, lead, link, gap = 40, className = "", childr
   );
 }
 
-function HomeHero() {
-  const { hero } = home;
+function HomeHero({ hero, i18n }: Pick<HomeContent, "hero"> & { i18n: I18n }) {
   return (
     <section className={styles.hero} data-tone="dark">
       <picture className={styles.heroImage}>
@@ -53,7 +53,7 @@ function HomeHero() {
         <p>{hero.lead}</p>
         <Actions actions={hero.actions} />
         <div className={styles.association}>
-          <Image src="/images/logo-tia.webp" alt="Transporto inovacijų asociacija" width={104} height={22} quality={85} />
+          <Image src="/images/logo-tia.webp" alt={i18n.t("Transporto inovacijų asociacija")} width={104} height={22} quality={85} />
           <p>{hero.association}</p>
         </div>
       </div>
@@ -64,8 +64,7 @@ function HomeHero() {
   );
 }
 
-function Clients() {
-  const { clients } = home;
+function Clients({ clients }: Pick<HomeContent, "clients">) {
   return (
     <section className={styles.clients} data-tone="white" data-still aria-label={clients.title}>
       <p>{clients.title}</p>
@@ -86,12 +85,13 @@ function Clients() {
   );
 }
 
-export function Home() {
+export function Home({ i18n }: { i18n: I18n }) {
+  const home = i18n.content(homeSource);
   const { audience, process, ai, services, testimonials, news, start } = home;
   return (
     <>
-      <HomeHero />
-      <Clients />
+      <HomeHero hero={home.hero} i18n={i18n} />
+      <Clients clients={home.clients} />
 
       <HomeSection tone="blue" title={audience.title} lead={audience.lead} gap={32} className={styles.audienceSection}>
         <ul className={styles.audience}>
@@ -115,7 +115,7 @@ export function Home() {
         </div>
       </HomeSection>
 
-      <Integrations />
+      <Integrations content={home.integrations} />
 
       <HomeSection tone="blue" title={ai.title} link={ai.link} gap={28} className={styles.aiSection}>
         <div className={styles.ai}>

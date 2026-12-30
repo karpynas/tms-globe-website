@@ -1,4 +1,5 @@
 import type { ProcessMapSection } from "@/content/types";
+import { T } from "@/lib/i18n/client";
 import { Section, SectionHeading } from "./Section";
 import styles from "./process.module.css";
 
@@ -81,9 +82,9 @@ export function ProcessMap({ section }: { section: ProcessMapSection }) {
             </div>
           </div>
           <ul className={styles.legend} aria-hidden="true">
-            <li>Darbas</li>
-            <li data-kind="wait">Laukimas</li>
-            <li data-kind="back">Grįžtantys klausimai</li>
+            <li><T text="Darbas" /></li>
+            <li data-kind="wait"><T text="Laukimas" /></li>
+            <li data-kind="back"><T text="Grįžtantys klausimai" /></li>
           </ul>
         </div>
         <ol className={styles.findings}>

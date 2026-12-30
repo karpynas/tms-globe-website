@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
+import { msg } from "@/lib/i18n/msg";
 import type { SceneText } from "@/content/types";
 import { Icon } from "@/components/ui/Icon";
 import type { IconName } from "@/components/ui/icons";
@@ -9,21 +11,21 @@ import { progress, type SceneLayout } from "./timeline";
 import styles from "./systems.module.css";
 
 const systems: { name: string; icon?: IconName }[] = [
-  { name: "El. paštas", icon: "mail" },
+  { name: msg("El. paštas"), icon: "mail" },
   { name: "Excel", icon: "orders" },
   { name: "TMS", icon: "planning" },
   { name: "GPS", icon: "pin" },
-  { name: "Dokumentai" },
-  { name: "Kuro kortelės", icon: "purchases" },
-  { name: "Krovinių biržos", icon: "globe" },
-  { name: "Apskaita", icon: "invoices" },
+  { name: msg("Dokumentai") },
+  { name: msg("Kuro kortelės"), icon: "purchases" },
+  { name: msg("Krovinių biržos"), icon: "globe" },
+  { name: msg("Apskaita"), icon: "invoices" },
 ];
 /** Netvarkingi ryšiai tarp programų: iš kur, į kur, kiek išlenkta linija. */
 const tangles = [
   [0, 1, 60], [0, 7, -70], [1, 2, 50], [1, 7, 90], [2, 3, -50], [3, 4, 70], [4, 0, 80], [4, 7, -40], [5, 1, -80], [6, 0, 50], [6, 2, -60], [5, 7, 60],
 ];
-const problems = ["Skirtingi duomenys", "Atskiri ritmai", "Dalinis vaizdas"];
-const methods = ["Bendra eiga", "Susietos sistemos", "Automatika ir AI"];
+const problems = [msg("Skirtingi duomenys"), msg("Atskiri ritmai"), msg("Dalinis vaizdas")];
+const methods = [msg("Bendra eiga"), msg("Susietos sistemos"), msg("Automatika ir AI")];
 const bars = [0.42, 0.6, 0.5, 0.74, 0.66, 0.92];
 
 type Point = readonly [x: number, y: number];
@@ -143,6 +145,7 @@ function paint({ parts, time, layout, show }: PaintArgs<SystemsLayout>) {
 
 /** Padrikos programos → bendra darbo eiga → aiškūs duomenys ir sprendimai. */
 export function SystemsScene({ scene }: { scene: SceneText }) {
+  const t = useT();
   return (
     <ScenePlayer scene={scene} timing={timing} wide={wide} compact={compact} paint={paint}>
       <div className={styles.world} data-part="world">
@@ -158,30 +161,30 @@ export function SystemsScene({ scene }: { scene: SceneText }) {
         {systems.map((system, i) => (
           <div key={system.name} className={styles.system} data-part={`system${i}`}>
             {system.icon ? <Icon name={system.icon} size={18} /> : <Shape name="file" size={17} />}
-            {system.name}
+            {t(system.name)}
           </div>
         ))}
-        {problems.map((problem, i) => <p key={problem} className={styles.problem} data-index={i} data-part={`problem${i}`}>{problem}</p>)}
+        {problems.map((problem, i) => <p key={problem} className={styles.problem} data-index={i} data-part={`problem${i}`}>{t(problem)}</p>)}
         <div className={styles.hub} data-part="hub">
           <Icon name="integrations" size={34} />
         </div>
         <div className={styles.methods}>
-          {methods.map((method, i) => <p key={method} data-part={`method${i}`}><Shape name="check" size={11} />{method}</p>)}
+          {methods.map((method, i) => <p key={method} data-part={`method${i}`}><Shape name="check" size={11} />{t(method)}</p>)}
         </div>
         <div className={styles.cards}>
           <div data-part="card0">
-            <strong>Aiškūs duomenys</strong>
+            <strong>{t("Aiškūs duomenys")}</strong>
             <div className={styles.bars}>{bars.map((_, i) => <i key={i} data-part={`bar${i}`} />)}</div>
           </div>
           <div data-part="card1">
-            <strong>Laiku pastebėta</strong>
-            <p data-level="late">Vėluoja reisas</p>
-            <p data-level="missing">Trūksta CMR</p>
+            <strong>{t("Laiku pastebėta")}</strong>
+            <p data-level="late">{t("Vėluoja reisas")}</p>
+            <p data-level="missing">{t("Trūksta CMR")}</p>
           </div>
           <div data-part="card2">
-            <strong>Pagrįsti sprendimai</strong>
-            <p data-part="done0"><Shape name="check" size={12} />Reisas perplanuotas</p>
-            <p data-part="done1"><Shape name="check" size={12} />Klientas informuotas</p>
+            <strong>{t("Pagrįsti sprendimai")}</strong>
+            <p data-part="done0"><Shape name="check" size={12} />{t("Reisas perplanuotas")}</p>
+            <p data-part="done1"><Shape name="check" size={12} />{t("Klientas informuotas")}</p>
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef } from "react";
+import { T } from "@/lib/i18n/client";
 
 type Props = Omit<ComponentPropsWithoutRef<"a">, "href"> & { href: string };
 
@@ -16,7 +17,7 @@ export function SmartLink({ href, children, ...rest }: Props) {
   return (
     <a href={href} {...(external && { target: "_blank", rel: "noopener noreferrer" })} {...rest}>
       {children}
-      {external && <span className="sr-only"> (atsidaro naujame lange)</span>}
+      {external && <span className="sr-only"> (<T text="atsidaro naujame lange" />)</span>}
     </a>
   );
 }

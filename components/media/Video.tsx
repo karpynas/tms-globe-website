@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useI18n } from "@/lib/i18n/client";
+import { track } from "@/lib/integrations/analytics";
 import { videoPoster, videoSettings } from "@/content/videos";
 import styles from "./media.module.css";
 
@@ -9,11 +11,12 @@ type Props = { id: string; title: string; width?: number; eager?: boolean };
 
 /** „YouTube“ grotuvas įkeliamas tik paspaudus, iki tol su „YouTube“ nesijungiama. */
 export function Video({ id, title, width = 720, eager }: Props) {
+  const { t, locale } = useI18n();
   const [playing, setPlaying] = useState(false);
   const { play = [76, 50], end } = videoSettings(id);
 
   if (playing) {
-    const params = new URLSearchParams({ autoplay: "1", rel: "0", hl: "lt", ...(end && { end: String(end) }) });
+    const params = new URLSearchParams({ autoplay: "1", rel: "0", hl: locale, ...(end && { end: String(end) }) });
     return (
       <div className={styles.video}>
         <iframe
@@ -30,8 +33,11 @@ export function Video({ id, title, width = 720, eager }: Props) {
     <button
       type="button"
       className={styles.video}
-      aria-label={`Leisti vaizdo įrašą „${title}“`}
-      onClick={() => setPlaying(true)}
+      aria-label={t("Leisti vaizdo įrašą „{title}“", { title })}
+      onClick={() => {
+        setPlaying(true);
+        track({ name: "video_play", id });
+      }}
     >
       <Image
         src={videoPoster(id)}

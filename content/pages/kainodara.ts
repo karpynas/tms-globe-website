@@ -3,16 +3,15 @@ import type { Page } from "../types";
 export const page: Page = {
   path: "/lt/kainodara/",
   title: "TMS sistemos kaina ir skaičiuoklė | TMS Globe",
-  description: "Apskaičiuokite preliminarią TMS Globe mėnesio kainą pagal vilkikų ir kitiems vežėjams perduodamų užsakymų skaičių. 30 dienų galite išbandyti nemokamai.",
+  description: "Apskaičiuokite preliminarią TMS Globe mėnesio kainą pagal nuosavų vilkikų ir ekspedijuojamų užsakymų skaičių. 30 dienų galite išbandyti nemokamai.",
   sections: [
     {
       type: "hero",
       breadcrumbs: [{ label: "Pradžia", href: "/lt/" }, { label: "Kainodara" }],
       title: "TMS sistemos kaina jūsų įmonei",
       size: 54,
-      lead: "Nurodykite, kiek turite vilkikų ir kiek užsakymų per mėnesį perduodate kitiems vežėjams. Jei vienos veiklos neturite, palikite 0.",
+      lead: "{truck} per mėnesį už nuosavą vilkiką ir {order} už įvykdytą ekspedijuojamą užsakymą. Atskirų planų nėra.",
       actions: [
-        { label: "Išbandyti 30 dienų nemokamai", dialog: "trial", variant: "primary" },
         { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "secondary" },
       ],
       media: { kind: "calculator" },
@@ -53,8 +52,12 @@ export const page: Page = {
       title: "Dažni klausimai",
       items: [
         {
-          question: "Kodėl atskirai skaičiuojami perduodami užsakymai?",
-          answer: "Savo vilkikais vežami užsakymai jau įeina į vilkiko kainą. Papildomai skaičiuojami tik tie, kuriuos perduodate kitiems vežėjams.",
+          question: "Kurie užsakymai laikomi ekspedijuojamais?",
+          answer: "Tie, kuriuos perduodate išoriniam vežėjui ir kurie įvykdomi. Atšaukti, neįvykdyti ir pasikartojantys įrašai neskaičiuojami. Savo vilkikais vežami užsakymai jau įeina į vilkiko kainą.",
+        },
+        {
+          question: "O jei turime ir savo vilkikų, ir ekspedijuojame?",
+          answer: "Tada abi dalys sudedamos: vilkikų skaičius padauginamas iš {truck}, o įvykdytų ekspedijuojamų užsakymų skaičius – iš {order}. Jei suma mažesnė, taikoma minimali {minimum} mėnesio kaina.",
         },
         {
           question: "Kada sužinosime galutinę kainą?",
@@ -62,7 +65,7 @@ export const page: Page = {
         },
         {
           question: "Kiek kainuoja AI funkcijos?",
-          answer: "Jas įjungiame pagal poreikį, todėl kainą nurodome pasiūlyme.",
+          answer: "AI funkcijų ir individualių sprendimų kaina priklauso nuo apimties, todėl ją suderiname atskirai. Pirmoji konsultacija nemokama.",
         },
       ],
       link: { label: "Susisiekti", href: "/lt/kontaktai/" },
@@ -70,12 +73,12 @@ export const page: Page = {
     {
       type: "cards",
       tone: "gradient",
-      title: "Įsitikinkite, ar sistema jums tinka",
+      title: "Trys būdai pradėti",
       size: "large",
       items: [
         {
           title: "30 dienų išbandymas",
-          text: "Nemokamai išbandote sistemą savo darbe. Užpildykite formą ir susisieksime dėl bandomosios paskyros.",
+          text: "Dirbate su sistema patys. Užpildykite formą, ir susisieksime dėl bandomosios paskyros.",
           button: { label: "Išbandyti 30 dienų nemokamai", dialog: "trial", variant: "primary" },
         },
         {
@@ -83,8 +86,13 @@ export const page: Page = {
           text: "Parodome jums aktualias sistemos dalis ir atsakome į klausimus.",
           button: { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "secondary" },
         },
+        {
+          title: "Pirmoji konsultacija",
+          text: "Aptariame procesus, AI ir individualius sprendimus, net jei naudojate kitą TMS.",
+          button: { label: "Nemokama konsultacija", dialog: "consultation", variant: "secondary" },
+        },
       ],
-      columns: 2,
+      columns: 3,
     },
   ],
 };

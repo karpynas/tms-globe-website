@@ -2,9 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { consultationCalendar, forms } from "@/content/forms";
-import { cookieTexts, languageDialog } from "@/content/special";
+import { cookieTexts } from "@/content/special";
+import { useI18n } from "@/lib/i18n/client";
 import { buttonClass } from "@/components/ui/buttonClass";
 import { SmartLink } from "@/components/ui/SmartLink";
+import type { DialogId } from "@/content/types";
 import type { AnyDialog } from "./DialogProvider";
 import { RequestForm } from "./RequestForm";
 import styles from "./dialogs.module.css";
@@ -12,6 +14,7 @@ import styles from "./dialogs.module.css";
 type Props = { dialog: AnyDialog; testMode: boolean; onClose: () => void };
 
 export default function SiteDialog({ dialog, testMode, onClose }: Props) {
+  const { t, content } = useI18n();
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -26,42 +29,44 @@ export default function SiteDialog({ dialog, testMode, onClose }: Props) {
     };
   }, []);
 
-  const isForm = dialog !== "cookies" && dialog !== "language";
+  const form = dialog !== "cookies" ? content(forms[dialog]) : null;
+  const calendar = content(consultationCalendar);
+  const cookies = content(cookieTexts);
   return (
     <dialog
       ref={ref}
-      className={`${styles.dialog} ${isForm ? "" : styles[dialog]}`}
+      className={`${styles.dialog} ${form ? "" : styles[dialog]}`}
       data-tone="white"
       aria-labelledby="dialog-title"
       onClose={onClose}
       onMouseDown={(event) => event.target === event.currentTarget && ref.current?.close()}
     >
       <div className={styles.inner}>
-        {isForm ? (
+        {form ? (
           <>
             <div className={styles.head}>
-              <h2 id="dialog-title">{forms[dialog].title}</h2>
+              <h2 id="dialog-title">{form.title}</h2>
               <button type="button" className={styles.close} onClick={() => ref.current?.close()}>
-                Uždaryti
+                {t("Uždaryti")}
               </button>
             </div>
-            <p className={styles.description}>{forms[dialog].description}</p>
-            {dialog === "consultation" && consultationCalendar.url && (
+            <p className={styles.description}>{form.description}</p>
+            {dialog === "consultation" && calendar.url && (
               <div className={styles.calendar}>
-                <SmartLink href={consultationCalendar.url} className={buttonClass("secondary")}>
-                  {consultationCalendar.label}
+                <SmartLink href={calendar.url} className={buttonClass("secondary")}>
+                  {calendar.label}
                 </SmartLink>
-                <p>{consultationCalendar.text}</p>
+                <p>{calendar.text}</p>
               </div>
             )}
-            <RequestForm content={forms[dialog]} testMode={testMode} />
+            <RequestForm dialog={dialog as DialogId} content={form} testMode={testMode} />
           </>
-        ) : dialog === "cookies" ? (
+        ) : (
           <>
-            <h2 id="dialog-title">{cookieTexts.title}</h2>
-            <p className={styles.description}>{cookieTexts.text}</p>
+            <h2 id="dialog-title">{cookies.title}</h2>
+            <p className={styles.description}>{cookies.text}</p>
             <dl className={styles.cookieRows}>
-              {cookieTexts.rows.map((row) => (
+              {cookies.rows.map((row) => (
                 <div key={row.label}>
                   <dt>{row.label}</dt>
                   <dd>{row.value}</dd>
@@ -69,15 +74,7 @@ export default function SiteDialog({ dialog, testMode, onClose }: Props) {
               ))}
             </dl>
             <button type="button" className={buttonClass("secondary")} onClick={() => ref.current?.close()}>
-              {cookieTexts.submit}
-            </button>
-          </>
-        ) : (
-          <>
-            <h2 id="dialog-title">{languageDialog.title}</h2>
-            <p className={styles.description}>{languageDialog.text}</p>
-            <button type="button" className={buttonClass("primary")} onClick={() => ref.current?.close()}>
-              {languageDialog.submit}
+              {cookies.submit}
             </button>
           </>
         )}

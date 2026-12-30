@@ -7,11 +7,10 @@ import { externalLinks, mainMenu } from "@/content/navigation";
 import type { ButtonAction } from "@/content/types";
 import { Button } from "@/components/ui/Button";
 import { Chevron } from "@/components/ui/Icon";
+import { useI18n } from "@/lib/i18n/client";
 import { LanguageMenu } from "./LanguageMenu";
 import { Logo } from "./Logo";
 import styles from "./layout.module.css";
-
-const demo: ButtonAction = { label: "Užsisakyti demonstraciją", dialog: "demo", variant: "primary" };
 
 export function Header() {
   const pathname = usePathname();
@@ -20,6 +19,8 @@ export function Header() {
 }
 
 function HeaderBar({ pathname }: { pathname: string }) {
+  const { t, path, content } = useI18n();
+  const demo: ButtonAction = { label: t("Užsisakyti demonstraciją"), dialog: "demo", variant: "primary" };
   const ref = useRef<HTMLElement>(null);
   const [group, setGroup] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -56,16 +57,16 @@ function HeaderBar({ pathname }: { pathname: string }) {
     return () => document.documentElement.classList.remove("menu-open");
   }, [mobileOpen]);
 
-  const isHome = pathname === "/lt/" || pathname === "/lt";
+  const isHome = pathname === path("/lt/");
   const demoAction = isHome ? { ...demo, variant: "secondary" as const } : demo;
 
   return (
     <header ref={ref} className={styles.header} data-open={isOpen} data-mobile-open={mobileOpen}>
       <div className={styles.bar}>
         <Logo onClick={close} />
-        <nav id="main-menu" className={styles.nav} aria-label="Pagrindinis meniu">
+        <nav id="main-menu" className={styles.nav} aria-label={t("Pagrindinis meniu")}>
           <ul className={styles.menu}>
-            {mainMenu.map((item) =>
+            {content(mainMenu).map((item) =>
               item.columns ? (
                 <li key={item.label}>
                   <button
@@ -115,13 +116,13 @@ function HeaderBar({ pathname }: { pathname: string }) {
           </ul>
           <div className={styles.mobileActions}>
             <Button action={demo} />
-            <a href={externalLinks.login}>Prisijungti</a>
+            <a href={path(externalLinks.login)}>{t("Prisijungti")}</a>
           </div>
         </nav>
         <div className={styles.tools}>
           <LanguageMenu placement="header" />
-          <a href={externalLinks.login} className={styles.login}>
-            Prisijungti
+          <a href={path(externalLinks.login)} className={styles.login}>
+            {t("Prisijungti")}
           </a>
           <Button action={demoAction} size="medium" className={styles.demo} />
           <button
@@ -130,7 +131,7 @@ function HeaderBar({ pathname }: { pathname: string }) {
             data-burger
             aria-expanded={mobileOpen}
             aria-controls="main-menu"
-            aria-label={mobileOpen ? "Uždaryti meniu" : "Atverti meniu"}
+            aria-label={mobileOpen ? t("Uždaryti meniu") : t("Atverti meniu")}
             onClick={() => (mobileOpen ? close() : setMobileOpen(true))}
           >
             <span />

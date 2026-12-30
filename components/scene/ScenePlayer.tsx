@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { SceneText } from "@/content/types";
+import { useT } from "@/lib/i18n/client";
+import type { Translate } from "@/lib/i18n/core";
 import { Shape } from "./Shape";
 import { type SceneLayout, valuesAt } from "./timeline";
 import styles from "./player.module.css";
@@ -12,6 +14,7 @@ export type PaintArgs<Layout extends SceneLayout> = {
   time: number;
   layout: Layout;
   show: (part: string, on: boolean) => void;
+  t: Translate;
 };
 
 type Props<Layout extends SceneLayout> = {
@@ -27,6 +30,7 @@ type Props<Layout extends SceneLayout> = {
 };
 
 export function ScenePlayer<Layout extends SceneLayout>({ scene, timing, wide, compact, paint, children }: Props<Layout>) {
+  const t = useT();
   const frame = useRef<HTMLDivElement>(null);
   const control = useRef<{ seek: (time: number) => void; play: (on: boolean) => void }>(null);
   const [step, setStep] = useState(0);
@@ -51,7 +55,7 @@ export function ScenePlayer<Layout extends SceneLayout>({ scene, timing, wide, c
     const draw = () => {
       const [zoom, x, y] = valuesAt(layout.camera, time);
       const [cursorX, cursorY] = valuesAt(layout.cursor, time);
-      const { cursor, pressed } = paint({ parts, time, layout, show });
+      const { cursor, pressed } = paint({ parts, time, layout, show, t });
       parts.world.style.transform = `scale(${zoom}) translate(${-x}px, ${-y}px)`;
       parts.cursor.style.transform = `translate(${(cursorX - x) * zoom - 3}px, ${(cursorY - y) * zoom - 2}px) scale(${pressed ? 0.88 : 1})`;
       show("cursor", cursor);
@@ -104,7 +108,7 @@ export function ScenePlayer<Layout extends SceneLayout>({ scene, timing, wide, c
       resize.disconnect();
       watch.disconnect();
     };
-  }, [timing, wide, compact, paint]);
+  }, [timing, wide, compact, paint, t]);
 
   const player = (
     <div
@@ -140,7 +144,7 @@ export function ScenePlayer<Layout extends SceneLayout>({ scene, timing, wide, c
         <button
           type="button"
           className={styles.toggle}
-          aria-label={playing ? "Sustabdyti vaizdą" : "Leisti vaizdą"}
+          aria-label={playing ? t("Sustabdyti vaizdą") : t("Leisti vaizdą")}
           onClick={() => {
             control.current?.play(!playing);
             setPlaying(!playing);

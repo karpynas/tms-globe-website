@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
+import { msg } from "@/lib/i18n/msg";
 import type { SceneText } from "@/content/types";
 import styles from "./scan.module.css";
 import { type PaintArgs, ScenePlayer } from "./ScenePlayer";
@@ -9,27 +11,27 @@ import ui from "./ui.module.css";
 
 /* Eiga ir pavadinimai – kaip sistemos skirtuke „DI užsakymai“, langas supaprastintas, duomenys demonstraciniai. */
 const orders = [
-  { time: "2027-01-08 09:12", subject: "Užsakymas KL-7315" },
-  { time: "2027-01-08 08:40", subject: "Užsakymas 4402", number: "U27010019" },
-  { time: "2027-01-07 16:05", subject: "Užsakymas 1187", number: "U27010018" },
+  { time: "2027-01-08 09:12", subject: msg("Užsakymas KL-7315") },
+  { time: "2027-01-08 08:40", subject: msg("Užsakymas 4402"), number: "U27010019" },
+  { time: "2027-01-07 16:05", subject: msg("Užsakymas 1187"), number: "U27010018" },
 ];
 
 /** Dokumento eilutė, jos vieta ir vieta formoje, į kurią ji perkeliama. */
 const lines = [
-  { label: "Numeris", text: "KL-7315", y: 86, to: [296, 72] },
-  { label: "Pakrovimas", text: "Vilnius, 01.11, 8–10 val.", y: 136, to: [296, 146] },
-  { label: "Iškrovimas", text: "Hamburgas, 01.13, 7–12 val.", y: 186, to: [296, 220] },
-  { label: "Krovinys", text: "13 t, 13,6 krovimo metro", y: 236, to: [296, 294] },
+  { label: msg("Numeris"), text: "KL-7315", y: 86, to: [296, 72] },
+  { label: msg("Pakrovimas"), text: msg("Vilnius, 01.11, 8–10 val."), y: 136, to: [296, 146] },
+  { label: msg("Iškrovimas"), text: msg("Hamburgas, 01.13, 7–12 val."), y: 186, to: [296, 220] },
+  { label: msg("Krovinys"), text: msg("13 t, 13,6 krovimo metro"), y: 236, to: [296, 294] },
 ];
 const fields = [
-  { label: "Numeris", value: "KL-7315", line: 0 },
-  { label: "Klientas", value: "Demo Handel GmbH" },
-  { label: "Pakrovimas", value: "Vilnius, Lietuva", line: 1 },
-  { label: "Data ir laikas", value: "2027-01-11, 08:00–10:00", line: 1 },
-  { label: "Iškrovimas", value: "Hamburg, Vokietija", line: 2 },
-  { label: "Data ir laikas", value: "2027-01-13, 07:00–12:00", line: 2 },
-  { label: "Krovinio svoris, t", value: "13.0", line: 3 },
-  { label: "Krauti metrai (LDM)", value: "13.6", line: 3 },
+  { label: msg("Numeris"), value: "KL-7315", line: 0 },
+  { label: msg("Klientas"), value: "Demo Handel GmbH" },
+  { label: msg("Pakrovimas"), value: msg("Vilnius, Lietuva"), line: 1 },
+  { label: msg("Data ir laikas"), value: "2027-01-11, 08:00–10:00", line: 1 },
+  { label: msg("Iškrovimas"), value: msg("Hamburg, Vokietija"), line: 2 },
+  { label: msg("Data ir laikas"), value: "2027-01-13, 07:00–12:00", line: 2 },
+  { label: msg("Krovinio svoris, t"), value: "13.0", line: 3 },
+  { label: msg("Krauti metrai (LDM)"), value: "13.6", line: 3 },
 ];
 const clients = ["Demo Handel GmbH", "Demo Logistik BV"];
 
@@ -53,7 +55,7 @@ const clicks = [2.6, 8.9, 10, 12.2];
 const scanned = (line: number) => 3.75 + line * 0.38;
 const moved = (line: number) => 5.6 + line * 0.35;
 
-function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
+function paint({ parts, time, show, t }: PaintArgs<SceneLayout>) {
   const within = (from: number, to: number) => time > from && time < to;
 
   show("order", time > 0.7);
@@ -76,7 +78,7 @@ function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
   });
   fields.forEach((field, i) => {
     const filled = time > (field.line === undefined ? 10.1 : moved(field.line) + 0.5);
-    parts[`value${i}`].textContent = filled ? field.value : field.line === undefined ? "Pasirinkti" : "";
+    parts[`value${i}`].textContent = filled ? t(field.value) : field.line === undefined ? t("Pasirinkti") : "";
     show(`field${i}`, filled);
     if (field.line === undefined) parts[`field${i}`].toggleAttribute("data-missing", !filled && time > 7.3);
   });
@@ -89,7 +91,7 @@ function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
   show("approvePressed", within(12.1, 12.5));
 
   const done = time > 13;
-  parts.status.textContent = done ? "Patvirtintas" : "Patikrinti";
+  parts.status.textContent = done ? t("Patvirtintas") : t("Patikrinti");
   show("status", done);
   parts.created.textContent = done ? "U27010020" : "";
 
@@ -100,21 +102,22 @@ function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
 }
 
 function Inbox() {
+  const t = useT();
   return (
     <div className={styles.inbox}>
       <div className={styles.head}>
-        <strong>DI užsakymai</strong>
-        <p><span>Kliento užsakymai</span><span>Pervežimai</span><span>DI užsakymai</span></p>
+        <strong>{t("DI užsakymai")}</strong>
+        <p><span>{t("Kliento užsakymai")}</span><span>{t("Pervežimai")}</span><span>{t("DI užsakymai")}</span></p>
       </div>
       <div className={styles.table}>
-        <div className={styles.columns}><span>Gauta</span><span>Tema</span><span>Būsena</span></div>
+        <div className={styles.columns}><span>{t("Gauta")}</span><span>{t("Tema")}</span><span>{t("Būsena")}</span></div>
         {orders.map((order, i) => (
           <div key={order.subject} className={styles.order} data-part={i ? undefined : "order"} data-on={i ? "" : undefined}>
             <div data-part={i ? undefined : "orderHover"}>
               <span>{order.time}</span>
-              <span>{order.subject}</span>
+              <span>{t(order.subject)}</span>
               <span>
-                <b data-part={i ? undefined : "status"} data-on={i ? "" : undefined}>{i ? "Patvirtintas" : "Patikrinti"}</b>
+                <b data-part={i ? undefined : "status"} data-on={i ? "" : undefined}>{i ? t("Patvirtintas") : t("Patikrinti")}</b>
                 <small data-part={i ? undefined : "created"}>{order.number}</small>
               </span>
             </div>
@@ -126,14 +129,15 @@ function Inbox() {
 }
 
 function Review() {
+  const t = useT();
   return (
     <div className={styles.review} data-part="review">
       <div className={styles.sheet} data-part="sheet">
-        <p><mark>PDF</mark>Transporto užsakymas</p>
+        <p><mark>PDF</mark>{t("Transporto užsakymas")}</p>
         {lines.map((line, i) => (
           <div key={line.label} style={{ top: line.y - 32 }}>
-            {line.label}
-            <span data-part={`line${i}`}>{line.text}</span>
+            {t(line.label)}
+            <span data-part={`line${i}`}>{t(line.text)}</span>
           </div>
         ))}
         <i /><i />
@@ -141,10 +145,10 @@ function Review() {
       </div>
 
       <div className={styles.form}>
-        <strong>Užsakymas</strong>
+        <strong>{t("Užsakymas")}</strong>
         {fields.map((field, i) => (
           <div key={i} className={styles.field} data-part={`field${i}`}>
-            {field.label}
+            {t(field.label)}
             <div><span data-part={`value${i}`} /><Shape name="check" size={13} color="#0f7a4c" /></div>
           </div>
         ))}
@@ -154,10 +158,10 @@ function Review() {
       </div>
 
       <div className={styles.footer} data-part="footer">
-        <p data-part="missing">Norėdami patvirtinti, užpildykite 1 trūkstamą lauką</p>
-        <div data-part="approve"><b data-part="approvePressed">Patvirtinti kaip kliento užsakymą</b></div>
+        <p data-part="missing">{t("Norėdami patvirtinti, užpildykite 1 trūkstamą lauką")}</p>
+        <div data-part="approve"><b data-part="approvePressed">{t("Patvirtinti kaip kliento užsakymą")}</b></div>
       </div>
-      {lines.map((line, i) => <div key={line.label} className={styles.chip} data-part={`chip${i}`}>{line.text}</div>)}
+      {lines.map((line, i) => <div key={line.label} className={styles.chip} data-part={`chip${i}`}>{t(line.text)}</div>)}
     </div>
   );
 }

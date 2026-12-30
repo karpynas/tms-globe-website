@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
+import { msg } from "@/lib/i18n/msg";
 import type { SceneText } from "@/content/types";
 import styles from "./order.module.css";
 import { RouteMap } from "./RouteMap";
@@ -11,10 +13,10 @@ import ui from "./ui.module.css";
 /* Laukai ir eiga – kaip sistemos užsakymo formoje, klientas ir adresai demonstraciniai.
    Atstumas ir kelių mokesčiai – iš to paties sistemos ekrano kaip užsakymų valdymo puslapyje. */
 const clients = ["Demo Handel GmbH", "Demo Logistik BV"];
-const trailers = ["Tentinė", "Šaldytuvas"];
+const trailers = [msg("Tentinė"), msg("Šaldytuvas")];
 const stops = [
-  { title: "Pasikrovimas", search: "Utrecht", address: "Industrieweg 12, 3542 Utrecht, Nyderlandai", date: "2027-01-14" },
-  { title: "Išsikrovimas", search: "Hannover", address: "Hafenstraße 8, 30419 Hannover, Vokietija", date: "2027-01-15" },
+  { title: msg("Pasikrovimas"), search: "Utrecht", address: msg("Industrieweg 12, 3542 Utrecht, Nyderlandai"), date: "2027-01-14" },
+  { title: msg("Išsikrovimas"), search: "Hannover", address: msg("Hafenstraße 8, 30419 Hannover, Vokietija"), date: "2027-01-15" },
 ];
 
 const timing = { duration: 24.6, stillTime: 22, stepStarts: [0, 7.2, 13, 17.8] };
@@ -37,9 +39,9 @@ const clicks = [2.3, 3.7, 4.4, 5.1, 5.75, 6.3, 8.3, 9.75, 10.35, 11, 12.45, 12.9
 const typed = (text: string, time: number, from: number, to: number) =>
   text.slice(0, Math.max(0, Math.round(((time - from) / (to - from)) * text.length)));
 
-function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
+function paint({ parts, time, show, t }: PaintArgs<SceneLayout>) {
   const within = (from: number, to: number) => time > from && time < to;
-  const fill = (part: string, value: string, from: number, empty = "Pasirinkti") => {
+  const fill = (part: string, value: string, from: number, empty = t("Pasirinkti")) => {
     parts[part].textContent = time > from ? value : empty;
     parts[part].toggleAttribute("data-value", time > from);
   };
@@ -51,7 +53,7 @@ function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
   fill("client", clients[0], 4.45);
   show("trailers", within(5.1, 5.85));
   show("trailer0", within(5.45, 5.85));
-  fill("trailer", trailers[0], 5.8);
+  fill("trailer", t(trailers[0]), 5.8);
   parts.weight.textContent = typed("24.0", time, 6.4, 6.8);
   show("weightField", within(6.3, 7.4));
 
@@ -62,12 +64,12 @@ function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
     parts[`search${i}`].textContent = typed(stop.search, time, start + 0.25, start + 0.8);
     show(`found${i}`, time > start + 0.9);
     show(`option${i}`, within(chosen - 0.25, chosen));
-    fill(`address${i}`, stop.address, chosen);
+    fill(`address${i}`, t(stop.address), chosen);
     fill(`date${i}`, stop.date, i ? 13 : 10.4, "");
   });
 
   show("map", time > 14.35);
-  parts.mapLink.textContent = time > 14.35 ? "Slėpti žemėlapį" : "Rodyti žemėlapį";
+  parts.mapLink.textContent = time > 14.35 ? t("Slėpti žemėlapį") : t("Rodyti žemėlapį");
   const drawn = progress(time, 14.8, 16.2);
   parts.path.style.strokeDashoffset = `${1 - drawn}`;
   parts.path.style.opacity = drawn > 0 ? "1" : "0";
@@ -97,63 +99,65 @@ function Field({ label, left, top, width, children, ...rest }: { label: string; 
 }
 
 function Stop({ index }: { index: 0 | 1 }) {
+  const t = useT();
   const stop = stops[index];
   return (
     <div className={styles.stop} style={{ top: 328 + index * 104 }}>
-      <strong>{stop.title}</strong>
+      <strong>{t(stop.title)}</strong>
       <i><Shape name={index ? "pinDown" : "pin"} size={26} color="#285aff" /></i>
-      <span style={{ left: 60 }}>Adresas</span>
+      <span style={{ left: 60 }}>{t("Adresas")}</span>
       <div className={styles.field} style={{ left: 60, top: 48, width: 330 }} data-select="">
-        <span data-part={`address${index}`} data-placeholder="">Pasirinkti</span>
+        <span data-part={`address${index}`} data-placeholder="">{t("Pasirinkti")}</span>
       </div>
-      <span style={{ left: 402 }}>Data</span>
+      <span style={{ left: 402 }}>{t("Data")}</span>
       <div className={styles.field} style={{ left: 402, top: 48, width: 118 }}>
         <span data-part={`date${index}`} />
         <Shape name="date" size={15} />
       </div>
-      <span style={{ left: 532 }}>Nuo</span>
+      <span style={{ left: 532 }}>{t("Nuo")}</span>
       <div className={styles.field} style={{ left: 532, top: 48, width: 64 }}>08:00</div>
-      <span style={{ left: 608 }}>Iki</span>
+      <span style={{ left: 608 }}>{t("Iki")}</span>
       <div className={styles.field} style={{ left: 608, top: 48, width: 64 }}>08:00</div>
     </div>
   );
 }
 
 function OrderForm() {
+  const t = useT();
   return (
     <div className={styles.world} data-part="world">
       <div className={styles.menu}>
-        {["Pagrindinis", "Užsakymai", "Pervežimai", "Finansai", "Vairuotojų veikla", "Remontai", "Ataskaitos", "Nustatymai"].map((item) => (
+        {[t("Pagrindinis"), t("Užsakymai"), t("Pervežimai"), t("Finansai"), t("Vairuotojų veikla"), t("Remontai"), t("Ataskaitos"), t("Nustatymai")].map((item) => (
           <span key={item}>{item}</span>
         ))}
-        <strong>Užsakymas</strong>
+        <strong>{t("Užsakymas")}</strong>
       </div>
 
       <div className={styles.card} style={{ top: 86, height: 108 }} />
-      <Field label="Numeris:" left={110} top={102} width={260} data-part="numberField"><span data-part="number" /></Field>
-      <Field label="Klientas:" left={110} top={143} width={260} data-select=""><span data-part="client" data-placeholder="">Pasirinkti</span></Field>
-      <Field label="Data:" left={480} top={102} width={210}>2027-01-12<Shape name="date" size={15} /></Field>
-      <Field label="Tipas:" left={480} top={143} width={210} data-select=""><span data-placeholder="">Pasirinkti</span></Field>
-      <Field label="Būsena:" left={816} top={102} width={214} data-select=""><b />Naujas</Field>
-      <Field label="Vadybininkas:" left={816} top={143} width={214} data-select="">Rasa Demaitė</Field>
+      <Field label={t("Numeris:")} left={110} top={102} width={260} data-part="numberField"><span data-part="number" /></Field>
+      <Field label={t("Klientas:")} left={110} top={143} width={260} data-select=""><span data-part="client" data-placeholder="">{t("Pasirinkti")}</span></Field>
+      <Field label={t("Data:")} left={480} top={102} width={210}>2027-01-12<Shape name="date" size={15} /></Field>
+      <Field label={t("Tipas:")} left={480} top={143} width={210} data-select=""><span data-placeholder="">{t("Pasirinkti")}</span></Field>
+      <Field label={t("Būsena:")} left={816} top={102} width={214} data-select=""><b />{t("Naujas")}</Field>
+      <Field label={t("Vadybininkas:")} left={816} top={143} width={214} data-select="">Rasa Demaitė</Field>
 
       <div className={styles.card} style={{ top: 206, height: 98 }} />
-      <strong className={styles.title} style={{ top: 218 }}>Krovinys</strong>
-      <Field label="Puspriekabės tipas:" left={150} top={250} width={220} data-select=""><span data-part="trailer" data-placeholder="">Pasirinkti</span></Field>
-      <Field label="Krovinio svoris:" left={510} top={250} width={180} data-part="weightField"><span data-part="weight" /></Field>
-      <Field label="Krauti metrai (LDM):" left={866} top={250} width={164}>13.6</Field>
+      <strong className={styles.title} style={{ top: 218 }}>{t("Krovinys")}</strong>
+      <Field label={t("Puspriekabės tipas:")} left={150} top={250} width={220} data-select=""><span data-part="trailer" data-placeholder="">{t("Pasirinkti")}</span></Field>
+      <Field label={t("Krovinio svoris:")} left={510} top={250} width={180} data-part="weightField"><span data-part="weight" /></Field>
+      <Field label={t("Krauti metrai (LDM):")} left={866} top={250} width={164}>13.6</Field>
 
       <div className={styles.card} style={{ top: 316, height: 332 }} />
       <Stop index={0} />
       <Stop index={1} />
 
       <strong className={styles.title} style={{ top: 328, left: 700 }}>
-        Maršrutas<em data-part="mapLink">Rodyti žemėlapį</em>
+        {t("Maršrutas")}<em data-part="mapLink">{t("Rodyti žemėlapį")}</em>
       </strong>
       <div className={styles.map} data-part="map"><RouteMap part="path" /></div>
       <div className={styles.distance} data-part="distance">
-        <span>Atstumas</span>
-        <span>Kelionės laikas</span>
+        <span>{t("Atstumas")}</span>
+        <span>{t("Kelionės laikas")}</span>
         <strong>399 km</strong>
         <strong>5h 31min</strong>
       </div>
@@ -162,12 +166,12 @@ function OrderForm() {
         {clients.map((item, i) => <span key={item} data-part={i ? undefined : "client0"}>{item}</span>)}
       </div>
       <div className={ui.list} data-part="trailers" style={{ top: 289, left: 150, width: 220 }}>
-        {trailers.map((item, i) => <span key={item} data-part={i ? undefined : "trailer0"}>{item}</span>)}
+        {trailers.map((item, i) => <span key={item} data-part={i ? undefined : "trailer0"}>{t(item)}</span>)}
       </div>
       {stops.map((stop, i) => (
         <div key={stop.title} className={`${ui.list} ${styles.search}`} data-part={`menu${i}`} style={{ top: 417 + i * 104, left: 60 }}>
           <div data-part={`search${i}`} />
-          <div data-part={`found${i}`}><span data-part={`option${i}`}>{stop.address}</span></div>
+          <div data-part={`found${i}`}><span data-part={`option${i}`}>{t(stop.address)}</span></div>
         </div>
       ))}
     </div>
@@ -189,11 +193,12 @@ function Flag({ code }: { code: "DE" | "NL" }) {
 }
 
 function TripCard() {
+  const t = useT();
   return (
     <div className={styles.trip} data-part="trip">
-      <p>Pervežimo užsakymas <span>DEM103 / SEM103</span></p>
+      <p>{t("Pervežimo užsakymas")}{" "}<span>DEM103 / SEM103</span></p>
       <div className={styles.map} data-on=""><RouteMap /></div>
-      <div className={styles.row}><span>Atstumas</span><span>Kelių mokesčiai</span><span>Kelionės laikas</span></div>
+      <div className={styles.row}><span>{t("Atstumas")}</span><span>{t("Kelių mokesčiai")}</span><span>{t("Kelionės laikas")}</span></div>
       <div className={styles.row} data-part="total"><strong>399 km</strong><strong><mark data-part="tolls">108.69 EUR</mark></strong><strong>5h 31min</strong></div>
       <div className={styles.row} data-part="country0"><span>308 km</span><span>108.69 EUR</span><Flag code="DE" /></div>
       <div className={styles.row} data-part="country1"><span>-</span><span>-</span><Flag code="NL" /></div>

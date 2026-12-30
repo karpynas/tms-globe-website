@@ -1,21 +1,28 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import type { FieldName, FormContent } from "@/content/forms";
-import { externalLinks } from "@/content/navigation";
-import { submitForm, validateForm, type FormErrors, type FormValues } from "@/lib/forms";
+import { usePathname } from "next/navigation";
+import { type FieldName, type FormContent, testResult } from "@/content/forms";
+import type { DialogId } from "@/content/types";
+import { privacyPath } from "@/content/navigation";
+import { useI18n } from "@/lib/i18n/client";
+import { track } from "@/lib/integrations/analytics";
+import { type RequestResult, sendRequest } from "@/lib/integrations/requests";
+import { validateForm, type FormErrors, type FormValues } from "@/lib/forms";
 import { buttonClass } from "@/components/ui/buttonClass";
 import { Icon } from "@/components/ui/Icon";
 import { SmartLink } from "@/components/ui/SmartLink";
 import styles from "./dialogs.module.css";
 
-type Status = "idle" | "sent" | "failed";
+type Props = { dialog: DialogId; content: FormContent; testMode: boolean };
 
-export function RequestForm({ content, testMode }: { content: FormContent; testMode: boolean }) {
+export function RequestForm({ dialog, content, testMode }: Props) {
+  const { t, path, locale } = useI18n();
+  const page = usePathname();
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<Status>("idle");
+  const [status, setStatus] = useState<RequestResult | "idle">("idle");
   const hasErrors = Object.keys(errors).length > 0;
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -29,24 +36,26 @@ export function RequestForm({ content, testMode }: { content: FormContent; testM
       (form.elements.namedItem(first.name) as HTMLElement | null)?.focus();
       return;
     }
-    const result = await submitForm(testMode);
-    setStatus(result.ok ? "sent" : "failed");
+    const result = await sendRequest({ kind: dialog, locale, page, values }, testMode);
+    track({ name: "request_result", dialog, result });
+    setStatus(result);
   }
 
   const clearError = (name: FieldName) => {
     if (errors[name]) setErrors((current) => ({ ...current, [name]: undefined }));
   };
 
-  if (status === "sent") {
+  if (status === "sent" || status === "test") {
+    const result = status === "sent" ? content.success : { ...content.success, ...testResult };
     return (
       <div className={styles.success} role="status">
         <span className={styles.successIcon}>
           <Icon name="check" size={26} />
         </span>
-        <h3>{content.success.title}</h3>
-        <p>{content.success.text}</p>
+        <h3>{t(result.title)}</h3>
+        <p>{t(result.text)}</p>
         <button type="button" className={styles.again} onClick={() => setStatus("idle")}>
-          {content.success.again}
+          {result.again}
         </button>
       </div>
     );
@@ -61,7 +70,7 @@ export function RequestForm({ content, testMode }: { content: FormContent; testM
       )}
       {status === "failed" && (
         <p className={styles.summary} role="alert">
-          Nepavyko išsiųsti. Parašykite mums el. paštu arba paskambinkite.
+          {t("Nepavyko išsiųsti. Parašykite mums el. paštu arba paskambinkite.")}
         </p>
       )}
       <div className={styles.fields}>
@@ -81,7 +90,7 @@ export function RequestForm({ content, testMode }: { content: FormContent; testM
             <div key={field.name} className={styles.field} data-field={field.name}>
               <label htmlFor={fieldId}>
                 {field.label}
-                {!field.required && " (nebūtina)"}
+                {!field.required && ` (${t("nebūtina")})`}
               </label>
               {field.type === "select" ? (
                 <select {...common} defaultValue="">
@@ -104,7 +113,7 @@ export function RequestForm({ content, testMode }: { content: FormContent; testM
         {content.submit}
       </button>
       <p className={styles.privacy}>
-        {content.privacy} <SmartLink href={externalLinks.privacy}>Privatumo politika</SmartLink>
+        {content.privacy} <SmartLink href={path(privacyPath)}>{t("Privatumo politika")}</SmartLink>
       </p>
     </form>
   );

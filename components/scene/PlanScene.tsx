@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
+import { msg } from "@/lib/i18n/msg";
 import type { SceneText } from "@/content/types";
 import styles from "./plan.module.css";
 import { type PaintArgs, ScenePlayer } from "./ScenePlayer";
@@ -11,16 +13,16 @@ import ui from "./ui.module.css";
    Filtras, remonto žyma ir užsakymo nutempimas ant vilkiko eilutės – kaip sistemos kalendoriuje. */
 const columns = [522, 680, 838, 996];
 const days = ["2027-01-12", "2027-01-13", "2027-01-14", "2027-01-15"];
-const trailers = ["Tentinė", "Šaldytuvas"];
-const filters = ["Vadybininkas", "Parametrai", "Puspriekabės tipas", "Pakrovimo šalis", "Iškrovimo šalis"];
+const trailers = [msg("Tentinė"), msg("Šaldytuvas")];
+const filters = [msg("Vadybininkas"), msg("Parametrai"), msg("Puspriekabės tipas"), msg("Pakrovimo šalis"), msg("Iškrovimo šalis")];
 const newOrders = [
-  { place: ["Industrieweg 12, 3542", "Utrecht, Nyderlandai"], date: "2027-01-14", time: "FIX 08:00" },
-  { place: ["Pramonės g. 12, 52367", "Kaunas, Lietuva"], date: "2027-01-15", time: "08:00 - 12:00" },
-  { place: ["Noliktavu iela 3, LV-1057", "Riga, Latvija"], date: "2027-01-15", time: "10:00 - 14:00" },
+  { place: ["Industrieweg 12, 3542", msg("Utrecht, Nyderlandai")], date: "2027-01-14", time: "FIX 08:00" },
+  { place: ["Pramonės g. 12, 52367", msg("Kaunas, Lietuva")], date: "2027-01-15", time: "08:00 - 12:00" },
+  { place: ["Noliktavu iela 3, LV-1057", msg("Riga, Latvija")], date: "2027-01-15", time: "10:00 - 14:00" },
 ];
 const target = "DEM103 / SEM103";
 
-const comment = "Iškrovus derinti grįžtamą krovinį";
+const comment = msg("Iškrovus derinti grįžtamą krovinį");
 
 const timing = { duration: 26, stillTime: 25, stepStarts: [0, 5, 9.4, 13.8, 17.4] };
 
@@ -49,7 +51,7 @@ const compact: Layout = {
 
 const clicks = [5.95, 6.65, 7.55, 18.5, 19.5, 22.4];
 
-function paint({ parts, time, layout, show }: PaintArgs<Layout>) {
+function paint({ parts, time, layout, show, t }: PaintArgs<Layout>) {
   const within = (from: number, to: number) => time > from && time < to;
   const [cursorX, cursorY] = valuesAt(layout.cursor, time);
 
@@ -80,8 +82,8 @@ function paint({ parts, time, layout, show }: PaintArgs<Layout>) {
   const saved = time > 22.5;
   show("write", within(17.8, 22.5));
   show("comments", within(18.6, 22.5));
-  const text = Math.round(progress(time, 19.7, 21.4) * comment.length);
-  parts.text.textContent = comment.slice(0, text);
+  const text = Math.round(progress(time, 19.7, 21.4) * t(comment).length);
+  parts.text.textContent = t(comment).slice(0, text);
   show("field", within(19.5, 22.5));
   show("comment", saved);
 
@@ -94,6 +96,7 @@ function paint({ parts, time, layout, show }: PaintArgs<Layout>) {
 type StopProps = { unload?: boolean; code: string; done?: boolean; place: string[]; time: string };
 
 function Stop({ unload, code, done, place, time }: StopProps) {
+  const t = useT();
   return (
     <>
       <div className={styles.stop}>
@@ -102,7 +105,7 @@ function Stop({ unload, code, done, place, time }: StopProps) {
       </div>
       {place[0]}
       <br />
-      {place[1]}
+      {t(place[1])}
       <div className={styles.time}>
         <Shape name="clock" size={15} color={time.startsWith("FIX") ? "#f15642" : "#9ea2c2"} />
         {time}
@@ -120,6 +123,7 @@ function Day({ column, moving, part, children }: { column: number; moving?: bool
 }
 
 function Row({ index, truck, driver, trailer, children }: { index: number; truck: string; driver: string; trailer: string; children: React.ReactNode }) {
+  const t = useT();
   return (
     <div className={styles.row} data-part={`row${index}`} data-on="" style={{ top: 152 + index * 116 }}>
       <div className={styles.truck}>
@@ -128,9 +132,9 @@ function Row({ index, truck, driver, trailer, children }: { index: number; truck
           <b>{truck}</b>
           <Shape name="gps" size={17} color="#29c581" />
         </div>
-        <span>Vairuotojas:</span>
+        <span>{t("Vairuotojas:")}</span>
         {driver}
-        <p>{trailer}</p>
+        <p>{t(trailer)}</p>
       </div>
       {children}
     </div>
@@ -138,12 +142,13 @@ function Row({ index, truck, driver, trailer, children }: { index: number; truck
 }
 
 function Order({ order, part, top }: { order: (typeof newOrders)[number]; part?: string; top?: number }) {
+  const t = useT();
   return (
     <div className={styles.order} data-part={part} style={{ top }}>
       <span>
         {order.place[0]}
         <br />
-        {order.place[1]}
+        {t(order.place[1])}
       </span>
       <span>
         {order.date}
@@ -156,19 +161,20 @@ function Order({ order, part, top }: { order: (typeof newOrders)[number]; part?:
 }
 
 function Calendar() {
+  const t = useT();
   return (
     <div className={styles.world} data-part="world">
       <div className={styles.menu}>
-        {["Pagrindinis", "Užsakymai", "Pervežimai", "Finansai", "Vairuotojų veikla", "Remontai", "Ataskaitos", "Nustatymai"].map((item) => (
+        {[t("Pagrindinis"), t("Užsakymai"), t("Pervežimai"), t("Finansai"), t("Vairuotojų veikla"), t("Remontai"), t("Ataskaitos"), t("Nustatymai")].map((item) => (
           <span key={item}>{item}</span>
         ))}
       </div>
 
       <div className={styles.orders}>
-        <strong>Nauji užsakymai</strong>
+        <strong>{t("Nauji užsakymai")}</strong>
         <p>
-          <span>Pakrovimo vieta</span>
-          <span>Pakrovimo data</span>
+          <span>{t("Pakrovimo vieta")}</span>
+          <span>{t("Pakrovimo data")}</span>
         </p>
         {newOrders.map((order, i) => <Order key={order.place[0]} order={order} part={i ? undefined : "source"} top={134 + i * 72} />)}
       </div>
@@ -176,31 +182,31 @@ function Calendar() {
       <div className={styles.sheet} />
       <div className={styles.dates}>2027-01-12 – 2027-01-15</div>
       <div className={styles.filter}>
-        Filtras<i data-part="filterCount">1</i>
+        {t("Filtras")}<i data-part="filterCount">1</i>
       </div>
-      <div className={styles.head} style={{ left: 304, width: 210 }}>Transportas</div>
+      <div className={styles.head} style={{ left: 304, width: 210 }}>{t("Transportas")}</div>
       {days.map((day, i) => <div key={day} className={styles.head} style={{ left: columns[i] }}>{day}</div>)}
 
       <Row index={0} truck="DEM101 / SEM101" driver="Jonas Jonaitis" trailer={trailers[0]}>
         <Day column={0} />
-        <Day column={1}><Stop code="R27010012" place={["Pramonės g. 12, 52367", "Kaunas, Lietuva"]} time="08:00 - 12:00" /></Day>
+        <Day column={1}><Stop code="R27010012" place={["Pramonės g. 12, 52367", t("Kaunas, Lietuva")]} time="08:00 - 12:00" /></Day>
         <Day column={2} moving />
-        <Day column={3}><Stop unload code="R27010012" place={["Lagerstraße 7, 85748", "München, Vokietija"]} time="10:00 - 14:00" /></Day>
+        <Day column={3}><Stop unload code="R27010012" place={["Lagerstraße 7, 85748", t("München, Vokietija")]} time="10:00 - 14:00" /></Day>
         <div className={styles.ring} data-part="busy" style={{ left: columns[1] - 4, width: 474 }} />
       </Row>
       <Row index={1} truck="DEM104 / SEM104" driver="Antanas Antanaitis" trailer={trailers[1]}>
-        <Day column={0}><Stop code="R27010011" done place={["Logistikos g. 1, LT-02241", "Vilnius, Lietuva"]} time="10:00 - 14:00" /></Day>
+        <Day column={0}><Stop code="R27010011" done place={["Logistikos g. 1, LT-02241", t("Vilnius, Lietuva")]} time="10:00 - 14:00" /></Day>
         <Day column={1} moving />
-        <Day column={2}><Stop unload code="R27010011" place={["Skladová 3, 198 00", "Praha, Čekija"]} time="10:00 - 14:00" /></Day>
+        <Day column={2}><Stop unload code="R27010011" place={["Skladová 3, 198 00", t("Praha, Čekija")]} time="10:00 - 14:00" /></Day>
         <Day column={3} />
       </Row>
       <Row index={2} truck="DEM102 / SEM102" driver="Petras Petraitis" trailer={trailers[0]}>
-        <Day column={0}><Stop unload code="R27010009" done place={["Logistikos g. 1, LT-02241", "Vilnius, Lietuva"]} time="08:00 - 12:00" /></Day>
+        <Day column={0}><Stop unload code="R27010009" done place={["Logistikos g. 1, LT-02241", t("Vilnius, Lietuva")]} time="08:00 - 12:00" /></Day>
         <Day column={1} />
         <Day column={2}>
           <div className={styles.repair}>
             <em><Shape name="wrench" size={11} />09:00</em>
-            Techninis aptarnavimas
+            {t("Techninis aptarnavimas")}
           </div>
         </Day>
         <Day column={3} />
@@ -208,32 +214,32 @@ function Calendar() {
       </Row>
       <Row index={3} truck={target} driver="Kazys Kazlauskas" trailer={trailers[0]}>
         <Day column={0} moving />
-        <Day column={1}><Stop unload code="R27010010" place={["Havenstraat 5, 3011", "Rotterdam, Nyderlandai"]} time="10:00 - 14:00" /></Day>
+        <Day column={1}><Stop unload code="R27010010" place={["Havenstraat 5, 3011", t("Rotterdam, Nyderlandai")]} time="10:00 - 14:00" /></Day>
         <Day column={2} />
         <Day column={3} />
         <div className={styles.planned} data-part="planned">
           <Day column={2}>
             <Stop code="R27010020" place={newOrders[0].place} time="FIX 08:00" />
-            <div className={styles.confirm}><span>Patvirtinti ir nusiųsti vairuotojui</span>Atšaukti</div>
+            <div className={styles.confirm}><span>{t("Patvirtinti ir nusiųsti vairuotojui")}</span>{t("Atšaukti")}</div>
           </Day>
-          <Day column={3}><Stop unload code="R27010020" place={["Hafenstraße 8, 30419", "Hannover, Vokietija"]} time="FIX 08:00" />
-            <div className={styles.write} data-part="write"><Shape name="chat" size={11} />Rašyti komentarą</div>
+          <Day column={3}><Stop unload code="R27010020" place={["Hafenstraße 8, 30419", t("Hannover, Vokietija")]} time="FIX 08:00" />
+            <div className={styles.write} data-part="write"><Shape name="chat" size={11} />{t("Rašyti komentarą")}</div>
             <div className={styles.comment} data-part="comment">
               Rasa Demaitė
-              <p>{comment}</p>
-              <span>Visi komentarai (1)</span>
+              <p>{t(comment)}</p>
+              <span>{t("Visi komentarai (1)")}</span>
             </div>
           </Day>
         </div>
-        <div className={styles.assign} data-part="assign">Priskirti vilkikui <b>{target}</b></div>
+        <div className={styles.assign} data-part="assign">{t("Priskirti vilkikui")}{" "}<b>{target}</b></div>
       </Row>
 
       <div className={`${ui.list} ${styles.filters}`} data-part="filters">
-        {filters.map((item, i) => <span key={item} data-part={i === 2 ? "filterType" : undefined}>{item}</span>)}
+        {filters.map((item, i) => <span key={item} data-part={i === 2 ? "filterType" : undefined}>{t(item)}</span>)}
       </div>
       <div className={`${ui.list} ${styles.types}`} data-part="types">
-        <strong>Puspriekabės tipas</strong>
-        {trailers.map((item, i) => <span key={item} data-part={i ? undefined : "type0"}>{item}</span>)}
+        <strong>{t("Puspriekabės tipas")}</strong>
+        {trailers.map((item, i) => <span key={item} data-part={i ? undefined : "type0"}>{t(item)}</span>)}
       </div>
       <Order order={newOrders[0]} part="dragged" />
     </div>
@@ -241,12 +247,13 @@ function Calendar() {
 }
 
 function Comments() {
+  const t = useT();
   return (
     <div className={`${ui.side} ${styles.comments}`} data-part="comments">
-      <strong>Komentarai</strong>
+      <strong>{t("Komentarai")}</strong>
       <p><Shape name="truck" size={17} />{target}<Shape name="date" size={14} />{days[3]}</p>
       <div data-part="field"><span data-part="text" /></div>
-      <b>Išsaugoti komentarą</b>
+      <b>{t("Išsaugoti komentarą")}</b>
     </div>
   );
 }

@@ -28,23 +28,31 @@ export const integrationMap = {
   },
 };
 
+/** {minimum} ir {max} pakeičiami reikšmėmis iš lib/pricing.ts. */
 export const calculatorTexts = {
   title: "Apskaičiuokite mėnesio kainą",
-  trucks: { label: "Vilkikų skaičius", hint: "Savo vilkikai, kuriuos valdysite sistemoje." },
+  trucks: { label: "Nuosavi vilkikai", hint: "Kiek vilkikų valdysite sistemoje." },
   orders: {
-    label: "Kitiems vežėjams perduodami užsakymai per mėnesį",
-    hint: "Savo vilkikais vežamų užsakymų neįtraukite.",
+    label: "Ekspedijuojami užsakymai per mėnesį",
+    hint: "Perduoti kitiems vežėjams ir įvykdyti. Savo vilkikais vežamų neįtraukite.",
   },
   summaryTrucks: "Vilkikai",
-  summaryOrders: "Perduodami užsakymai",
-  onRequest: "Nurodysime pasiūlyme",
-  resultTitle: "Preliminari mėnesio kaina",
+  summaryOrders: "Ekspedijavimas",
+  minimumApplied: "Taikoma minimali kaina",
+  resultTitle: "Preliminari kaina",
   perMonth: "per mėnesį",
-  trucksOnly: "per mėnesį už vilkikus. Perduodamų užsakymų dalį nurodysime pasiūlyme.",
-  ordersOnly: "Kaina priklausys nuo perduodamų užsakymų skaičiaus.",
-  empty: "Įveskite bent vieną skaičių",
-  note: "Tarifas preliminarus. Galutinę kainą patvirtiname pasiūlyme.",
-  submit: "Gauti pasiūlymą",
+  empty: "Nurodykite, kiek turite vilkikų arba kiek užsakymų perduodate, ir parodysime preliminarią kainą.",
+  invalid: "Įrašykite sveiką skaičių nuo 0 iki {max}.",
+  fix: "Pataisykite pažymėtą laukelį, ir parodysime kainą.",
+  minimumNote: "Preliminari minimali mėnesio kaina – {minimum}.",
+  vat: {
+    unconfirmed: "PVM taikymą nurodome pasiūlyme.",
+    excluded: "Kaina nurodyta be PVM.",
+    included: "Kaina nurodyta su PVM.",
+  },
+  note: "Galutinę kainą patvirtiname pasiūlyme.",
+  trial: "Išbandyti 30 dienų nemokamai",
+  consultation: "Nemokama konsultacija",
 };
 
 export const knowledgeTexts = {
@@ -62,23 +70,6 @@ export const cookieTexts = {
     { label: "Statistikos", value: "Išjungti" },
   ],
   submit: "Palikti tik būtinuosius",
-};
-
-export const languages = [
-  { code: "LT", name: "Lietuvių" },
-  { code: "EN", name: "English" },
-  { code: "DE", name: "Deutsch" },
-  { code: "PL", name: "Polski" },
-  { code: "FR", name: "Français" },
-  { code: "ES", name: "Español" },
-  { code: "IT", name: "Italiano" },
-  { code: "RU", name: "Русский" },
-] as const;
-
-export const languageDialog = {
-  title: "Kita kalba",
-  text: "Šiame prototipe parengta lietuviška versija. Kitų kalbų turinys bus verčiamas patvirtinus dizainą.",
-  submit: "Grįžti į lietuvišką versiją",
 };
 
 /* Matmenys parinkti taip, kad visi logotipai atrodytų vienodo dydžio. Šalautos, Vavito ir „Avant Expedition“ – tekstiniai pavadinimai, nes grafinių logotipų nėra. */

@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { isLocale } from "./i18n/config";
 import { isProduction } from "./site";
 
 /** Bandomosios svetainės apsauga bendru slaptažodžiu (aplinkos kintamasis SITE_PASSWORD). */
@@ -23,4 +24,4 @@ export const isTokenValid = (value: string | undefined) => password !== "" && !!
 
 /** Po prisijungimo grąžinama tik į šios svetainės puslapius. */
 export const safeReturnPath = (value: unknown) =>
-  typeof value === "string" && /^\/lt\/[\w/-]*$/.test(value) ? value : "/lt/";
+  typeof value === "string" && (value === "/" || isLocale(value.split("/")[1])) && /^\/[\w/-]*$/.test(value) ? value : "/lt/";

@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import { integrationMap } from "@/content/special";
 import type { ImageRef } from "@/content/types";
+import { useI18n } from "@/lib/i18n/client";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./examples.module.css";
 
@@ -9,7 +12,8 @@ const LogoImage = ({ logo }: { logo: ImageRef }) => (
 );
 
 export function IntegrationMap() {
-  const { gps, accounting } = integrationMap;
+  const map = useI18n().content(integrationMap);
+  const { gps, accounting } = map;
   return (
     <div className={styles.map}>
       <div className={styles.mapCard} data-tone="white">
@@ -31,17 +35,17 @@ export function IntegrationMap() {
           <Icon name="arrow" />
           <Icon name="arrow" />
         </span>
-        {integrationMap.gpsFlow}
+        {map.gpsFlow}
       </p>
       <div className={styles.mapSystem}>
         <Image src="/logo-tms-globe.svg" alt="TMS Globe" width={254} height={50} unoptimized loading="eager" />
-        <p>{integrationMap.system}</p>
+        <p>{map.system}</p>
       </div>
       <p className={styles.flow}>
         <span className={styles.arrows}>
           <Icon name="arrow" />
         </span>
-        {integrationMap.accountingFlow}
+        {map.accountingFlow}
       </p>
       <div className={styles.mapCard} data-tone="white">
         <p>{accounting.title}</p>

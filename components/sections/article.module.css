@@ -249,3 +249,14 @@
     object-position: left top;
   }
 }
+
+.legal {
+  display: grid;
+  gap: 40px;
+  padding: var(--section-y) var(--gutter);
+}
+.legal > section {
+  display: grid;
+  gap: 16px;
+  max-width: 820px;
+}

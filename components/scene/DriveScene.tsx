@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
+import { msg } from "@/lib/i18n/msg";
 import type { SceneText } from "@/content/types";
 import styles from "./drive.module.css";
 import list from "./list.module.css";
@@ -12,13 +14,13 @@ import ui from "./ui.module.css";
 
 /* Demonstraciniai duomenys: tęsiamas „Planavimo“ skirtuko reisas.
    Būsenų seka – kaip sistemoje: pakrovus „Pakrautas“, iškrovus „Iškrautas“, gavus CMR „Baigtas“. */
-const stopStatuses: Record<string, string> = { planned: "Suplanuotas", progress: "Vykdomas", arrived: "Atvyko", completed: "Baigtas" };
+const stopStatuses: Record<string, string> = { planned: msg("Suplanuotas"), progress: msg("Vykdomas"), arrived: msg("Atvyko"), completed: msg("Baigtas") };
 const stops = [
-  { title: "Pasikrovimas", address: "Industrieweg 12, 3542 Utrecht", date: "2027-01-14, FIX 08:00" },
-  { title: "Išsikrovimas", address: "Hafenstraße 8, 30419 Hannover", date: "2027-01-15, FIX 08:00" },
+  { title: msg("Pasikrovimas"), address: "Industrieweg 12, 3542 Utrecht", date: "2027-01-14, FIX 08:00" },
+  { title: msg("Išsikrovimas"), address: "Hafenstraße 8, 30419 Hannover", date: "2027-01-15, FIX 08:00" },
 ];
 
-const chat = { question: "Labas, kada būsi Hanoveryje?", answer: "Apie 7:40. Kelyje spūsčių nėra." };
+const chat = { question: msg("Labas, kada būsi Hanoveryje?"), answer: msg("Apie 7:40. Kelyje spūsčių nėra.") };
 
 const timing = { duration: 28.2, stillTime: 27, stepStarts: [0, 4.9, 9.9, 13.8, 21.4] };
 /** Vilkiko nuvažiuota maršruto dalis. */
@@ -42,22 +44,22 @@ const clicks = [2.2, 3.35, 14.6, 15.5, 17.9];
 const typed = (text: string, time: number, from: number, to: number) =>
   text.slice(0, Math.max(0, Math.round(((time - from) / (to - from)) * text.length)));
 
-function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
+function paint({ parts, time, show, t }: PaintArgs<SceneLayout>) {
   const within = (from: number, to: number) => time > from && time < to;
   const stopStatus = (part: string, key: string) => {
     parts[part].dataset.status = key;
-    parts[part].textContent = stopStatuses[key];
+    parts[part].textContent = t(stopStatuses[key]);
   };
 
   show("check", time > 2.2);
   show("row", time > 2.2);
   show("send", time > 2.4);
-  setStatus(parts.listStatus, time > 3.7 ? "approved" : "new");
+  setStatus(parts.listStatus, time > 3.7 ? "approved" : "new", t);
 
   show("wash", time > 4.9);
   show("card", time > 4.9);
   const order = time > 24.8 ? "completed" : time > 23.2 ? "unloaded" : time > 8.5 ? "loaded" : "approved";
-  setStatus(parts.order, order);
+  setStatus(parts.order, order, t);
   stopStatus("stop0", time > 8.3 ? "completed" : time > 6.9 ? "arrived" : "progress");
   stopStatus("stop1", time > 23 ? "completed" : time > 22.2 ? "arrived" : time > 9.9 ? "progress" : "planned");
 
@@ -65,9 +67,9 @@ function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
   const unloading = time > 12;
   show("tablet", within(5.3, 9.5) || within(21.4, 25.7));
   parts.task.textContent = stops[unloading ? 1 : 0].address;
-  parts.taskTitle.textContent = stops[unloading ? 1 : 0].title;
+  parts.taskTitle.textContent = t(stops[unloading ? 1 : 0].title);
   parts.taskDate.textContent = stops[unloading ? 1 : 0].date;
-  parts.finish.textContent = unloading ? "Iškrauta" : "Pakrauta";
+  parts.finish.textContent = unloading ? t("Iškrauta") : t("Pakrauta");
   show("arrive", time > (unloading ? 22.1 : 6.8));
   show("finish", within(8.2, 12) || time > 22.9);
   show("attach", time > 24.4);
@@ -77,7 +79,7 @@ function paint({ parts, time, show }: PaintArgs<SceneLayout>) {
   show("chatIcon", within(13.8, 21.2));
   show("chat", within(14.7, 21));
   const sent = time > 18;
-  parts.message.textContent = sent ? "" : typed(chat.question, time, 15.6, 17.1);
+  parts.message.textContent = sent ? "" : typed(t(chat.question), time, 15.6, 17.1);
   show("messageField", within(15.5, 18));
   show("question", sent);
   show("answer", time > 19.2);
@@ -103,12 +105,13 @@ function Pin({ x, y, name }: { x: number; y: number; name: "pin" | "pinDown" }) 
 }
 
 function List() {
+  const t = useT();
   return (
-    <System page="Pervežimai">
+    <System page={t("Pervežimai")}>
       <SystemList
-        action={{ label: "Išsiųsti užduotį vairuotojui", width: 214, part: "send" }}
+        action={{ label: t("Išsiųsti užduotį vairuotojui"), width: 214, part: "send" }}
         columns="20px 86px 172px 104px 180px 104px 98px 120px"
-        heads={[...transportHeads, "Vilkikas"]}
+        heads={[...transportHeads, t("Vilkikas")]}
         rows={transportOrders.map((order, i) => ({
           key: order.code,
           part: i ? undefined : "row",
@@ -129,10 +132,11 @@ function List() {
 }
 
 function OrderCard() {
+  const t = useT();
   return (
     <div className={`${ui.window} ${styles.card}`} data-part="card">
       <p>
-        <strong>Užsakymas #R27010020</strong>
+        <strong>{t("Užsakymas #R27010020")}</strong>
         <Status name="approved" part="order" />
         <span>DEM103 / SEM103</span>
         <i data-part="chatIcon"><Shape name="chat" size={16} /></i>
@@ -151,15 +155,15 @@ function OrderCard() {
       <div className={styles.stops}>
         {stops.map((stop, i) => (
           <div key={stop.title}>
-            <span>{stop.title}</span>
-            <b className={list.status} data-status="planned" data-part={`stop${i}`}>Suplanuotas</b>
+            <span>{t(stop.title)}</span>
+            <b className={list.status} data-status="planned" data-part={`stop${i}`}>{t("Suplanuotas")}</b>
             <strong>{stop.address}</strong>
             {stop.date}
           </div>
         ))}
         <div className={styles.cmr} data-part="cmr">
           <Shape name="file" size={20} color="#285aff" />
-          <span>Failai</span>
+          <span>{t("Failai")}</span>
           <strong>CMR.pdf</strong>
         </div>
       </div>
@@ -168,32 +172,34 @@ function OrderCard() {
 }
 
 function Tablet() {
+  const t = useT();
   return (
     <div className={styles.tablet} data-part="tablet">
       <div>
-        <header><span>Užduotys</span><span>DEM103</span></header>
-        <p data-part="taskTitle">Pasikrovimas</p>
+        <header><span>{t("Užduotys")}</span><span>DEM103</span></header>
+        <p data-part="taskTitle">{t("Pasikrovimas")}</p>
         <strong data-part="task">{stops[0].address}</strong>
         <span data-part="taskDate">{stops[0].date}</span>
         <footer>
-          <span data-part="arrive">Atvyko</span>
-          <span data-part="finish">Pakrauta</span>
+          <span data-part="arrive">{t("Atvyko")}</span>
+          <span data-part="finish">{t("Pakrauta")}</span>
         </footer>
-        <em data-part="attach"><Shape name="file" size={15} />CMR prisegtas</em>
+        <em data-part="attach"><Shape name="file" size={15} />{t("CMR prisegtas")}</em>
       </div>
     </div>
   );
 }
 
 function Chat() {
+  const t = useT();
   return (
     <div className={`${ui.side} ${styles.chat}`} data-part="chat">
       <strong>Kazys Kazlauskas</strong>
       <p><Shape name="truck" size={17} />DEM103 / SEM103</p>
       <div className={styles.messages}>
-        <span data-on="">Pakrauta, išvažiavau.</span>
-        <span data-own="" data-part="question">{chat.question}</span>
-        <span data-part="answer">{chat.answer}</span>
+        <span data-on="">{t("Pakrauta, išvažiavau.")}</span>
+        <span data-own="" data-part="question">{t(chat.question)}</span>
+        <span data-part="answer">{t(chat.answer)}</span>
       </div>
       <div className={styles.message} data-part="messageField">
         <span data-part="message" />

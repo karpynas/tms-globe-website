@@ -56,6 +56,12 @@ const requestErrors = "Užklausa neišsiųsta. Užpildykite pažymėtus laukus."
 const requestPrivacy = "Duomenis naudosime tik atsakyti į jūsų užklausą.";
 const requestAgain = "Pateikti kitą užklausą";
 
+/** Bandomojoje svetainėje sėkmė neimituojama: forma patikrinta, bet užklausa niekur neišsiųsta. */
+export const testResult = {
+  title: "Forma užpildyta teisingai",
+  text: "Tai bandomoji svetainė, todėl užklausa neišsiųsta. Susisiekite el. paštu arba telefonu.",
+};
+
 /**
  * Konsultacijų rezervavimo kalendorius. Kol adresas nenustatytas, rodoma tik užklausos forma.
  * Prijungiant aplinkoje nurodomas NEXT_PUBLIC_CONSULTATION_CALENDAR_URL ir svetainė surenkama iš naujo.
@@ -119,28 +125,6 @@ export const forms: Record<DialogId, FormContent> = {
     success: {
       title: "Užklausa gauta",
       text: "Laikas dar nerezervuotas. Susisieksime nurodytu kontaktu ir jį suderinsime.",
-      again: requestAgain,
-    },
-  },
-  offer: {
-    title: "Gaukite pasiūlymą",
-    description: "Palikite kontaktus. Parengsime kainą pagal jūsų vilkikų ir užsakymų skaičių.",
-    fields: [
-      nameField,
-      companyField,
-      contactField,
-      {
-        name: "message",
-        label: "Vilkikai ir perduodami užsakymai",
-        placeholder: "Pvz., 12 vilkikų, 40 užsakymų per mėnesį",
-      },
-    ],
-    submit: "Gauti pasiūlymą",
-    errorSummary: requestErrors,
-    privacy: requestPrivacy,
-    success: {
-      title: "Užklausa gauta",
-      text: "Parengsime pasiūlymą ir susisieksime nurodytu kontaktu.",
       again: requestAgain,
     },
   },

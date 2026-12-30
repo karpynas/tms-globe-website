@@ -1,19 +1,20 @@
 import type { Page, PageMeta } from "@/content/types";
 import { contacts } from "@/content/navigation";
+import type { I18n } from "./i18n/core";
 import { absoluteUrl } from "./site";
 
 /**
  * Struktūrizuoti duomenys. Įtraukiami tik puslapiuose matomi faktai:
  * be įvertinimų, kainų ar datų, kurių svetainėje nėra.
  */
-export function structuredData(page: PageMeta & Partial<Page>) {
+export function structuredData(page: PageMeta & Partial<Page>, { locale, path }: I18n) {
   const organizationId = absoluteUrl("/#organization");
   const graph: object[] = [
     {
       "@type": "Organization",
       "@id": organizationId,
       name: "TMS Globe",
-      url: absoluteUrl("/lt/"),
+      url: absoluteUrl(path("/lt/")),
       logo: absoluteUrl("/icon-512.png"),
       email: contacts.email.label,
       telephone: contacts.phone.label,
@@ -25,7 +26,7 @@ export function structuredData(page: PageMeta & Partial<Page>) {
       url: absoluteUrl(page.path),
       name: page.title,
       description: page.description,
-      inLanguage: "lt",
+      inLanguage: locale,
       publisher: { "@id": organizationId },
     },
   ];
@@ -59,7 +60,7 @@ export function structuredData(page: PageMeta & Partial<Page>) {
       "@type": "Article",
       headline: hero.title,
       description: page.description,
-      inLanguage: "lt",
+      inLanguage: locale,
       mainEntityOfPage: absoluteUrl(page.path),
       ...(hero.published && { datePublished: hero.published }),
       author: { "@id": organizationId },

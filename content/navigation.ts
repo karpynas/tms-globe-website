@@ -8,8 +8,8 @@ export const contacts = {
 
 export const externalLinks = {
   login: "https://tmsglobe.com/lt/accounts/login/",
-  privacy: "https://tmsglobe.com/lt/privacy-policy/",
 };
+export const privacyPath = "/lt/privatumo-politika/";
 
 type MenuLink = LinkRef & { text?: string };
 type MenuColumn = { title: string; links: MenuLink[] };

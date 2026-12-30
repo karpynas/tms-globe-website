@@ -1,5 +1,6 @@
-import type { ArticleBlock, ArticleSection } from "@/content/types";
+import type { ArticleBlock, ArticleSection, LegalSection } from "@/content/types";
 import { knowledgeTexts } from "@/content/special";
+import { T } from "@/lib/i18n/client";
 import { slugify } from "@/lib/slug";
 import { Video } from "@/components/media/Video";
 import { Icon } from "@/components/ui/Icon";
@@ -92,7 +93,7 @@ export function Article({ section }: { section: ArticleSection }) {
       <div className={styles.layout}>
         <aside className={styles.aside}>
           <nav aria-labelledby="toc-title">
-            <p id="toc-title">{knowledgeTexts.toc}</p>
+            <p id="toc-title"><T text={knowledgeTexts.toc} /></p>
             <ul>
               {section.toc.map((title) => (
                 <li key={title}>
@@ -117,6 +118,20 @@ export function Article({ section }: { section: ArticleSection }) {
           ))}
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Teisinis tekstas: be viršelio, turinio ir šoninės juostos. */
+export function Legal({ section }: { section: LegalSection }) {
+  return (
+    <div className={styles.legal} data-tone="white">
+      {section.sections.map((part) => (
+        <section key={part.title}>
+          <h2>{part.title}</h2>
+          {part.blocks.map((block, index) => <Block key={index} block={block} />)}
+        </section>
+      ))}
     </div>
   );
 }

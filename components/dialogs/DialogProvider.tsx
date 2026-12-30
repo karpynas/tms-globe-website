@@ -2,9 +2,10 @@
 
 import { createContext, useCallback, useContext, useState } from "react";
 import dynamic from "next/dynamic";
+import { track } from "@/lib/integrations/analytics";
 import type { DialogId } from "@/content/types";
 
-export type AnyDialog = DialogId | "cookies" | "language";
+export type AnyDialog = DialogId | "cookies";
 
 const DialogContext = createContext<(dialog: AnyDialog) => void>(() => {});
 
@@ -13,9 +14,13 @@ const SiteDialog = dynamic(() => import("./SiteDialog"), { ssr: false });
 
 export function DialogProvider({ testMode, children }: { testMode: boolean; children: React.ReactNode }) {
   const [current, setCurrent] = useState<AnyDialog | null>(null);
+  const open = useCallback((dialog: AnyDialog) => {
+    setCurrent(dialog);
+    if (dialog !== "cookies") track({ name: "dialog_open", dialog });
+  }, []);
   const close = useCallback(() => setCurrent(null), []);
   return (
-    <DialogContext.Provider value={setCurrent}>
+    <DialogContext.Provider value={open}>
       {children}
       {current && <SiteDialog key={current} dialog={current} testMode={testMode} onClose={close} />}
     </DialogContext.Provider>

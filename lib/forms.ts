@@ -23,12 +23,3 @@ export function validateForm(fields: FormField[], values: FormValues): FormError
   }
   return errors;
 }
-
-/**
- * Formų pateikimas. Bandomajame etape duomenys niekur nesiunčiami ir nesaugomi.
- * Oficialiam paleidimui čia prijunkite serverio maršrutą arba CRM. Kol jis neprijungtas,
- * pagrindinėje aplinkoje forma praneša klaidą, o ne tariamą sėkmę.
- */
-export async function submitForm(testMode: boolean): Promise<{ ok: boolean }> {
-  return { ok: testMode };
-}

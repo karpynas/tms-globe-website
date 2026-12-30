@@ -1,6 +1,7 @@
 import type { Section } from "@/content/types";
+import type { I18n } from "@/lib/i18n/core";
 import { articleSearchItems, pickVideos, videoSearchItems } from "@/lib/knowledge";
-import { Article } from "./Article";
+import { Article, Legal } from "./Article";
 import { Cards, MediaRow } from "./cards";
 import {
   Columns, Cta, Faq, Flow, Questions, Quote, Related, Rows, Split, Statuses, Steps, Table, Team,
@@ -15,7 +16,7 @@ import { Section as SectionShell, SectionHeading } from "./Section";
 import { VideoPicker } from "./VideoPicker";
 
 /** Pagal turinio tipą parenka bendrą sekcijos komponentą. */
-function SectionView({ section }: { section: Section }) {
+function SectionView({ section, i18n }: { section: Section; i18n: I18n }) {
   switch (section.type) {
     case "hero": return <Hero section={section} />;
     case "articleHero": return <ArticleHero section={section} />;
@@ -42,15 +43,16 @@ function SectionView({ section }: { section: Section }) {
     case "cycle": return <CycleMap section={section} />;
     case "processMap": return <ProcessMap section={section} />;
     case "team": return <Team section={section} />;
+    case "legal": return <Legal section={section} />;
     case "faq": return <Faq section={section} />;
     case "related": return <Related section={section} />;
     case "cta": return <Cta section={section} />;
     case "demoList": return <DemoList section={section} />;
     case "knowledge":
-      return <Knowledge section={section} articles={articleSearchItems()} videos={videoSearchItems()} demos={pickVideos(section.demos.picks)} />;
+      return <Knowledge section={section} articles={articleSearchItems(i18n)} videos={videoSearchItems(i18n)} demos={pickVideos(section.demos.picks, i18n)} />;
   }
 }
 
-export function PageSections({ sections }: { sections: Section[] }) {
-  return sections.map((section, index) => <SectionView key={index} section={section} />);
+export function PageSections({ sections, i18n }: { sections: Section[]; i18n: I18n }) {
+  return sections.map((section, index) => <SectionView key={index} section={section} i18n={i18n} />);
 }

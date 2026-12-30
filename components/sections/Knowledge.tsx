@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { KnowledgeSection } from "@/content/types";
 import { knowledgeTexts } from "@/content/special";
-import { knowledgeResultLabel, matchesQuery, type SearchItem } from "@/lib/search";
+import { useI18n } from "@/lib/i18n/client";
+import { matchesQuery, type SearchItem } from "@/lib/search";
 import { Icon } from "@/components/ui/Icon";
 import { Picture } from "@/components/ui/Picture";
 import { TextLink } from "@/components/ui/TextLink";
@@ -16,6 +17,8 @@ const groups = ["news", "articles", "demos", "market"] as const;
 type Filter = "all" | (typeof groups)[number];
 
 export function Knowledge({ section, articles, videos, demos }: Props) {
+  const { t, content } = useI18n();
+  const texts = content(knowledgeTexts);
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const { news, market } = section;
@@ -35,7 +38,7 @@ export function Knowledge({ section, articles, videos, demos }: Props) {
   return (
     <div className={styles.knowledge} data-tone="white">
       <div className={styles.toolbar}>
-        <div className={styles.filters} role="group" aria-label="Temos">
+        <div className={styles.filters} role="group" aria-label={t("Temos")}>
           {(["all", ...groups] as const).map((key) => (
             <button
               key={key}
@@ -46,14 +49,14 @@ export function Knowledge({ section, articles, videos, demos }: Props) {
                 setQuery("");
               }}
             >
-              {key === "all" ? knowledgeTexts.all : section[key].title}
+              {key === "all" ? texts.all : section[key].title}
             </button>
           ))}
         </div>
         <input
           type="search"
-          aria-label="Ieškoti žinių centre"
-          placeholder={knowledgeTexts.searchPlaceholder}
+          aria-label={t("Ieškoti žinių centre")}
+          placeholder={texts.searchPlaceholder}
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
@@ -65,9 +68,11 @@ export function Knowledge({ section, articles, videos, demos }: Props) {
       {searching ? (
         <section className={styles.group} aria-live="polite">
           <div className={styles.resultHead}>
-            <h2>{knowledgeResultLabel(term, found.articles.length, found.videos.length)}</h2>
+            <h2>{found.articles.length + found.videos.length
+                ? t("Rasta pagal „{query}“ – straipsnių: {articles}, vaizdo įrašų: {videos}", { query: term, articles: found.articles.length, videos: found.videos.length })
+                : t("Pagal „{query}“ nieko neradome", { query: term })}</h2>
             <button type="button" onClick={() => setQuery("")}>
-              {knowledgeTexts.clear}
+              {texts.clear}
             </button>
           </div>
           <ul className={styles.articles}>

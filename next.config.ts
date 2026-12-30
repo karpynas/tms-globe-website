@@ -12,6 +12,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
+  // Kiekviena kalba turi savo šakninį maketą, todėl bendras 404 puslapis – app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 85] },
   async headers() {
     const headers = [...securityHeaders];

@@ -1,8 +1,6 @@
 .calculator {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 24px;
+  display: grid;
+  gap: 26px;
   padding: 36px;
   border-radius: var(--radius);
 }
@@ -11,116 +9,145 @@
   line-height: var(--h3-lh);
   letter-spacing: -0.005em;
 }
-.calculator > button {
-  align-self: flex-start;
-}
-.stepper {
+.amount {
   display: grid;
-  gap: 12px;
+  grid-template-columns: 1fr 112px;
+  gap: 12px 20px;
+  align-items: center;
 }
-.stepper label {
-  font-size: 20px;
-  line-height: 28px;
+.amount label {
+  font-size: 18px;
+  line-height: 26px;
   font-weight: 600;
 }
-.stepper p,
-.note,
-.period {
+.amount p,
+.note {
   color: var(--muted);
   font-size: 14px;
   line-height: 20px;
 }
-.stepper p {
-  margin-top: 2px;
-}
-.controls {
-  display: grid;
-  grid-template-columns: 56px 1fr 56px;
-  gap: 8px;
-}
-.controls button {
-  border-radius: var(--radius);
-  background: var(--blue-tint);
-  color: var(--blue);
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 600;
-  transition: background-color 0.15s;
-}
-.controls button:hover {
-  background: #d7e0ff;
-}
-.controls input {
+.amount > input[type="text"] {
   width: 100%;
-  min-width: 0;
-  height: 48px;
+  height: 52px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  font-size: 20px;
+  font-size: 22px;
   line-height: 28px;
   font-weight: 600;
   text-align: center;
 }
-.controls input:focus {
+.amount > input[type="text"]:focus {
   outline: 2px solid var(--blue);
   outline-offset: 0;
   border-color: var(--blue);
-  border-radius: var(--radius);
 }
-.summary div {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 20px;
+.amount > input[aria-invalid] {
+  border-color: var(--red);
 }
-.summary dt {
-  color: var(--muted);
+.amount > .error {
+  grid-column: 1 / -1;
+  color: var(--red);
 }
-.summary dd {
-  font-weight: 500;
-  text-align: right;
+
+/* Slankiklis: 24 px aukščio lietimo sritis, 6 px takelis. */
+.amount > input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(90deg, var(--blue) var(--filled), var(--line-light) 0) center / 100% 6px no-repeat;
+  cursor: pointer;
 }
+.amount > input[type="range"]::-webkit-slider-thumb {
+  width: 26px;
+  height: 26px;
+  appearance: none;
+  background: #fff;
+  border: 7px solid var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgb(13 22 102 / 25%);
+}
+.amount > input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  background: #fff;
+  border: 7px solid var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgb(13 22 102 / 25%);
+}
+
 .result {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  min-height: 140px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: center;
+  min-height: 156px;
   padding: 20px 24px;
   border-radius: var(--radius);
   background: var(--blue-tint);
 }
-.result > :first-child {
-  color: var(--muted);
+.total p {
   font-size: 14px;
   line-height: 20px;
-  font-weight: 500;
 }
-.price {
-  font-size: 42px;
-  line-height: 49px;
+.total .price {
+  font-size: 44px;
+  line-height: 52px;
   font-weight: 600;
   letter-spacing: -0.016em;
+  white-space: nowrap;
 }
-.resultText {
+.result dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  padding: 9px 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+.result dl > div + div {
+  border-top: 1px solid #c9d5fb;
+}
+.result dd {
+  margin-left: auto;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.result dd span {
+  margin-right: 10px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.message {
+  grid-column: 1 / -1;
   font-size: 20px;
   line-height: 28px;
   font-weight: 600;
 }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
 @media (max-width: 767px) {
   .calculator {
-    gap: 20px;
+    gap: 22px;
     padding: 24px 20px;
   }
-  .calculator > button {
-    align-self: stretch;
+  .amount {
+    grid-template-columns: 1fr 88px;
   }
   .result {
-    min-height: 164px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    min-height: 232px;
     padding: 18px;
+  }
+  .actions > * {
+    width: 100%;
   }
 }
