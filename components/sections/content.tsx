@@ -27,7 +27,7 @@ export function Split({ section }: { section: SplitSection }) {
 
 export function Table({ section }: { section: TableSection }) {
   return (
-    <Section tone={section.tone}>
+    <Section tone={section.tone} id={section.id}>
       <SectionHeading title={section.title} lead={section.lead} />
       <table
         className={styles.table}
@@ -60,7 +60,7 @@ export function Table({ section }: { section: TableSection }) {
 
 export function Rows({ section }: { section: RowsSection }) {
   return (
-    <Section tone={section.tone}>
+    <Section tone={section.tone} id={section.id}>
       <div className={styles.aside}>
         <SectionHeading title={section.title} lead={section.lead} />
         <div className={styles.rows}>

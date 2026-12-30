@@ -8,6 +8,7 @@ import { ScanScene } from "@/components/scene/ScanScene";
 import { Calculator } from "./Calculator";
 import { IntegrationMap } from "./examples";
 import { FactsCard } from "./FactsCard";
+import { SolutionMap } from "./SolutionMap";
 import { Video } from "./Video";
 import styles from "./media.module.css";
 
@@ -20,6 +21,8 @@ export function MediaBlock({ media, eager }: Props) {
       return <Calculator />;
     case "integrationMap":
       return <IntegrationMap />;
+    case "solutionMap":
+      return <SolutionMap content={media} />;
     case "chatScene":
       return <ChatScene scene={media.scene} />;
     case "repairScene":

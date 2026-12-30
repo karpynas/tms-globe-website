@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { forms } from "@/content/forms";
+import { consultationCalendar, forms } from "@/content/forms";
 import { cookieTexts, languageDialog } from "@/content/special";
 import { buttonClass } from "@/components/ui/buttonClass";
+import { SmartLink } from "@/components/ui/SmartLink";
 import type { AnyDialog } from "./DialogProvider";
 import { RequestForm } from "./RequestForm";
 import styles from "./dialogs.module.css";
@@ -45,6 +46,14 @@ export default function SiteDialog({ dialog, testMode, onClose }: Props) {
               </button>
             </div>
             <p className={styles.description}>{forms[dialog].description}</p>
+            {dialog === "consultation" && consultationCalendar.url && (
+              <div className={styles.calendar}>
+                <SmartLink href={consultationCalendar.url} className={buttonClass("secondary")}>
+                  {consultationCalendar.label}
+                </SmartLink>
+                <p>{consultationCalendar.text}</p>
+              </div>
+            )}
             <RequestForm content={forms[dialog]} testMode={testMode} />
           </>
         ) : dialog === "cookies" ? (

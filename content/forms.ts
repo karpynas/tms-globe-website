@@ -56,6 +56,16 @@ const requestErrors = "Užklausa neišsiųsta. Užpildykite pažymėtus laukus."
 const requestPrivacy = "Duomenis naudosime tik atsakyti į jūsų užklausą.";
 const requestAgain = "Pateikti kitą užklausą";
 
+/**
+ * Konsultacijų rezervavimo kalendorius. Kol adresas nenustatytas, rodoma tik užklausos forma.
+ * Prijungiant aplinkoje nurodomas NEXT_PUBLIC_CONSULTATION_CALENDAR_URL ir svetainė surenkama iš naujo.
+ */
+export const consultationCalendar = {
+  url: process.env.NEXT_PUBLIC_CONSULTATION_CALENDAR_URL,
+  label: "Pasirinkti laiką kalendoriuje",
+  text: "Arba palikite kontaktus, ir laiką suderinsime kartu.",
+};
+
 export const forms: Record<DialogId, FormContent> = {
   demo: {
     title: "Užsisakykite demonstraciją",
@@ -91,6 +101,24 @@ export const forms: Record<DialogId, FormContent> = {
     success: {
       title: "Užklausa gauta",
       text: "Susisieksime nurodytu kontaktu ir suderinsime pokalbio laiką.",
+      again: requestAgain,
+    },
+  },
+  consultation: {
+    title: "Nemokama 30 minučių konsultacija",
+    description: "Aptarsime jūsų įmonės situaciją, poreikius ir galimas tolesnes kryptis.",
+    fields: [
+      nameField,
+      companyField,
+      contactField,
+      { name: "message", label: "Ką norėtumėte aptarti?", placeholder: "Pvz., rankinis darbas, nauja TMS, AI" },
+    ],
+    submit: "Registruotis konsultacijai",
+    errorSummary: requestErrors,
+    privacy: requestPrivacy,
+    success: {
+      title: "Užklausa gauta",
+      text: "Laikas dar nerezervuotas. Susisieksime nurodytu kontaktu ir jį suderinsime.",
       again: requestAgain,
     },
   },

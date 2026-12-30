@@ -2,8 +2,9 @@ import type { Page } from "../types";
 
 export const page: Page = {
   path: "/lt/paslaugos/procesu-analize/",
-  title: "Transporto įmonių konsultavimas ir procesų analizė | TMS Globe",
-  description: "Peržiūrime užsakymus, planavimą, atsakomybes, naudojamas sistemas ir ataskaitas. Gaunate aiškų procesų aprašymą ir tobulinimo planą.",
+  title: "Transporto procesų analizė ir konsultavimas | TMS Globe",
+  description: "Įvertiname transporto įmonės darbo eigą, atsakomybes, sistemas ir rodiklius. Gaunate rekomendacijas, prioritetus ir praktišką pokyčių planą.",
+  service: "Transporto procesų analizė ir konsultavimas",
   sections: [
     {
       type: "hero",
@@ -12,10 +13,10 @@ export const page: Page = {
         { label: "Paslaugos", href: "/lt/paslaugos/" },
         { label: "Procesų analizė" },
       ],
-      title: "Transporto įmonių konsultavimas ir procesų analizė",
-      size: 48,
-      lead: "Peržiūrime kelią nuo užsakymo iki sąskaitos ir parodome, kas stabdo darbą, kas dubliuojasi ir ką verta keisti pirmiausia.",
-      actions: [{ label: "Aptarti poreikius", dialog: "needs", variant: "primary" }],
+      title: "Transporto procesų analizė ir konsultavimas",
+      size: 54,
+      lead: "Išsiaiškiname, kas stabdo darbą, ir padedame nuspręsti, ką keisti, ką automatizuoti, o kur naujos sistemos nereikia.",
+      actions: [{ label: "Registruotis nemokamai konsultacijai", dialog: "consultation", variant: "primary" }],
       media: {
         kind: "image",
         src: "/images/specialistas-biure.webp",
@@ -23,6 +24,15 @@ export const page: Page = {
         width: 640,
         height: 440,
       },
+    },
+    {
+      type: "split",
+      tone: "white",
+      title: "Pirmiausia procesas, tada programa",
+      paragraphs: [
+        "Nauja sistema neišspręs neaiškių atsakomybių ir nepanaikins nereikalingų žingsnių. Jei jų nesutvarkysite iš anksto, tos pačios problemos persikels į naują programą.",
+        "Todėl analizė nesibaigia procesų aprašymu. Jos tikslas – pagrįstai nuspręsti, ką keisti darbo tvarkoje, ką diegti ar automatizuoti ir ko atsisakyti.",
+      ],
     },
     {
       type: "media",
@@ -46,36 +56,36 @@ export const page: Page = {
       mediaWidth: 560,
     },
     {
-      type: "cards",
+      type: "questions",
       tone: "white",
-      title: "Ką peržiūrime",
-      items: [
+      title: "Į kokius klausimus atsako analizė",
+      groups: [
         {
-          title: "Užsakymai ir planavimas",
-          text: "Kaip užsakymas pasiekia vadybininką, kas parenka vilkiką ir kada apie pakeitimus sužino kiti.",
+          title: "Darbo eiga ir atsakomybės",
+          items: [
+            "Kas už ką atsako ir kur laukiama sprendimo?",
+            "Kur darbas stringa ir kokios to priežastys?",
+            "Kas nutinka, kai atostogauja vienas žmogus?",
+          ],
         },
         {
-          title: "Atsakomybės",
-          text: "Kas už ką atsako, kur laukiama patvirtinimo ir kas pavaduoja, kai žmogus atostogauja.",
+          title: "Sistemos, automatizavimas ir AI",
+          items: [
+            "Kokie duomenys suvedami kelis kartus?",
+            "Kurių turimų programų galimybių nenaudojate?",
+            "Ką verta automatizuoti ar patikėti AI?",
+          ],
         },
         {
-          title: "Rankinis darbas",
-          text: "Kokie duomenys perrašomi, kiek kartų ir kaip to išvengti.",
-        },
-        {
-          title: "Naudojamos sistemos",
-          text: "Kuriomis funkcijomis naudojatės, o ką vis dar darote lentelėse ir kodėl.",
-        },
-        {
-          title: "Rodikliai ir ataskaitos",
-          text: "Ar vadovas laiku mato reisų rezultatą, išlaidas ir vilkikų užimtumą.",
-        },
-        {
-          title: "Automatizavimo galimybės",
-          text: "Kurį darbą galėtų atlikti sistema, o kur sprendimą turi priimti žmogus.",
+          title: "Rodikliai ir augimas",
+          items: [
+            "Kokios informacijos vadovui trūksta laiku?",
+            "Kaip matuojamas reiso ir vilkiko rezultatas?",
+            "Kas neatlaikys, jei užsakymų padaugės?",
+          ],
         },
       ],
-      columns: 3,
+      note: "Apimtį sutariame kartu: galima pradėti nuo vieno proceso arba peržiūrėti visą kelią nuo užsakymo iki sąskaitos.",
     },
     {
       type: "steps",
@@ -83,52 +93,52 @@ export const page: Page = {
       title: "Kaip vyksta analizė",
       items: [
         {
-          title: "Pokalbis",
-          text: "Aptariame, kaip dirbate ir kas šiuo metu kelia daugiausia rūpesčių.",
+          title: "Nemokamas pokalbis",
+          text: "Per 30 minučių aptariame situaciją ir nusprendžiame, ar analizė jums reikalinga.",
         },
         {
           title: "Darbo peržiūra",
-          text: "Kartu su darbuotojais pereiname kelis tikrus užsakymus.",
+          text: "Suderinę apimtį ir kainą, su darbuotojais pereiname kelis tikrus užsakymus.",
         },
-        { title: "Išvados", text: "Parodome, kur darbas stringa ir kokios to priežastys." },
+        { title: "Išvados", text: "Parodome, kur darbas stringa ar kartojasi, ir aptariame priežastis." },
         { title: "Planas", text: "Sutariame, ką keisti pirmiausia ir kas už tai atsakingas." },
       ],
     },
     {
-      type: "cards",
+      type: "media",
       tone: "gray",
       title: "Ką gausite po analizės",
-      items: [
-        {
-          title: "Procesų ir atsakomybių išgryninimas",
-          text: "Darbo eiga aprašyta nuo užsakymo iki sąskaitos. Aišku, kas atsako už kiekvieną žingsnį.",
-        },
-        {
-          title: "Neefektyvių veiklų ir rankinio darbo identifikavimas",
-          text: "Matote, kur darbas stringa ar kartojasi ir kokios to priežastys.",
-        },
-        {
-          title: "Sistemų ir automatizavimo galimybių įvertinimas",
-          text: "Žinote, ką galima padaryti turimomis priemonėmis, o kur verta automatizuoti ar keisti sistemą.",
-        },
-        {
-          title: "Prioritetizuotas procesų tobulinimo planas",
-          text: "Pakeitimai surikiuoti pagal svarbą. Planą galite įgyvendinti su mumis, kitu tiekėju ar savo jėgomis.",
-        },
+      paragraphs: [
+        "Medžiagą, pagal kurią galima priimti sprendimus ir pradėti darbus.",
+        "Planą įgyvendinsite su mumis, kitu tiekėju arba savo jėgomis.",
       ],
-      columns: 2,
+      link: { label: "Kaip padedame įgyvendinti", href: "/lt/paslaugos/diegimas/" },
+      media: {
+        kind: "chain",
+        items: [
+          { icon: "orders", title: "Esamos situacijos vaizdas", text: "Darbo eiga, atsakomybės ir vietos, kur prarandamas laikas" },
+          { icon: "message", title: "Rekomendacijos", text: "Ką keisti darbo tvarkoje, turimose sistemose ir ką automatizuoti" },
+          { icon: "profit", title: "Prioritetai", text: "Pokyčiai surikiuoti pagal svarbą" },
+          { icon: "planning", title: "Pokyčių planas", text: "Žingsniai, jų eilė ir atsakingi žmonės" },
+        ],
+      },
+      mediaWidth: 640,
     },
     {
       type: "faq",
       title: "Dažni klausimai",
       items: [
         {
+          question: "Kuo analizė skiriasi nuo nemokamos konsultacijos?",
+          answer: "Konsultacija – pirminis 30 minučių pokalbis apie jūsų situaciją ir galimas kryptis. Analizė yra mokamas darbas: peržiūrime tikrus užsakymus, kalbamės su darbuotojais ir parengiame pokyčių planą.",
+        },
+        {
           question: "Ar po analizės būtina įsigyti TMS Globe?",
           answer: "Ne. Jei pakanka pakeisti darbo tvarką arba geriau išnaudoti turimą sistemą, taip ir pasakysime.",
         },
         {
-          question: "Kiek laiko trunka analizė?",
-          answer: "Priklauso nuo to, kiek darbo sričių peržiūrime. Trukmę ir kainą suderiname prieš pradėdami.",
+          question: "Kiek trunka ir kainuoja analizė?",
+          answer: "Tai priklauso nuo poreikio ir nuo to, kiek darbo sričių peržiūrime. Trukmę ir kainą suderiname prieš pradėdami.",
         },
         {
           question: "Ko reikės iš mūsų?",
@@ -142,14 +152,14 @@ export const page: Page = {
       title: "Susiję puslapiai",
       items: [
         {
-          title: "Diegimas ir individualūs sprendimai",
-          text: "Kai jau aišku, ką reikia įgyvendinti",
-          href: "/lt/paslaugos/diegimas/",
+          title: "Paslaugų apžvalga",
+          text: "Visos kryptys ir kada jos aktualios",
+          href: "/lt/paslaugos/",
         },
         {
-          title: "AI ir automatizavimas",
-          text: "Kokį rankinį darbą jau galima sumažinti",
-          href: "/lt/ai/",
+          title: "Ką galima automatizuoti",
+          text: "Dokumentai, pranešimai, ataskaitos ir AI",
+          href: "/lt/paslaugos/diegimas/#automatizavimas",
         },
         {
           title: "Reiso pelningumas",
@@ -161,8 +171,8 @@ export const page: Page = {
     {
       type: "cta",
       title: "Pradėkite nuo vieno proceso",
-      lead: "Pasirinkite darbą, kuris stringa dažniausiai, ir jį aptarsime.",
-      actions: [{ label: "Aptarti poreikius", dialog: "needs", variant: "primary" }],
+      lead: "Pasirinkite darbą, kuris stringa dažniausiai, ir aptarkime jį nemokamai.",
+      actions: [{ label: "Registruotis nemokamai konsultacijai", dialog: "consultation", variant: "primary" }],
     },
   ],
 };

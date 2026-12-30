@@ -64,6 +64,14 @@
 .description {
   color: var(--muted);
 }
+.calendar {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+.calendar p {
+  color: var(--muted);
+}
 .form {
   display: grid;
   gap: 20px;

@@ -30,7 +30,7 @@ function CardItem({ item, onGradient }: { item: Card; onGradient: boolean }) {
 
 export function Cards({ section }: { section: CardsSection }) {
   return (
-    <Section tone={section.tone}>
+    <Section tone={section.tone} id={section.id}>
       <SectionHeading title={section.title} lead={section.lead} />
       <ul className={cardStyles.grid} data-columns={section.columns} data-size={section.size ?? "small"}>
         {section.items.map((item) => (

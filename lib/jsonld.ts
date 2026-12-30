@@ -30,6 +30,16 @@ export function structuredData(page: PageMeta & Partial<Page>) {
     },
   ];
 
+  if (page.service) {
+    graph.push({
+      "@type": "Service",
+      name: page.service,
+      description: page.description,
+      url: absoluteUrl(page.path),
+      provider: { "@id": organizationId },
+    });
+  }
+
   const sections = page.sections ?? [];
   const hero = sections.find((section) => section.type === "hero" || section.type === "articleHero");
   if (hero) {

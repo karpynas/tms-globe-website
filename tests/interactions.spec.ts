@@ -35,7 +35,8 @@ test("procesų skirtukai valdomi pele ir klaviatūra", async ({ page }) => {
 const openers = {
   demo: ["/lt/", "Užsisakyti demonstraciją"],
   trial: ["/lt/", "Išbandyti 30 dienų nemokamai"],
-  needs: ["/lt/paslaugos/", "Aptarti poreikius"],
+  needs: ["/lt/ai/", "Aptarti panaudojimą"],
+  consultation: ["/lt/paslaugos/", "Registruotis nemokamai konsultacijai"],
   offer: ["/lt/kainodara/", "Gauti pasiūlymą"],
 } as const;
 
@@ -79,6 +80,24 @@ for (const id of Object.keys(openers) as (keyof typeof openers)[]) {
     await expect(opener).toBeFocused();
   });
 }
+
+test("paslaugų puslapiai kviečia į nemokamą konsultaciją ir nežada rezervuoto laiko", async ({ page }) => {
+  for (const path of ["/lt/paslaugos/", "/lt/paslaugos/procesu-analize/", "/lt/paslaugos/diegimas/"]) {
+    await page.goto(path);
+    const buttons = page.getByRole("main").getByRole("button", { name: "Registruotis nemokamai konsultacijai" });
+    await expect(buttons).toHaveCount(2);
+    await buttons.last().click();
+    await expect(dialog(page).getByRole("heading", { name: forms.consultation.title })).toBeVisible();
+    // Kalendorius rodomas tik nurodžius jo adresą.
+    await expect(dialog(page).getByRole("link", { name: "Pasirinkti laiką kalendoriuje" })).toHaveCount(0);
+  }
+  expect(forms.consultation.success.text).toContain("Laikas dar nerezervuotas");
+
+  await page.goto("/lt/paslaugos/");
+  await page.getByRole("link", { name: "Automatizavimo galimybės" }).click();
+  await expect(page).toHaveURL(/\/lt\/paslaugos\/diegimas\/#automatizavimas$/);
+  await expect(page.getByRole("heading", { name: "Ką galima automatizuoti" })).toBeInViewport();
+});
 
 test("slapukų ir kalbos langai", async ({ page, context }) => {
   await page.goto("/lt/");

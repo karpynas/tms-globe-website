@@ -70,6 +70,24 @@
   border-radius: var(--radius);
   background: var(--navy);
 }
+.mapTags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.mapTags li {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-tint);
+  color: var(--navy);
+  font-size: 16px;
+  line-height: 24px;
+}
+.mapWork {
+  justify-content: center;
+  text-align: center;
+}
 .mapSystem p {
   font-size: 20px;
   line-height: 28px;

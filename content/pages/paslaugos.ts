@@ -2,23 +2,24 @@ import type { Page } from "../types";
 
 export const page: Page = {
   path: "/lt/paslaugos/",
-  title: "Transporto įmonių procesų skaitmeninimas | TMS Globe",
-  description: "Procesų analizė, sistemų diegimas, automatizavimas ir individualūs sprendimai vežėjams bei ekspeditoriams. Padedame ir tada, kai naudojate kitą TMS.",
+  title: "Transporto įmonių skaitmenizavimas | TMS Globe",
+  description: "Tobuliname transporto įmonių procesus, diegiame sistemas, automatizuojame rankinį darbą ir pritaikome AI. Dirbame ir su įmonėmis, kurios TMS Globe nenaudoja.",
+  service: "Transporto įmonių skaitmenizavimas",
   sections: [
     {
       type: "hero",
       breadcrumbs: [{ label: "Pradžia", href: "/lt/" }, { label: "Paslaugos" }],
-      title: "Transporto įmonių procesų skaitmeninimas",
+      title: "Padedame transporto įmonėms dirbti efektyviau ir augti",
       size: 54,
-      lead: "Padedame sutvarkyti kasdienę darbo eigą, įdiegti sistemą ir sumažinti rankinį darbą. Dirbame ir su įmonėmis, kurios naudoja kitą TMS arba sistemos dar neturi.",
+      lead: "Tobuliname procesus, diegiame sistemas, automatizuojame rankinį darbą ir kuriame individualius AI sprendimus.",
       actions: [
-        { label: "Aptarti poreikius", dialog: "needs", variant: "primary" },
+        { label: "Registruotis nemokamai konsultacijai", dialog: "consultation", variant: "primary" },
         { label: "Susipažinti su komanda", href: "/lt/apie-mus/", variant: "secondary" },
       ],
       media: {
         kind: "image",
         src: "/images/komanda-aptaria-procesus.webp",
-        alt: "Specialistai prie stalo aptaria įmonės darbo eigą",
+        alt: "Įmonės darbo eigos schema ant stalo, už lango stovi vilkikai",
         width: 640,
         height: 440,
       },
@@ -26,91 +27,112 @@ export const page: Page = {
     {
       type: "cards",
       tone: "white",
-      title: "Keturios kryptys, kuriomis galime padėti",
+      title: "Keturios paslaugų kryptys",
       items: [
         {
-          title: "Procesų analizė ir konsultacijos",
-          text: "Išsiaiškiname, kaip vyksta darbas, kur jis stringa ir ką verta keisti pirmiausia.",
+          title: "Procesų analizė ir konsultavimas",
+          text: "Išsiaiškiname, kas stabdo darbą, ir sutariame, ką verta keisti pirmiausia.",
           link: { label: "Kaip vyksta analizė", href: "/lt/paslaugos/procesu-analize/" },
         },
         {
           title: "Sistemų diegimas",
-          text: "Pasiruošiame diegimui, sukonfigūruojame TMS Globe, perkeliame duomenis ir apmokome darbuotojus.",
-          link: { label: "Diegimo eiga", href: "/lt/paslaugos/diegimas/" },
+          text: "Įdiegiame TMS Globe arba padedame geriau išnaudoti programas, kurias jau turite.",
+          link: { label: "Ką apima diegimas", href: "/lt/paslaugos/diegimas/" },
         },
         {
-          title: "Automatizavimas",
-          text: "Mažiname pasikartojantį rankinį darbą. Kur naudinga, pasitelkiame AI.",
-          link: { label: "AI ir automatizavimas", href: "/lt/ai/" },
+          title: "Automatizavimas ir AI",
+          text: "Randame pasikartojantį darbą ir įvertiname, kurią jo dalį gali atlikti programa ar AI.",
+          link: { label: "Automatizavimo galimybės", href: "/lt/paslaugos/diegimas/#automatizavimas" },
         },
         {
           title: "Individualūs sprendimai",
-          text: "Pagal jūsų poreikį įvertiname integraciją, naują ataskaitą ar trūkstamą funkciją.",
-          link: { label: "Kaip vertiname poreikį", href: "/lt/paslaugos/diegimas/" },
+          text: "Kuriame įrankius, ataskaitas ir funkcijas, kurių jūsų darbui trūksta.",
+          link: { label: "Ką galime sukurti", href: "/lt/paslaugos/diegimas/#kryptys" },
         },
       ],
       columns: 2,
     },
     {
       type: "table",
-      widths: [420, 480, 348],
+      widths: [420, 500, 328],
       tone: "gray",
-      title: "Nuo ko pradėti?",
-      columns: ["Jūsų situacija", "Nuo ko pradėtume", "Daugiau"],
+      title: "Kada verta imtis pokyčių",
+      columns: ["Jūsų situacija", "Nuo ko pradedame", "Paslauga"],
       rows: [
         {
-          title: "Darbas priklauso nuo vieno žmogaus ir jo lentelių",
+          title: "Užsakymų daugėja, o darbo tvarka liko ta pati",
           cells: [
-            "Aprašome darbo eigą ir atsakomybes, kad informacija būtų prieinama visiems.",
+            "Įvertiname, kurie procesai neatlaikys didesnio krūvio ir ką sutvarkyti iš anksto.",
             { label: "Procesų analizė", href: "/lt/paslaugos/procesu-analize/" },
           ],
         },
         {
-          title: "Sistema yra, bet dalis darbo vis tiek vyksta Excel",
+          title: "Renkatės pirmą sistemą arba keičiate turimą",
           cells: [
-            "Aiškinamės, ko trūksta: nustatymų, įgūdžių ar aiškesnės tvarkos.",
+            "Sutariame, ką sistema turi atlikti, ir suplanuojame perėjimą.",
+            { label: "Sistemų diegimas", href: "/lt/paslaugos/diegimas/" },
+          ],
+        },
+        {
+          title: "Daug laiko atima rankinis darbas",
+          cells: [
+            "Randame, kur duomenys perrašomi, ir atrenkame, ką verta automatizuoti.",
+            { label: "Automatizavimas ir AI", href: "/lt/paslaugos/diegimas/#automatizavimas" },
+          ],
+        },
+        {
+          title: "Programos tarpusavyje nesusietos",
+          cells: [
+            "Patikriname, ar jos gali keistis duomenimis ir ką naudinga sujungti.",
+            { label: "Sistemų integravimas", href: "/lt/paslaugos/diegimas/#kryptys" },
+          ],
+        },
+        {
+          title: "Trūksta aiškaus veiklos vaizdo",
+          cells: [
+            "Sutariame, kokių rodiklių reikia sprendimams ir iš kur imti jiems duomenis.",
             { label: "Procesų analizė", href: "/lt/paslaugos/procesu-analize/" },
-          ],
-        },
-        {
-          title: "Tuos pačius duomenis suvedate kelis kartus",
-          cells: [
-            "Surandame, kur duomenys atsiranda pirmą kartą, ir įvertiname integraciją.",
-            { label: "Integracijos", href: "/lt/integracijos/" },
-          ],
-        },
-        {
-          title: "Ieškote TMS, bet nežinote, ko iš jos reikia",
-          cells: [
-            "Sutariame, kas turi veikti pirmiausia, ir parodome, kaip tai atrodo TMS Globe.",
-            { label: "Diegimas", href: "/lt/paslaugos/diegimas/" },
           ],
         },
       ],
     },
     {
-      type: "cards",
+      type: "columns",
       tone: "dark",
-      title: "Galime padėti ir tada, kai TMS Globe nenaudojate",
-      size: "large",
+      title: "TMS Globe naudoti nebūtina",
+      lead: "Pirmiausia žiūrime, ką galima pagerinti su tuo, ką jau turite.",
       items: [
         {
           title: "Naudojate kitą TMS",
-          text: "Pirmiausia ieškome, kaip geriau išnaudoti tai, ką jau turite.",
-          points: [
-            "Peržiūrime, kaip sistema naudojama kasdien",
-            "Randame dvigubą darbą tarp programų",
-            "Įvertiname, ką galima automatizuoti",
-          ],
+          text: "Ieškome, kaip geriau ją išnaudoti ir kur atsiranda papildomas darbas.",
+        },
+        {
+          title: "Dirbate keliose programose",
+          text: "Aiškinamės, kur dubliuojasi duomenys ir ką galima susieti.",
         },
         {
           title: "Sistemos dar neturite",
-          text: "Padedame suprasti, ko jums reikia, prieš renkantis programą.",
-          points: [
-            "Aprašome dabartinę darbo eigą",
-            "Atskiriame būtinus poreikius nuo pageidavimų",
-            "Suplanuojame pirmus žingsnius",
-          ],
+          text: "Padedame atskirti būtinus poreikius nuo pageidavimų dar prieš renkantis programą.",
+        },
+      ],
+    },
+    {
+      type: "cards",
+      tone: "gray",
+      title: "Nuo pirmo pokalbio iki darbų",
+      size: "large",
+      items: [
+        {
+          tag: "Nemokamai, 30 minučių",
+          title: "Pirminė konsultacija",
+          text: "Pokalbis, po kurio aiškiau, ar ir kuo galime padėti.",
+          points: ["Aptariame įmonės situaciją", "Įvardijame svarbiausius poreikius", "Aptariame galimas tolesnes kryptis"],
+        },
+        {
+          tag: "Kaina pagal sutartą apimtį",
+          title: "Išsami analizė ir įgyvendinimas",
+          text: "Darbus pradedame tik suderinę jų apimtį ir kainą.",
+          points: ["Procesų analizė ir pokyčių planas", "Sistemų diegimas ir integravimas", "Automatizavimas ir individualūs sprendimai"],
         },
       ],
       columns: 2,
@@ -120,12 +142,12 @@ export const page: Page = {
       title: "Dažni klausimai",
       items: [
         {
-          question: "Ar galima užsakyti tik vieną paslaugą?",
-          answer: "Taip. Galite pradėti nuo analizės, o dėl diegimo ar automatizavimo apsispręsti vėliau.",
+          question: "Ką reiškia transporto įmonės skaitmenizavimas?",
+          answer: "Užsakymų, reisų, dokumentų ir finansų duomenys tvarkomi susietose sistemose, o ne atskirose lentelėse ir laiškuose. Informacija suvedama vieną kartą ir naudojama visuose darbo etapuose.",
         },
         {
-          question: "Kiek kainuoja paslaugos?",
-          answer: "Kaina priklauso nuo darbų apimties. Ją suderiname prieš pradėdami darbą.",
+          question: "Ar galima užsakyti tik vieną paslaugą?",
+          answer: "Taip. Galite pradėti nuo analizės, o dėl diegimo ar automatizavimo apsispręsti vėliau.",
         },
         {
           question: "Ar dirbate su mažomis įmonėmis?",
@@ -138,20 +160,20 @@ export const page: Page = {
       type: "related",
       title: "Susiję puslapiai",
       items: [
-        { title: "Kainodara", text: "Kas lemia sistemos ir darbų kainą", href: "/lt/kainodara/" },
         {
           title: "Nuo Excel iki TMS",
           text: "Straipsnis: kaip skaitmenizuoti mažą įmonę",
           href: "/lt/ziniu-centras/kaip-skaitmenizuoti-transporto-imone/",
         },
         { title: "TMS Globe sistema", text: "Kokius darbus ji apima", href: "/lt/tms-sistema/" },
+        { title: "Kainodara", text: "Kas lemia sistemos ir darbų kainą", href: "/lt/kainodara/" },
       ],
     },
     {
       type: "cta",
       title: "Kas šiandien labiausiai stabdo darbą?",
-      lead: "Trumpai aprašykite situaciją. Pasiūlysime, nuo ko pradėti.",
-      actions: [{ label: "Aptarti poreikius", dialog: "needs", variant: "primary" }],
+      lead: "Aptarkime tai per nemokamą 30 minučių pokalbį.",
+      actions: [{ label: "Registruotis nemokamai konsultacijai", dialog: "consultation", variant: "primary" }],
     },
   ],
 };

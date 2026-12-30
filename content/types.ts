@@ -1,7 +1,7 @@
 import type { IconName } from "@/components/ui/icons";
 
 /** Iššokantys langai (formos). */
-export type DialogId = "demo" | "needs" | "trial" | "offer";
+export type DialogId = "demo" | "needs" | "trial" | "offer" | "consultation";
 
 /** Nuoroda į puslapį arba lango atidarymas. */
 export type Action = { label: string } & ({ href: string; dialog?: never } | { dialog: DialogId; href?: never });
@@ -19,6 +19,14 @@ export type Facts = { icon: IconName; title: string; rows: FactRow[]; compact?: 
 /** Judančio sistemos vaizdo aprašas ir žingsnių paaiškinimai. */
 export type SceneText = { label: string; steps: { name: string; text: string }[] };
 
+export type SolutionMapContent = {
+  from: { title: string; items: string[] };
+  input: string;
+  work: string;
+  output: string;
+  to: { title: string; items: string[] };
+};
+
 export type Media =
   | ({ kind: "image"; caption?: string; bleed?: boolean } & ImageRef)
   | ({ kind: "video" } & VideoRef)
@@ -28,6 +36,7 @@ export type Media =
   | { kind: "links"; items: (LinkRef & { text: string })[] }
   | { kind: "calculator" }
   | { kind: "integrationMap" }
+  | ({ kind: "solutionMap" } & SolutionMapContent)
   | { kind: "repairScene"; scene: SceneText }
   | { kind: "scanScene"; scene: SceneText }
   | { kind: "chatScene"; scene: SceneText };
@@ -66,6 +75,7 @@ export type HeroSection = {
 export type SplitSection = { type: "split"; title: string; paragraphs: string[]; link?: LinkRef } & Toned;
 export type TableSection = {
   type: "table";
+  id?: string;
   columns: string[];
   /** Stulpelių pločių santykis. */
   widths?: number[];
@@ -74,6 +84,7 @@ export type TableSection = {
 } & Heading & Toned;
 export type CardsSection = {
   type: "cards";
+  id?: string;
   items: Card[];
   columns: number;
   size?: "large" | "line";
@@ -97,6 +108,7 @@ export type StatusesSection = {
 } & Heading & Toned;
 export type RowsSection = {
   type: "rows";
+  id?: string;
   items: { title: string; text?: string; link?: LinkRef; logos?: (ImageRef | string)[] }[];
 } & Heading & Toned;
 export type MediaSection = {
@@ -192,7 +204,8 @@ export type Section =
   | KnowledgeSection;
 
 export type PageMeta = { path: string; title: string; description: string };
-export type Page = PageMeta & { sections: Section[] };
+/** service – paslaugos pavadinimas struktūrizuotiems duomenims. */
+export type Page = PageMeta & { service?: string; sections: Section[] };
 
 export type HomeContent = {
   hero: { title: string; lead: string; actions: ButtonAction[]; scene: SceneText; association: string };
