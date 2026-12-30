@@ -1,6 +1,6 @@
 # Automatic 30-day trial: product design (not built)
 
-**Status: proposal.** Today "Išbandyti 30 dienų nemokamai" sends a request by e-mail and a person creates the company. The website says exactly that. It must stay so until everything in "Done when" below is true.
+**Status: not needed now, kept for later.** Decided on 2026-12-30: the trial form goes to the same mailbox as all other forms, and nothing is to be built. Today "Išbandyti 30 dienų nemokamai" sends a request by e-mail and a person creates the company. The website says exactly that. If this is ever built, it must stay so until everything in "Done when" below is true.
 
 This is a feature of the system, not of the website. It needs its own Jira tasks, migrations and approval. Facts below were read in `tms-main` at `390e1efd`.
 

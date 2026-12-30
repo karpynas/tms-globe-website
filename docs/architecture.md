@@ -20,6 +20,7 @@ website form ── POST /api/v1/website/requests/ ─→ app "website" ─→ m
 | 6 | One small endpoint in the system; nothing else changes there | The system already has the mail settings, the sender and Cloudflare-aware rate limits | An external form service (visitor data leaves the company); reusing the old form views (they hide mail errors and have no limits) |
 | 7 | The e-mail is sent within the request, not by Celery | The visitor may be told "sent" only when the mail server has accepted it. Celery workers are also not restarted by `make up` | A queue: "sent" would mean only "queued" |
 | 8 | Requests are not stored | No migration, no personal data to protect or delete. If sending fails, the visitor sees the phone and e-mail | A table of requests: useful later, see `trial-signup-design.md` |
+| 8a | All visitor forms, the 30-day trial included, go to the same address as the old forms (`DEFAULT_EMAIL`). Decided by Andrius on 2026-12-30 | One mailbox the team already uses; a person creates the trial account | A separate address for each form; automatic accounts |
 | 9 | Spam: hidden field, own origin only, JSON only, 5 requests in 10 minutes from one address | Stops simple robots without a puzzle or a third-party script | CAPTCHA now. If spam appears, first add a Cloudflare rule for this one address |
 | 10 | No third-party scripts on the website | It shares the domain with signed-in customers: such a script could act in their name | Analytics tags added directly |
 | 11 | The old landing pages stay in the system | Rollback is two lines in nginx | Deleting them now |
@@ -40,7 +41,7 @@ Only these, and all are intended:
 |---|---|---|---|
 | A1 | The live nginx is close to `etc/nginx.example.conf` and passes to Django through `@uwsgi` | `nginx -t` fails or website addresses without a file give an error | Compare the files on the server before the change |
 | A2 | The unmerged `deploy` branch (Docker in production) does not go live first | Other paths and another web server | Ask Mindaugas and Vadim |
-| A3 | `DEFAULT_EMAIL` in production is a mailbox that people read | Requests are lost although the site says "sent" | Send one form on dev and one after launch, find both |
+| A3 | The present `DEFAULT_EMAIL` receives mail without problems | Requests are lost although the site says "sent" | Send one form on dev and one after launch, find both |
 | A4 | The production mail settings have a time limit | A silent mail server would hold a uWSGI worker | Set `'timeout': 10` in `MAILERS['default']['OPTIONS']`; Django has none by default |
 | A5 | SPF and DKIM of the sender domain are correct | E-mails go to spam | Look at the headers of the received test e-mail |
 | A6 | Production uses the shared Redis cache | Each worker counts the request limit on its own | `CACHES` in the live settings |

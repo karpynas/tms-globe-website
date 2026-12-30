@@ -15,7 +15,7 @@ Failai `*.trial.ts(x)` naudojami tik bandomojoje versijoje. Diegimas, patikra ir
 
 ## Ko dar reikia prieš paleidžiant
 
-- [ ] Patvirtinti, kuris el. paštas gauna užklausas. Dabar tai sistemos nustatymas `DEFAULT_EMAIL`.
+- [x] Užklausų gavėjas: visos formos, tarp jų ir 30 dienų, eina į tą patį el. paštą kaip senosios (sistemos nustatymas `DEFAULT_EMAIL`).
 - [ ] Privatumo politikos ir slapukų tekstas: perkeltas iš tmsglobe.com, jį turi patvirtinti įmonė.
 - [ ] Gimtakalbių peržiūra: vertimai atlikti pagal `vertimu-zodynas.md`, bet jų dar neskaitė transporto specialistai.
 - [ ] Patvirtinti minimali mėnesio kaina ir PVM taikymas `lib/pricing.ts`.
