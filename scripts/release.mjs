@@ -63,12 +63,19 @@ try {
 const pages = files(out).map(toUrl).filter((url) => url.endsWith("/index.html"));
 const gate = files(out).filter((file) => /prieiga|api\//.test(toUrl(file)) || (/\.(html|js)$/.test(file) && fs.readFileSync(file, "utf8").includes("tms_prieiga")));
 if (gate.length) throw new Error(`Oficialioje versijoje liko slaptažodžio lango failų: ${gate.join(", ")}`);
+// Domenas bendras su TMS sistema: svetainė negali užimti jos adresų. Sąrašas – sistemos src/project/urls.py.
+const siteOnly = /^\/(_next|images)\/|^\/(icon\.svg|apple-icon\.png|icon-512\.png|logo-tms-globe\.svg|og-tms-globe\.png|robots\.txt|sitemap\.xml)$|^\/(lt|en|de|pl|fr|es|it|ru|uk)\//;
+const systemPages = /^\/[a-z]{2}\/(accounts|dashboard|invoices|orders|trips|news|i18n|jsi18n)\//;
+const collisions = files(out).map(toUrl).filter((url) => !siteOnly.test(url) || systemPages.test(url));
+if (collisions.length) throw new Error(`Failai užimtų TMS sistemos adresus arba jų nerodytų nginx: ${collisions.slice(0, 10).join(", ")}`);
+
 const count = files(out).length;
 
 fs.rmSync(release, { recursive: true, force: true });
 fs.mkdirSync(release);
 fs.cpSync(out, path.join(release, "htdocs"), { recursive: true });
 fs.cpSync(path.join(root, "deploy/nginx"), path.join(release, "nginx"), { recursive: true });
-fs.writeFileSync(path.join(release, "nginx/website-redirects.map"), redirects);
+fs.writeFileSync(path.join(release, "nginx/website-redirects.map"), redirects.permanent);
+fs.writeFileSync(path.join(release, "nginx/website-redirects-temporary.map"), redirects.temporary);
 fs.writeFileSync(path.join(release, "version.txt"), `${commit} ${new Date().toISOString()}\n`);
 console.log(`\nrelease/ paruoštas: ${pages.length} puslapiai (-ių), ${count} failai (-ų).`);

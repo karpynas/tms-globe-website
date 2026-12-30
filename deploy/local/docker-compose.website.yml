@@ -7,3 +7,8 @@ services:
     volumes:
       - ${WEBSITE_LOCAL:?folder with this file}/default.conf:/etc/angie/http.d/default.conf:ro
       - ${WEBSITE_RELEASE:?website release folder}:/www/tms-globe-website/current:ro
+
+  # The browser tests read the received e-mails here: http://localhost:1080
+  maildev:
+    ports:
+      - "127.0.0.1:1080:1080"

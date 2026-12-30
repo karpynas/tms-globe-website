@@ -37,7 +37,7 @@ npm test           # naršyklės testai; pirma reikia npm run build
 | `components/scene/` | Judantys sistemos vaizdai |
 | `lib/redirects.ts` | Senų adresų peradresavimas |
 | `deploy/` | Oficialios versijos diegimas: nginx taisyklės, vietinė patikra, instrukcija |
-| `docs/` | Integracijos aprašas, vertimų žodynas, peradresavimo planas, oficialaus paleidimo sąrašas, senos svetainės tekstai |
+| `docs/` | Integracijos aprašas, architektūros sprendimai ir prielaidos (`architecture.md`), 30 dienų registracijos projektas (`trial-signup-design.md`), SEO ir peradresavimo planai, vertimų žodynas, oficialaus paleidimo sąrašas, senos svetainės tekstai |
 
 ## Naujas straipsnis ar puslapis
 

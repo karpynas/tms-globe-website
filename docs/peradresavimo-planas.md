@@ -29,6 +29,7 @@ Senojoje svetainėje veikė `lt`, `ru`, `pl`, `de`, `fr`, `es`, `it`. Anglų kal
 | `/<kalba>/news/news/tms-globe-sistema-papildyta-pirkimu-moduliu/` | `/lt/tms-sistema/finansai-ir-pelningumas/` | 308 |
 | `/<kalba>/news/news/…-transporto-inovaciju-forume-2025-…/` | `/lt/ziniu-centras/` | 308 |
 | `/<kalba>/news/news/tms-globe-tapo-transporto-inovaciju-asociacijos-nariu/` | `/lt/apie-mus/` | 308 |
+| 9 verstos naujienos kitomis kalbomis (rastos 2026-12-30) | Narystė asociacijoje – „Apie mus“, renginiai – žinių centras ta kalba | 308 |
 | Kitos `/<kalba>/news/…` | Žinių centras ta kalba | 307 |
 
 Senų puslapių tekstai išsaugoti `docs/senas-turinys/`.
@@ -41,10 +42,4 @@ Sistemoje anglų kalba neturi prefikso, todėl oficialioje versijoje papildomai 
 
 `/accounts/`, `/<kalba>/accounts/`, `/static/`, `/media/`, `/api/`, `/o/`, `/mcp`, `/dashboard/` ir kiti sistemos adresai. Jie lieka tame pačiame domene ir perduodami sistemai, žr. `integracija.md`.
 
-## Patikra prieš paleidimą
-
-1. Iš „Google Search Console“ paimti daugiausia parodymų turinčius adresus ir palyginti su šiuo sąrašu.
-2. Patikrinti išorines nuorodas į tmsglobe.com.
-3. Įjungus domeną, patikrinti visus senus adresus: vienas šuolis, galutinis atsakymas 200.
-4. Pateikti `sitemap.xml` „Google Search Console“ ir „Bing Webmaster Tools“.
-5. Mėnesį kas savaitę peržiūrėti 404 klaidas.
+Visų adresų sąrašas su būsenomis – `Seni-adresai.xlsx` perdavimo pakete, paleidimo eiga – `seo-perkelimas.md`.
