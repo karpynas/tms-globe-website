@@ -1,22 +1,22 @@
-# Oficialaus paleidimo konfigūracija
+# Oficialus paleidimas
 
-Bandomoji ir oficiali versija naudoja tą patį kodą. Skiriasi tik aplinkos kintamieji.
+Abi versijos naudoja tą patį kodą.
 
-| Kintamasis | Bandomoji | Oficiali |
+| | Bandomoji | Oficiali |
 |---|---|---|
-| `SITE_MODE` | nenustatytas | `production` |
-| `SITE_URL` | nenustatytas | `https://tmsglobe.com` |
-| `SITE_PASSWORD` | bendras slaptažodis | pašalinti |
+| Kur | „Vercel“, atnaujinama įkėlus `main` | TMS Globe serveris, šalia sistemos |
+| Kaip surenkama | `npm run build` | `npm run release` → aplankas `release/` |
+| Slaptažodis | Yra (`SITE_PASSWORD`) | **Nėra**, jo kodas į failus nepatenka |
+| Paieškos sistemos | Uždrausta | Leista |
+| Formos | Nieko nesiunčia | Siunčia sistemai |
+| Antraštės, peradresavimai | `next.config.ts` | `deploy/nginx/` |
 
-`SITE_MODE=production` įjungia indeksavimą, `sitemap.xml`, `robots.txt` leidimą ir teisingas kanonines nuorodas, o slaptažodžio langą išjungia. Po pakeitimo svetainę reikia įdiegti iš naujo.
+Failai `*.trial.ts(x)` naudojami tik bandomojoje versijoje. Diegimas, patikra ir grįžimas atgal – `deploy/README.md`.
 
-## Ko dar reikia prieš perjungiant
+## Ko dar reikia prieš paleidžiant
 
-- [ ] Formų siuntimas, žr. `integracija.md`. Dabar formos veikia tik bandomuoju režimu; oficialiame režime be siuntimo jos parodo klaidą ir kontaktus.
+- [ ] Patvirtinti, kuris el. paštas gauna užklausas. Dabar tai sistemos nustatymas `DEFAULT_EMAIL`.
 - [ ] Privatumo politikos ir slapukų tekstas: perkeltas iš tmsglobe.com, jį turi patvirtinti įmonė.
-- [ ] TMS sistemos prisijungimo adresas, žr. `peradresavimo-planas.md`.
 - [ ] Gimtakalbių peržiūra: vertimai atlikti pagal `vertimu-zodynas.md`, bet jų dar neskaitė transporto specialistai.
 - [ ] Patvirtinti minimali mėnesio kaina ir PVM taikymas `lib/pricing.ts`.
-- [ ] Lankytojų statistikos įrankis ir jo įjungimas tik gavus sutikimą.
-- [ ] „Vercel“ planas komercinei svetainei: nemokamas „Hobby“ planas skirtas nekomerciniam naudojimui.
-- [ ] Domenas prijungiamas paskutinis.
+- [ ] Lankytojų statistikos įrankis ir jo įjungimas tik gavus sutikimą (galima vėliau).

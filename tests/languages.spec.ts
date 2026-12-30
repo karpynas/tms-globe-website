@@ -91,3 +91,12 @@ test("neegzistuojantis adresas rodomas ta pačia kalba", async ({ page }) => {
     await expect(page.locator("h1")).toHaveCount(1);
   }
 });
+
+test("prisijungimas veda į TMS sistemą ta kalba, o ikonėlė be tamsaus fono", async ({ page, request }) => {
+  const paths = { lt: "/lt/accounts/login/", de: "/de/accounts/login/", en: "/accounts/login/", uk: "/accounts/login/" };
+  for (const [locale, path] of Object.entries(paths)) {
+    await page.goto(`/${locale}/`);
+    await expect(page.locator('a[href*="accounts/login"]').first()).toHaveAttribute("href", `https://tmsglobe.com${path}`);
+  }
+  expect(await (await request.get("/icon.svg")).text()).not.toContain("<rect");
+});

@@ -15,11 +15,14 @@ export const technicalKeys = new Set([
 const fill = (text: string, params: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (match, name: string) => (name in params ? String(params[name]) : match));
 
+/** TMS sistemos adresas. Oficialioje versijoje tuščias: sistema veikia tame pačiame domene. */
+const systemUrl = process.env.NEXT_PUBLIC_SYSTEM_URL ?? "https://tmsglobe.com";
+const systemPrefix = "https://tmsglobe.com/lt/";
+
 function localizeHref(href: string, locale: Locale) {
-  // Senosios svetainės puslapiai turi savo kalbų versijas.
-  return href.startsWith("https://tmsglobe.com/lt/")
-    ? href.replace("/lt/", `/${localeInfo[locale].login}/`)
-    : localizePath(href, locale);
+  if (!href.startsWith(systemPrefix)) return localizePath(href, locale);
+  const { login } = localeInfo[locale];
+  return `${systemUrl}/${login && `${login}/`}${href.slice(systemPrefix.length)}`;
 }
 
 export function createI18n(locale: Locale, messages: Messages) {

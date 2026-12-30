@@ -7,7 +7,7 @@ import "../globals.css";
 export const metadata: Metadata = siteMetadata;
 export const viewport = siteViewport;
 
-export default function AccessLayout({ children }: LayoutProps<"/prieiga">) {
+export default function AccessLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="lt" className={fontClass("lt")}>
       <body>{children}</body>

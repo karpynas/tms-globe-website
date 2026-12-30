@@ -6,7 +6,7 @@ import styles from "./prieiga.module.css";
 
 export const metadata: Metadata = { title: "Bandomoji svetainė | TMS Globe" };
 
-export default async function AccessPage({ searchParams }: PageProps<"/prieiga">) {
+export default async function AccessPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { klaida, i } = await searchParams;
   return (
     <main className={styles.page} data-tone="dark">

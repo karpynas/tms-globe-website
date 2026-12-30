@@ -34,3 +34,22 @@ export const legacyRedirects: Redirect[] = legacyLocales.flatMap((locale) => [
   // Kitos naujienos veda į žinių centrą; laikinai, nes tikslaus atitikmens gali atsirasti vėliau.
   { source: `/${locale}/news/:path+`, destination: localizePath("/lt/ziniu-centras/", locale), permanent: false },
 ]).filter(({ source, destination }) => `${source}/` !== destination);
+
+/** Ta pati lentelė nginx „map“ formatu (deploy/nginx/). Sistemoje anglų kalba yra be prefikso, todėl pridedami ir tokie adresai. */
+export function nginxRedirects(): string {
+  const exact = legacyRedirects.filter(({ source }) => !source.includes(":"));
+  const lines = legacyLocales.flatMap((locale) => {
+    const own = exact.filter(({ source }) => source.startsWith(`/${locale}/`));
+    const bare = locale !== "en" ? [] : [
+      ...pages.map(([from, to]) => [`/${from}`, localizePath(to, "en")]),
+      ...news.map(([from, to]) => [`/news/news/${from}`, localizePath(to, "en")]),
+    ];
+    const other = localizePath("/lt/ziniu-centras/", locale);
+    return [
+      ...[...own.map(({ source, destination }) => [source, destination]), ...bare].map(([from, to]) => `~^${from}/?$ ${to};`),
+      `~^/${locale}/news/ ${other};`,
+      ...(locale === "en" ? [`~^/news/ ${other};`] : []),
+    ];
+  });
+  return ["# Sugeneruota: npm run release (lib/redirects.ts). Ranka nekeisti.", ...lines, ""].join("\n");
+}

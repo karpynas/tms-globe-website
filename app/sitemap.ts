@@ -5,6 +5,9 @@ import { alternates } from "@/lib/metadata";
 import { allPages } from "@/lib/pages";
 import { absoluteUrl, isProduction } from "@/lib/site";
 
+/** Reikalinga oficialiai versijai iš failų. */
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!isProduction) return [];
   return allPages.flatMap(({ path }) => {

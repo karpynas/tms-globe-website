@@ -33,12 +33,13 @@ Senojoje svetainėje veikė `lt`, `ru`, `pl`, `de`, `fr`, `es`, `it`. Anglų kal
 
 Senų puslapių tekstai išsaugoti `docs/senas-turinys/`.
 
+## Anglų kalba be prefikso
+
+Sistemoje anglų kalba neturi prefikso, todėl oficialioje versijoje papildomai peradresuojami `/about-us/`, `/contacts/`, `/introduction/`, `/request-demo/`, `/privacy-policy/` ir `/news/…` – į `/en/…`. Lentelę nginx sugeneruoja `npm run release`.
+
 ## Adresai, kurių peradresuoti negalima
 
-| Adresas | Kas tai | Ko reikia prieš paleidimą |
-|---|---|---|
-| `/lt/accounts/…` | Prisijungimas prie veikiančios TMS sistemos | Sistema dabar veikia tame pačiame domene. Prieš perjungiant domeną ją reikia perkelti į atskirą adresą (pvz., subdomeną) arba nukreipti šiuos kelius į seną serverį. Kitaip klientai negalės prisijungti |
-| Kiti sistemos keliai (`/static/`, `/media/`, vidiniai langai, jungtys su GPS) | Veikianti sistema | Pilną sąrašą turi pateikti sistemos programuotojai |
+`/accounts/`, `/<kalba>/accounts/`, `/static/`, `/media/`, `/api/`, `/o/`, `/mcp`, `/dashboard/` ir kiti sistemos adresai. Jie lieka tame pačiame domene ir perduodami sistemai, žr. `integracija.md`.
 
 ## Patikra prieš paleidimą
 

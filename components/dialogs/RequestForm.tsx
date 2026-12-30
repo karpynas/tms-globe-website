@@ -8,7 +8,7 @@ import { privacyPath } from "@/content/navigation";
 import { useI18n } from "@/lib/i18n/client";
 import { defaultLocale, type Locale } from "@/lib/i18n/config";
 import { track } from "@/lib/integrations/analytics";
-import { type RequestResult, sendRequest } from "@/lib/integrations/requests";
+import { type RequestResult, sendRequest, sourceValues } from "@/lib/integrations/requests";
 import { validateForm, type FormErrors, type FormValues } from "@/lib/forms";
 import { buttonClass } from "@/components/ui/buttonClass";
 import { Icon } from "@/components/ui/Icon";
@@ -30,10 +30,12 @@ export function RequestForm({ dialog, content, testMode }: Props) {
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<RequestResult | "idle">("idle");
+  const [sending, setSending] = useState(false);
   const hasErrors = Object.keys(errors).length > 0;
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sending) return;
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form)) as FormValues;
     const nextErrors = validateForm(content.fields, values);
@@ -43,7 +45,9 @@ export function RequestForm({ dialog, content, testMode }: Props) {
       (form.elements.namedItem(first.name) as HTMLElement | null)?.focus();
       return;
     }
-    const result = await sendRequest({ kind: dialog, locale, page, values }, testMode);
+    setSending(true);
+    const result = await sendRequest({ kind: dialog, locale, page, values: sourceValues(dialog, values, t) }, testMode);
+    setSending(false);
     track({ name: "request_result", dialog, result });
     setStatus(result);
   }
@@ -80,6 +84,8 @@ export function RequestForm({ dialog, content, testMode }: Props) {
           {t("Nepavyko išsiųsti. Parašykite mums el. paštu arba paskambinkite.")}
         </p>
       )}
+      {/* Spąstai robotams: žmogus šio lauko nemato, o užpildytą užklausą sistema atmeta. */}
+      <input name="extra" className="sr-only" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className={styles.fields}>
         {content.fields.map((field) => {
           const fieldId = `${id}-${field.name}`;
@@ -116,7 +122,7 @@ export function RequestForm({ dialog, content, testMode }: Props) {
           );
         })}
       </div>
-      <button type="submit" className={`${buttonClass("primary")} ${styles.submit}`}>
+      <button type="submit" className={`${buttonClass("primary")} ${styles.submit}`} aria-disabled={sending || undefined}>
         {content.submit}
       </button>
       <p className={styles.privacy}>

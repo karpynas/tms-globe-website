@@ -8,6 +8,7 @@ Vieša TMS Globe svetainė: „Next.js“ (App Router), „TypeScript“, CSS mo
 npm install
 npm run dev        # http://localhost:3000
 npm run build && npm start
+npm run release    # oficiali versija: aplankas release/ (Node.js 22.15 ar naujesnė)
 ```
 
 ## Tikrinimas
@@ -35,6 +36,7 @@ npm test           # naršyklės testai; pirma reikia npm run build
 | `lib/integrations/` | Užklausų perdavimas ir analitikos įvykiai |
 | `components/scene/` | Judantys sistemos vaizdai |
 | `lib/redirects.ts` | Senų adresų peradresavimas |
+| `deploy/` | Oficialios versijos diegimas: nginx taisyklės, vietinė patikra, instrukcija |
 | `docs/` | Integracijos aprašas, vertimų žodynas, peradresavimo planas, oficialaus paleidimo sąrašas, senos svetainės tekstai |
 
 ## Naujas straipsnis ar puslapis
@@ -64,4 +66,4 @@ Numatytasis režimas – bandomasis: svetainė uždaryta slaptažodžiu, neindek
 
 ## Diegimas
 
-Kiekvienas pakeitimas `main` šakoje automatiškai įdiegiamas į https://tms-globe-website.vercel.app. Kitų šakų pakeitimai gauna atskirą peržiūros adresą. Slaptažodis saugomas „Vercel“ aplinkos kintamajame `SITE_PASSWORD`.
+Oficiali versija – `deploy/README.md`. Bandomoji: kiekvienas pakeitimas `main` šakoje automatiškai įdiegiamas į https://tms-globe-website.vercel.app. Kitų šakų pakeitimai gauna atskirą peržiūros adresą. Slaptažodis saugomas „Vercel“ aplinkos kintamajame `SITE_PASSWORD`.

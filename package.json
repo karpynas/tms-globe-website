@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/i18n.mjs && next build",
+    "release": "node scripts/release.mjs",
     "start": "next start",
     "i18n": "node scripts/i18n.mjs",
     "lint": "eslint",
@@ -24,6 +25,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "sharp": "0.35.6",
     "typescript": "^5"
   }
 }

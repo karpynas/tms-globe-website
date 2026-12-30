@@ -1,0 +1,9 @@
+# Local check of the website together with the system. Not part of the pull request.
+# Run from the tms-main folder. WEBSITE_LOCAL is this folder, WEBSITE_RELEASE the website's "release" folder (full paths).
+# Steps: deploy/README.md, part 2.
+# "/www/tms-globe-website/current" in the container is the same path as on the server.
+services:
+  angie:
+    volumes:
+      - ${WEBSITE_LOCAL:?folder with this file}/default.conf:/etc/angie/http.d/default.conf:ro
+      - ${WEBSITE_RELEASE:?website release folder}:/www/tms-globe-website/current:ro
