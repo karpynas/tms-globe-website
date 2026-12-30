@@ -279,7 +279,7 @@ export const home: HomeContent = {
       {
         title: "Automatizavimas",
         text: "Įvertiname, kurį rankinį darbą verta patikėti sistemai.",
-        href: "/lt/ai/",
+        href: "/lt/paslaugos/diegimas/#automatizavimas",
       },
       {
         title: "Individualūs sprendimai",

@@ -97,6 +97,11 @@ test("paslaugų puslapiai kviečia į nemokamą konsultaciją ir nežada rezervu
   await page.getByRole("link", { name: "Automatizavimo galimybės" }).click();
   await expect(page).toHaveURL(/\/lt\/paslaugos\/diegimas\/#automatizavimas$/);
   await expect(page.getByRole("heading", { name: "Ką galima automatizuoti" })).toBeInViewport();
+
+  await page.goto("/lt/");
+  await page.getByRole("main").getByRole("link", { name: /^Automatizavimas/ }).click();
+  await expect(page).toHaveURL(/\/lt\/paslaugos\/diegimas\/#automatizavimas$/);
+  await expect(page.getByRole("heading", { name: "Ką galima automatizuoti" })).toBeInViewport();
 });
 
 test("slapukų ir kalbos langai", async ({ page, context }) => {
